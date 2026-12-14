@@ -57,7 +57,8 @@ than the team's hand-scheduled code. A corrected checker rule rejects
 PC-relative and control-flow instructions in any lane of a bundle. Upper
 bounds show that the final build still obtains only 41\% of the gain
 reachable with its own instructions. FPGA measurement is outside the scope
-of this project.
+of this project. The patches, scripts and experiment data are available at
+\url{https://github.com/shw-shin/Starbug-Compiler}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -194,7 +195,9 @@ Scalar code is compiled with GCC 14.2.0. The RTL is simulated with Verilator
 as the ISA reference. The changes described in Section~\ref{sec:improve} are
 kept on a local branch, each behind a command-line option that is off by
 default. With all of them off, the compiler produces output byte-identical to
-the pinned compiler for every benchmark in this report.
+the pinned compiler for every benchmark in this report. The patches, the
+scripts that clone, patch and build the sources, and every experiment with
+its logs and reproduction commands are published on GitHub~\cite{starbug_compiler}.
 
 \subsection{Simulation Flow}                  % Verilator patch, Questa cross-check
 The team simulated the RTL only in Questa. The pinned RTL does not build in
@@ -887,7 +890,9 @@ with fewer memory operations would help.
 \section*{Acknowledgment}
 I would like to thank Professor Simar for supporting this project. I also
 thank David Harris and the OpenHW Group for the open-source CVW core used in
-this project.
+this project. Regarding agent/LLM use, I used Claude specifically to
+generate the code for the graphs. It was useful as a tool, and I reviewed
+and verified the content before including it in the report.
 
 % ---------------------------------------------------------------- 0.5 p
 \bibliographystyle{IEEEtran}
