@@ -1,0 +1,40 @@
+{
+ "elf": "build/experiments/2026-11-28-embench/C/embench_starbug/rfft512_f32//rfft512_f32_vliw_wally.elf",
+ "line_bytes": 64,
+ "bundle_executions": 2271,
+ "declined": 635,
+ "slots": 7827,
+ "slots_declined": 2348,
+ "by_function": {
+  "arm_bitreversal_64": {
+   "live": 0,
+   "declined": 0,
+   "live_slots": 0,
+   "declined_slots": 0
+  },
+  "arm_bitreversal_32": {
+   "live": 0,
+   "declined": 1,
+   "live_slots": 0,
+   "declined_slots": 2
+  },
+  "arm_bitreversal_16": {
+   "live": 0,
+   "declined": 0,
+   "live_slots": 0,
+   "declined_slots": 0
+  },
+  "arm_cfft_f32": {
+   "live": 735,
+   "declined": 251,
+   "live_slots": 2523,
+   "declined_slots": 942
+  },
+  "arm_rfft_fast_f32": {
+   "live": 901,
+   "declined": 383,
+   "live_slots": 2956,
+   "declined_slots": 1404
+  }
+ }
+}

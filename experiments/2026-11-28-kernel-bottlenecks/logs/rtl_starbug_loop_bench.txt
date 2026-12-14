@@ -1,0 +1,15 @@
+loop bench: N1=8 N2=72
+lms_hand_A  cycles(N1)=308 cycles(N2)=2228 per_iter_x100=3000
+lms_llvm_A  cycles(N1)=308 cycles(N2)=2228 per_iter_x100=3000
+lms_hand_B  cycles(N1)=395 cycles(N2)=3019 per_iter_x100=4100
+lms_llvm_B  cycles(N1)=492 cycles(N2)=3884 per_iter_x100=5300
+fir_hand    cycles(N1)=299 cycles(N2)=2155 per_iter_x100=2900
+fir_llvm    cycles(N1)=308 cycles(N2)=2228 per_iter_x100=3000
+fma_chain   cycles(N1)=227 cycles(N2)=1443 per_iter_x100=1900
+fma_indep   cycles(N1)=159 cycles(N2)=927 per_iter_x100=1200
+load_use    cycles(N1)=286 cycles(N2)=2078 per_iter_x100=2800
+store8      cycles(N1)=166 cycles(N2)=934 per_iter_x100=1200
+load8       cycles(N1)=158 cycles(N2)=926 per_iter_x100=1200
+store_load  cycles(N1)=286 cycles(N2)=2078 per_iter_x100=2800
+fma_store   cycles(N1)=294 cycles(N2)=2086 per_iter_x100=2800
+summary: 0/13 failed

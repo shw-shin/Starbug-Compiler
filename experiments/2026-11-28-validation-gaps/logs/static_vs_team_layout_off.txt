@@ -1,0 +1,14 @@
+aes_sbox     team hints/total/bundled 210/2237/497  ours 210/2237/497  all fields equal
+binsearch    team hints/total/bundled 47/1710/132  ours 47/1710/132  all fields equal
+bitops       team hints/total/bundled 67/1673/206  ours 67/1673/206  all fields equal
+conv2d       team hints/total/bundled 272/2662/637  ours 272/2662/637  all fields equal
+crc32        team hints/total/bundled 128/2125/321  ours 128/2125/321  all fields equal
+dot_product  team hints/total/bundled 88/1852/221  ours 88/1852/221  all fields equal
+fir          team hints/total/bundled 170/2269/435  ours 170/2269/435  all fields equal
+iir          team hints/total/bundled 135/2066/373  ours 135/2066/373  all fields equal
+matmul       team hints/total/bundled 242/2578/569  ours 242/2578/569  all fields equal
+sad          team hints/total/bundled 201/2362/488  ours 201/2362/488  all fields equal
+saxpy        team hints/total/bundled 138/2081/367  ours 138/2081/367  all fields equal
+sort         team hints/total/bundled 187/2195/426  ours 187/2195/426  all fields equal
+strops       team hints/total/bundled 105/1947/248  ours 105/1947/248  all fields equal
+all 12 statistics equal: 13/13

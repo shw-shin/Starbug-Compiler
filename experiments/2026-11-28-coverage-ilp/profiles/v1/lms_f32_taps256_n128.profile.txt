@@ -1,0 +1,24 @@
+=== STARBUG dynamic profile: lms_f32_taps256_n128_starbug.elf ===
+  spike --isa=rv32imafc_zicsr_zmmul_zaamo_zalrsc_zca_zcf
+  program output              : SNR=81 | TEST PASS | CCNT = 317637
+  dynamic payload instructions : 790157
+  ... issued inside bundles    : 352658 (44.6%)
+  ... issued scalar            : 437499
+  hint NOPs retired            : 174845
+  bundle executions            : 174845
+  issue cycles (ideal)         : 612344
+  dynamic ILP (issue/cycle)    : 1.290
+  4-lane slot fill             : 50.4%
+  bundle size mix (dynamic)    : {2: 173064, 3: 594, 4: 1187}
+  lane occupancy (dynamic)     : {'lane0': 174845, 'lane1': 174845, 'lane2': 1781, 'lane3': 1187}
+  scalar residue by class      : {'load': 247440, 'store': 99968, 'fpu': 37321, 'branch': 28167, 'alu': 19775, 'jump': 4644, 'mul': 150, 'pcrel': 19, 'system': 14, 'fpdiv': 1}
+  hottest functions (top 8):
+    function                                    payload  %prog  bundled%    ILP
+    arm_lms_f32                                  778302   98.5      45.2  1.295
+    tohost_exit                                    4061    0.5       0.0  1.000
+    memset                                         1952    0.2       0.0  1.000
+    __mulsf3                                       1570    0.2       0.0  1.000
+    snr_f32                                        1269    0.2      53.3  1.482
+    __addsf3                                        637    0.1       0.0  1.000
+    vprintfmt.constprop.0                           569    0.1       0.0  1.000
+    __umoddi3                                       368    0.0       0.0  1.000

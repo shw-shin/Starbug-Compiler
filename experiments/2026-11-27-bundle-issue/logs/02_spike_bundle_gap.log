@@ -1,0 +1,8 @@
+bundle gap probe: N1=8 N2=72
+back_to_back         cycles(N1)=117 cycles(N2)=885 per_iter_x100=1200 PASS
+nop_between          cycles(N1)=125 cycles(N2)=957 per_iter_x100=1300 PASS
+cnop_between         cycles(N1)=125 cycles(N2)=957 per_iter_x100=1300 PASS
+scalar               cycles(N1)=101 cycles(N2)=741 per_iter_x100=1000 PASS
+back_to_back_store   cycles(N1)=117 cycles(N2)=885 per_iter_x100=1200 PASS
+scalar_store         cycles(N1)=101 cycles(N2)=741 per_iter_x100=1000 PASS
+summary: 0/6 failed

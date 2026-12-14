@@ -1,0 +1,84 @@
+% [1]-[6] carried over from the proposal.
+% NOTE: the proposal cites starbug-llvm d343098; the work used 5b35333
+% (one commit later, repos.lock). starbug_ws below cites the pinned commit.
+
+@book{patterson_cod,
+  author    = {D. Patterson and J. Hennessy},
+  title     = {Computer Organization and Design: The Hardware/Software Interface, {RISC-V} Edition},
+  publisher = {Morgan Kaufmann},
+  year      = {2020}
+}
+
+@book{patterson_soc,
+  author    = {D. Patterson and J. Stine and R. Thompson and S. Harris},
+  title     = {{RISC-V} System-on-Chip Design},
+  publisher = {Morgan Kaufmann},
+  year      = {2026}
+}
+
+@misc{riscv_c_ext,
+  author       = {{RISC-V International}},
+  title        = {``{C}'' Extension for Compressed Instructions},
+  howpublished = {The RISC-V Instruction Set Manual, Volume I: Unprivileged Architecture, version 20260120, secs. 27.1.5.1 and 27.1.7},
+  month        = jan,
+  year         = {2026},
+  url          = {https://docs.riscv.org/reference/isa/v20260120/unpriv/c-st-ext.html},
+  note         = {Accessed: Nov. 9, 2026}
+}
+
+@misc{starbug_poster,
+  author       = {L. Marek and E. Carr and E. Chae and G. Chekler and J. H. Chen},
+  title        = {{STARBUG}---Hybrid {VLIW}},
+  howpublished = {Poster, RISC-V Summit Europe 2026, poster session C/180},
+  month        = jun,
+  year         = {2026}
+}
+
+@misc{starbug_ws,
+  author       = {L. Marek},
+  title        = {Starbug Compiler Workspace},
+  howpublished = {GitHub repository, branch main, commit 5b35333},
+  year         = {2026},
+  url          = {https://github.com/leomarek/starbug-llvm},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@misc{starbug_llvm,
+  author       = {L. Marek},
+  title        = {llvm-project},
+  howpublished = {GitHub repository, branch codex/starbug-vliw, commit 4a1edc71c7c9},
+  year         = {2026},
+  url          = {https://github.com/leomarek/llvm-project/tree/codex/starbug-vliw},
+  note         = {Accessed: Nov. 9, 2026}
+}
+
+% ---- added for the final report (fill in details while writing) ----
+% cvw (rvru/cvw lm/fp a3daf96), starbug-benchmarks 56535e3, CMSIS-DSP,
+% Embench, Verilator 5.036, Spike, LLVM (Lattner & Adve, CGO 2004),
+% STARBUG_Writeup_594.pdf (team write-up).
+
+@misc{cmsis_dsp,
+  author       = {{Arm Limited}},
+  title        = {{CMSIS-DSP}: Optimized Compute Library for Embedded Systems},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/ARM-software/CMSIS-DSP}
+}
+
+@misc{cvw,
+  author       = {{OpenHW Group} and D. Harris and {Rice University STARBUG team}},
+  title        = {{CORE-V Wally (CVW)} with {STARBUG}},
+  howpublished = {GitHub repository, branch lm/fp, commit a3daf96},
+  year         = {2026},
+  url          = {https://github.com/rvru/cvw},
+  note         = {Accessed: Nov. 25, 2026}
+}
+
+@techreport{starbug_midterm,
+  author      = {L. Marek and G. Chekler and J. J. Chen and E. Chae and E. Carr and R. Simar},
+  title       = {Hint-Based {VLIW} Extensions for the {RISC-V} {Wally} Core: Midterm Progress Toward Floating-Point Parallelism},
+  institution = {Dept. of Electrical and Computer Engineering, Rice University},
+  address     = {Houston, TX},
+  month       = mar,
+  year        = {2026},
+  note        = {{ELEC} 594 write-up, repository \texttt{leomarek/starbug-fp-docs}}
+}

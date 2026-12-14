@@ -1,0 +1,95 @@
+== A starbug: compile
+   compiled in 12s
+A  starbug  forwarding_probe.elf                 rc=0     81s  summary: 0/36 failed
+A  starbug  forwarding_probe.elf_debug           rc=0    152s  <no result line>
+== A rv32gc: compile
+   compiled in 9s
+A  rv32gc   forwarding_probe.elf                 rc=0     94s  summary: 0/36 failed
+== A starbug: compile
+   compiled in 12s
+== A starbug: compile
+   compile FAILED (see results/A/starbug/compile.log)
+== A rv32gc: compile
+   compiled in 11s
+A  starbug  forwarding_probe.elf                 rc=0     82s  summary: 0/36 failed
+A  starbug  fp_vliw_probe.elf                    rc=12     2s  <no result line>
+A  starbug  bundle_gap_probe.elf                 rc=12     2s  <no result line>
+A  starbug  dp_scalar_wally_kw.elf               rc=12     3s  <no result line>
+A  starbug  dp_vliw_wally_kw.elf                 rc=12     2s  <no result line>
+A  starbug  dp_empty_wally_kw.elf                rc=12     2s  <no result line>
+A  starbug  fir_test_scalar_wally_kw.elf         rc=12     2s  <no result line>
+A  starbug  fir_test_vliw_wally_kw.elf           rc=12     3s  <no result line>
+A  starbug  fir_test_empty_wally_kw.elf          rc=12     2s  <no result line>
+A  starbug  fft_test_scalar_wally_kw.elf         rc=12     2s  <no result line>
+A  starbug  fft_test_vliw_wally_kw.elf           rc=12     3s  <no result line>
+A  starbug  fft_test_empty_wally_kw.elf          rc=12     2s  <no result line>
+A  starbug  dp_scalar_wally_kw_warm.elf          rc=12     2s  <no result line>
+A  starbug  dp_vliw_wally_kw_warm.elf            rc=12     3s  <no result line>
+A  starbug  dp_empty_wally_kw_warm.elf           rc=12     2s  <no result line>
+A  starbug  fft_test_scalar_wally_kw_warm.elf    rc=12     2s  <no result line>
+A  starbug  fft_test_vliw_wally_kw_warm.elf      rc=12     3s  <no result line>
+A  starbug  fft_test_empty_wally_kw_warm.elf     rc=12     2s  <no result line>
+A  starbug  forwarding_probe.elf_debug           rc=12     2s  <no result line>
+== A rv32gc: compile
+   compile FAILED (see results/A/rv32gc/compile.log)
+== B starbug: compile
+   compiled in 12s
+A  rv32gc   forwarding_probe.elf                 rc=0     98s  summary: 0/36 failed
+A  rv32gc   fp_vliw_probe.elf                    rc=12     2s  <no result line>
+A  rv32gc   bundle_gap_probe.elf                 rc=12     2s  <no result line>
+== B starbug: compile
+   compile FAILED (see results/B/starbug/compile.log)
+== B rv32gc: compile
+   compiled in 11s
+== A starbug: compile
+   compiled in 12s
+A  starbug  forwarding_probe.elf                 rc=0     80s  summary: 0/36 failed
+A  starbug  fp_vliw_probe.elf                    rc=0    107s  summary: 0/38 failed
+A  starbug  bundle_gap_probe.elf                 rc=0     13s  summary: 0/6 failed
+A  starbug  dp_scalar_wally_kw.elf               rc=0     15s  KWRAP dot_product call=1 cycles=489
+A  starbug  dp_vliw_wally_kw.elf                 rc=0     15s  KWRAP dot_product call=1 cycles=430
+A  starbug  dp_empty_wally_kw.elf                rc=0     14s  KWRAP dot_product call=1 cycles=26
+A  starbug  fir_test_scalar_wally_kw.elf         rc=0     41s  KWRAP fir_filter call=128 cycles=2600
+A  starbug  fir_test_vliw_wally_kw.elf           rc=0     35s  KWRAP fir_filter call=128 cycles=1895
+A  starbug  fir_test_empty_wally_kw.elf          rc=0     12s  KWRAP fir_filter call=128 cycles=8
+A  starbug  fft_test_scalar_wally_kw.elf         rc=0     20s  KWRAP fft call=1 cycles=18620
+A  starbug  fft_test_vliw_wally_kw.elf           rc=0     19s  KWRAP fft call=1 cycles=15436
+A  starbug  fft_test_empty_wally_kw.elf          rc=0     15s  KWRAP fft call=1 cycles=26
+A  starbug  dp_scalar_wally_kw_warm.elf          rc=0     16s  KWRAP dot_product call=1 cycles=368
+A  starbug  dp_vliw_wally_kw_warm.elf            rc=0     16s  KWRAP dot_product call=1 cycles=255
+A  starbug  dp_empty_wally_kw_warm.elf           rc=0     13s  KWRAP dot_product call=1 cycles=13
+A  starbug  fft_test_scalar_wally_kw_warm.elf    rc=0     22s  KWRAP fft call=1 cycles=18078
+A  starbug  fft_test_vliw_wally_kw_warm.elf      rc=0     20s  KWRAP fft call=1 cycles=14462
+A  starbug  fft_test_empty_wally_kw_warm.elf     rc=0     16s  KWRAP fft call=1 cycles=12
+A  starbug  forwarding_probe.elf_debug           rc=0    155s  <no result line>
+== A rv32gc: compile
+   compiled in 12s
+A  rv32gc   forwarding_probe.elf                 rc=0     94s  summary: 0/36 failed
+A  rv32gc   fp_vliw_probe.elf                    rc=0    125s  summary: 0/38 failed
+A  rv32gc   bundle_gap_probe.elf                 rc=0     15s  summary: 0/6 failed
+== B starbug: compile
+   compiled in 11s
+B  starbug  forwarding_probe.elf                 rc=0     82s  summary: 0/36 failed
+B  starbug  fp_vliw_probe.elf                    rc=0    108s  summary: 0/38 failed
+B  starbug  bundle_gap_probe.elf                 rc=0     13s  summary: 0/6 failed
+B  starbug  dp_scalar_wally_kw.elf               rc=0     17s  KWRAP dot_product call=1 cycles=489
+B  starbug  dp_vliw_wally_kw.elf                 rc=0     15s  KWRAP dot_product call=1 cycles=430
+B  starbug  dp_empty_wally_kw.elf                rc=0     13s  KWRAP dot_product call=1 cycles=26
+B  starbug  fir_test_scalar_wally_kw.elf         rc=0     42s  KWRAP fir_filter call=128 cycles=2600
+B  starbug  fir_test_vliw_wally_kw.elf           rc=0     37s  KWRAP fir_filter call=128 cycles=1895
+B  starbug  fir_test_empty_wally_kw.elf          rc=0     11s  KWRAP fir_filter call=128 cycles=8
+B  starbug  fft_test_scalar_wally_kw.elf         rc=0     19s  KWRAP fft call=1 cycles=18620
+B  starbug  fft_test_vliw_wally_kw.elf           rc=0     19s  KWRAP fft call=1 cycles=15436
+B  starbug  fft_test_empty_wally_kw.elf          rc=0     16s  KWRAP fft call=1 cycles=26
+B  starbug  dp_scalar_wally_kw_warm.elf          rc=0     15s  KWRAP dot_product call=1 cycles=368
+B  starbug  dp_vliw_wally_kw_warm.elf            rc=0     16s  KWRAP dot_product call=1 cycles=255
+B  starbug  dp_empty_wally_kw_warm.elf           rc=0     13s  KWRAP dot_product call=1 cycles=13
+B  starbug  fft_test_scalar_wally_kw_warm.elf    rc=0     20s  KWRAP fft call=1 cycles=18078
+B  starbug  fft_test_vliw_wally_kw_warm.elf      rc=0     21s  KWRAP fft call=1 cycles=14462
+B  starbug  fft_test_empty_wally_kw_warm.elf     rc=0     16s  KWRAP fft call=1 cycles=12
+B  starbug  forwarding_probe.elf_debug           rc=0    155s  <no result line>
+== B rv32gc: compile
+   compiled in 12s
+B  rv32gc   forwarding_probe.elf                 rc=0     95s  summary: 0/36 failed
+B  rv32gc   fp_vliw_probe.elf                    rc=0    126s  summary: 0/38 failed
+B  rv32gc   bundle_gap_probe.elf                 rc=0     17s  summary: 0/6 failed

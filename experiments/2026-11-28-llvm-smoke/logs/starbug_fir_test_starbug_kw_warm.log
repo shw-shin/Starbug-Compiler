@@ -1,0 +1,10 @@
+KWRAP fir_filter call=1 cycles=2409 instret=1898 sum_cycles=2409 checksum=e5598959
+KWRAP fir_filter call=32 cycles=2391 instret=1898 sum_cycles=76530 checksum=e5598959
+KWRAP fir_filter call=64 cycles=2391 instret=1898 sum_cycles=153042 checksum=e5598959
+KWRAP fir_filter call=96 cycles=2391 instret=1898 sum_cycles=229554 checksum=e5598959
+KWRAP fir_filter call=128 cycles=2391 instret=1898 sum_cycles=306066 checksum=e5598959
+Single Elf file tests are not signatured verified.
+- ~/Starbug/hw/cvw/testbench/testbench.sv:455: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 5us; walltime 7.225 s; speed 644.570 ns/s
+- Verilator: cpu 7.383 s on 1 threads; alloced 456 MB

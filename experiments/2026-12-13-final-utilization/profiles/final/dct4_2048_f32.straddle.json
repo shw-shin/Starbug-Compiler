@@ -1,0 +1,76 @@
+{
+ "elf": "build/experiments/2026-11-29-phase4-verify/cmsis/embench_starbug/dct4_2048_f32//dct4_2048_f32_starbug.elf",
+ "line_bytes": 64,
+ "bundle_executions": 34194,
+ "declined": 521,
+ "slots": 89570,
+ "slots_declined": 1045,
+ "by_function": {
+  "test_main": {
+   "live": 5,
+   "declined": 1,
+   "live_slots": 10,
+   "declined_slots": 2
+  },
+  "snr_f32": {
+   "live": 3847,
+   "declined": 0,
+   "live_slots": 9745,
+   "declined_slots": 0
+  },
+  "arm_mult_f32": {
+   "live": 514,
+   "declined": 0,
+   "live_slots": 1028,
+   "declined_slots": 0
+  },
+  "arm_scale_f32": {
+   "live": 3,
+   "declined": 0,
+   "live_slots": 6,
+   "declined_slots": 0
+  },
+  "arm_cmplx_mult_cmplx_f32": {
+   "live": 5632,
+   "declined": 0,
+   "live_slots": 11520,
+   "declined_slots": 0
+  },
+  "arm_bitreversal_32": {
+   "live": 2595,
+   "declined": 0,
+   "live_slots": 5974,
+   "declined_slots": 0
+  },
+  "arm_cfft_f32": {
+   "live": 2823,
+   "declined": 1,
+   "live_slots": 8214,
+   "declined_slots": 2
+  },
+  "arm_cfft_init_1024_f32": {
+   "live": 1,
+   "declined": 0,
+   "live_slots": 2,
+   "declined_slots": 0
+  },
+  "arm_radix8_butterfly_f32": {
+   "live": 10600,
+   "declined": 0,
+   "live_slots": 34390,
+   "declined_slots": 0
+  },
+  "arm_dct4_f32": {
+   "live": 2273,
+   "declined": 260,
+   "live_slots": 4559,
+   "declined_slots": 523
+  },
+  "arm_rfft_fast_f32": {
+   "live": 5380,
+   "declined": 259,
+   "live_slots": 13077,
+   "declined_slots": 518
+  }
+ }
+}

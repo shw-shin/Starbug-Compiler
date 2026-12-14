@@ -1,0 +1,34 @@
+{
+ "elf": "build/experiments/2026-11-28-llvm-diff/layout_off/embench_starbug/biquad_cascade_df2T_f32_sos3_n128//biquad_cascade_df2T_f32_sos3_n128_starbug.elf",
+ "line_bytes": 64,
+ "bundle_executions": 2489,
+ "declined": 383,
+ "slots": 5875,
+ "slots_declined": 875,
+ "by_function": {
+  "test_main": {
+   "live": 6,
+   "declined": 0,
+   "live_slots": 16,
+   "declined_slots": 0
+  },
+  "snr_f32": {
+   "live": 230,
+   "declined": 33,
+   "live_slots": 592,
+   "declined_slots": 84
+  },
+  "arm_biquad_cascade_df2T_f32": {
+   "live": 1867,
+   "declined": 350,
+   "live_slots": 4385,
+   "declined_slots": 791
+  },
+  "arm_biquad_cascade_df2T_init_f32": {
+   "live": 3,
+   "declined": 0,
+   "live_slots": 7,
+   "declined_slots": 0
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "elf": "build/experiments/2026-11-28-embench/C/embench_starbug/fir_f32_taps256_n128//fir_f32_taps256_n128_vliw_wally.elf",
+ "line_bytes": 64,
+ "bundle_executions": 112746,
+ "declined": 12294,
+ "slots": 239430,
+ "slots_declined": 24591,
+ "by_function": {
+  "arm_fir_f32": {
+   "live": 100452,
+   "declined": 12294,
+   "live_slots": 214839,
+   "declined_slots": 24591
+  }
+ }
+}

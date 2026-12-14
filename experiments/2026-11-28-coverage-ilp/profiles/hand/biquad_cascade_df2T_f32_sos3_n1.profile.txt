@@ -1,0 +1,24 @@
+=== STARBUG dynamic profile: biquad_cascade_df2T_f32_sos3_n1_vliw_wally.elf ===
+  spike --isa=rv32imafc_zicsr_zmmul_zaamo_zalrsc
+  program output              : SNR = 105 | TEST PASS | CCNT = 141
+  dynamic payload instructions : 9075
+  ... issued inside bundles    : 2607 (28.7%)
+  ... issued scalar            : 6468
+  hint NOPs retired            : 927
+  bundle executions            : 927
+  issue cycles (ideal)         : 7395
+  dynamic ILP (issue/cycle)    : 1.227
+  4-lane slot fill             : 70.3%
+  bundle size mix (dynamic)    : {2: 258, 3: 585, 4: 84}
+  lane occupancy (dynamic)     : {'lane0': 927, 'lane1': 927, 'lane2': 669, 'lane3': 84}
+  scalar residue by class      : {'alu': 2727, 'jump': 2124, 'branch': 713, 'load': 381, 'store': 314, 'mul': 126, 'fpu': 53, 'pcrel': 15, 'system': 14, 'fpdiv': 1}
+  hottest functions (top 8):
+    function                                    payload  %prog  bundled%    ILP
+    arm_biquad_cascade_df2T_f32                    2773   30.6      94.0  2.537
+    tohost_exit                                    1935   21.3       0.0  1.000
+    __mulsf3                                       1567   17.3       0.0  1.000
+    __addsf3                                        624    6.9       0.0  1.000
+    vprintfmt.constprop.0                           529    5.8       0.0  1.000
+    __subsf3                                        361    4.0       0.0  1.000
+    __umoddi3                                       282    3.1       0.0  1.000
+    __udivdi3                                       204    2.2       0.0  1.000

@@ -1,0 +1,19 @@
+# Starbug workspace: pinned repository list
+# Checked: 2026-11-25 (git ls-remote). The cvw / llvm-project / starbug-benchmarks commits
+# match those in starbug-llvm docs/paper/07-reproduction.md (the midterm-report version).
+#
+# Format: <local path>  <URL>  <branch>  <commit>  <option>
+#   option: recursive = include submodules / optional = skipped by default / submodule = not cloned directly (verify only)
+#   Cloned with full history (for offline work).
+
+hw/cvw                    https://github.com/rvru/cvw                      lm/fp                a3daf96b4c10426fbe136641b19246282ec84795  recursive
+compiler/llvm-project     https://github.com/leomarek/llvm-project         codex/starbug-vliw   4a1edc71c7c9518148925745a3e950fd5c55ad35  -
+compiler/starbug-llvm     https://github.com/leomarek/starbug-llvm         main                 5b353333fd02a40ae009b477e50f21759fc1a35f  -
+sim/rvr-starbug           https://github.com/rvru/rvr-starbug              main                 ea203a0e1927741f4239dccbe5d99f97e1b262c5  optional
+docs/starbug-fp-docs      https://github.com/leomarek/starbug-fp-docs      main                 d296b57bbf7ce1d09c7043324b61874789408ad3  -
+
+# Fetched only as a cvw submodule (no duplicates). After cloning, verify the submodule commit matches.
+-                         https://github.com/leomarek/starbug-benchmarks   main                 56535e34f00e475e78a7f0a2e2d21d0f0162fb80  submodule
+
+# Reference only (not cloned)
+# google/mpact-riscv  main  ef756043dc7513f2208419e282ed54000b4b4d47

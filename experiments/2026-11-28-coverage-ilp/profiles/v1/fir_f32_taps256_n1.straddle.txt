@@ -1,0 +1,12 @@
+=== dynamic bundle straddle: fir_f32_taps256_n1_starbug.elf (line = 64 B) ===
+  bundle executions      : 86902
+  declined (straddle)    : 8551 (9.8%)
+  payload slots in bundles: 185373
+  slots lost to straddle : 25714 (13.9%)
+  extra issue cycles     : 25714  (= 25714 scalar issues vs 8551 bundled)
+
+  function                                      live  declined  declined%
+  arm_fir_f32                                  78128      8481       9.8%
+  test_main                                      214        66      23.6%
+  snr_f32                                          6         3      33.3%
+  arm_fir_init_f32                                 3         1      25.0%

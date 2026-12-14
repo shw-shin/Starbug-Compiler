@@ -1,0 +1,14 @@
+# plan 4.2 candidate 3: team integer kernels, fixpoint build on starbug
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/aes_sbox.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/binsearch.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/bitops.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/conv2d.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/crc32.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/dot_product.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/fir.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/iir.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/matmul.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/sad.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/saxpy.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/sort.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/team/bench/build/starbug/strops.elf

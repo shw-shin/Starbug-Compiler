@@ -1,0 +1,4 @@
+*.elf
+*.elf.dis
+*.elf.memfile
+*.elf.objdump.*

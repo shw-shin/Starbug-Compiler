@@ -1,0 +1,21 @@
+config          elf                                                                                                                                      rc  wall_s  result     CCNT    SNR  end_us
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__biquad_cascade_df2T_f32_sos3_n128__biquad_cascade_df2T_f32_sos3_n128_starbug  0   1       TEST PASS  5725    104  -
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__biquad_cascade_df2T_f32_sos3_n1__biquad_cascade_df2T_f32_sos3_n1_starbug      0   1       TEST PASS  107     105  -
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__dct4_2048_f32__dct4_2048_f32_starbug                                          0   8       TEST PASS  328576  109  4
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__dct4_512_f32__dct4_512_f32_starbug                                            0   2       TEST FAIL  75833   114  1
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__fir_f32_taps256_n128__fir_f32_taps256_n128_starbug                            0   18      TEST PASS  299574  129  9
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__fir_f32_taps256_n1__fir_f32_taps256_n1_starbug                                0   24      TEST PASS  4648    134  12
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__lms_f32_taps256_n128__lms_f32_taps256_n128_starbug                            0   38      TEST PASS  661473  81   20
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__lms_f32_taps256_n1__lms_f32_taps256_n1_starbug                                0   39      TEST PASS  8012    138  21
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__rfft2048_f32__rfft2048_f32_starbug                                            0   4       TEST PASS  124473  136  2
+starbug         2026-11-28-validation-gaps__clang_scalar__embench_starbug__rfft512_f32__rfft512_f32_starbug                                              0   1       TEST PASS  31280   139  -
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__biquad_cascade_df2T_f32_sos3_n128__biquad_cascade_df2T_f32_sos3_n128_starbug      0   1       TEST PASS  4515    104  -
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__biquad_cascade_df2T_f32_sos3_n1__biquad_cascade_df2T_f32_sos3_n1_starbug          0   1       TEST PASS  185     105  -
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__dct4_2048_f32__dct4_2048_f32_starbug                                              0   7       TEST PASS  296500  109  3
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__dct4_512_f32__dct4_512_f32_starbug                                                0   2       TEST FAIL  68083   114  -
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__fir_f32_taps256_n128__fir_f32_taps256_n128_starbug                                0   9       TEST PASS  160715  129  5
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__fir_f32_taps256_n1__fir_f32_taps256_n1_starbug                                    0   12      TEST PASS  2567    134  7
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__lms_f32_taps256_n128__lms_f32_taps256_n128_starbug                                0   25      TEST PASS  405261  81   12
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__lms_f32_taps256_n1__lms_f32_taps256_n1_starbug                                    0   23      TEST PASS  4526    138  12
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__rfft2048_f32__rfft2048_f32_starbug                                                0   4       TEST PASS  138167  136  2
+starbug_scalar  2026-11-28-coverage-ilp__predict_off__embench_starbug__rfft512_f32__rfft512_f32_starbug                                                  0   2       TEST PASS  34425   139  -

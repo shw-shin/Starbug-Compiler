@@ -1,0 +1,11 @@
+function dot_product: 8 hints, 108 bundle events in Decode
+      addr  N line+ bytes crosses D events
+0x80000238  4    56    12     yes        0
+0x80000248  2     8    10      no       52
+0x80000252  2    18    10      no        8
+0x8000025c  2    28    10      no        8
+0x80000266  2    38    10      no        8
+0x80000274  2    52    10      no       16
+0x8000027e  2    62    10     yes        0
+0x8000028c  2    12    10      no       16
+summary: hints=8 crossing_line=2 seen_in_decode=6 events_from_other_code=0

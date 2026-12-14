@@ -1,0 +1,9 @@
+=== dynamic bundle straddle: biquad_cascade_df2T_f32_sos3_n1_vliw_wally.elf (line = 64 B) ===
+  bundle executions      : 927
+  declined (straddle)    : 81 (8.7%)
+  payload slots in bundles: 2607
+  slots lost to straddle : 243 (9.3%)
+  extra issue cycles     : 243  (= 243 scalar issues vs 81 bundled)
+
+  function                                      live  declined  declined%
+  arm_biquad_cascade_df2T_f32                    846        81       8.7%

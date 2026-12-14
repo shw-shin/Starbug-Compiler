@@ -1,0 +1,44 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -debugDB -voptargs=""+acc"" -c -lib wkdir/starbug_xcheck testbenchopt "+TEST=bundle_gap_probe.elf" "+ElfFile=<pkg>/elfs/bundle_gap_probe.elf" -fatal 7 -suppress 3829 -do "onbreak {resume}; onerror {quit -f}; run -all; quit -f" 
+# Start time: 23:11:39 on Nov 27,2026
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //
+# Loading sv_std.std
+# Loading work.cvw(fast)
+# Loading work.testbench_sv_unit(fast)
+# Loading work.testbench(fast)
+# Loading work.instrTrackerTB(fast)
+# Loading work.instrNameDecTB(fast)
+# Loading work.watchdog(fast)
+# Loading work.loggers(fast)
+# Loading work.tlbcamline(fast)
+# Loading work.pmpadrdec(fast)
+# Loading work.cacheway(fast)
+# Loading work.cacheway(fast__1)
+# ** Note: (vsim-8716) Reusing existing debug database vsim.dbg.
+# onbreak {resume}
+#  Warning: onbreak command for use within macro
+#  onerror {quit -f}
+#  Warning: onerror command for use within macro
+#  run -all
+# bundle gap probe: N1=8 N2=72
+# back_to_back         cycles(N1)=73 cycles(N2)=457 per_iter_x100=600 PASS
+# nop_between          cycles(N1)=81 cycles(N2)=529 per_iter_x100=700 PASS
+# cnop_between         cycles(N1)=82 cycles(N2)=530 per_iter_x100=700 PASS
+# scalar               cycles(N1)=121 cycles(N2)=889 per_iter_x100=1200 PASS
+# back_to_back_store   cycles(N1)=73 cycles(N2)=457 per_iter_x100=600 PASS
+# scalar_store         cycles(N1)=121 cycles(N2)=889 per_iter_x100=1200 PASS
+# summary: 0/6 failed
+# Single Elf file tests are not signatured verified.
+# ** Note: $stop    : <pkg>/rtl/A_lock-base/testbench/testbench.sv(453)
+#    Time: 1729210 ns  Iteration: 1  Instance: /testbench
+# Break at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+# Stopped at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+#  quit -f
+# End time: 23:11:50 on Nov 27,2026, Elapsed time: 0:00:11
+# Errors: 0, Warnings: 0

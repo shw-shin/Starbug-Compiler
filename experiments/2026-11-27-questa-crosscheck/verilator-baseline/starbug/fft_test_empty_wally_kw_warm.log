@@ -1,0 +1,38 @@
+KWRAP fft call=1 cycles=12 instret=10 sum_cycles=12 checksum=e6a1d1c5
+output[0] = 0 + 0j
+output[1] = 0 + 0j
+output[2] = 0 + 0j
+output[3] = 0 + 0j
+output[4] = 0 + 0j
+output[5] = 0 + 0j
+output[6] = 0 + 0j
+output[7] = 0 + 0j
+output[8] = 0 + 0j
+output[9] = 0 + 0j
+output[10] = 0 + 0j
+output[11] = 0 + 0j
+output[12] = 0 + 0j
+output[13] = 0 + 0j
+output[14] = 0 + 0j
+output[15] = 0 + 0j
+output[16] = 0 + 0j
+output[17] = 0 + 0j
+output[18] = 0 + 0j
+output[19] = 0 + 0j
+output[20] = 0 + 0j
+output[21] = 0 + 0j
+output[22] = 0 + 0j
+output[23] = 0 + 0j
+output[24] = 0 + 0j
+output[25] = 0 + 0j
+output[26] = 0 + 0j
+output[27] = 0 + 0j
+output[28] = 0 + 0j
+output[29] = 0 + 0j
+output[30] = 0 + 0j
+output[31] = 0 + 0j
+Single Elf file tests are not signatured verified.
+- ~/Starbug/hw/cvw/testbench/testbench.sv:455: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 2us; walltime 3.295 s; speed 646.555 ns/s
+- Verilator: cpu 3.554 s on 1 threads; alloced 456 MB

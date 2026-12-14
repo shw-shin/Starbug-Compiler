@@ -1,0 +1,4 @@
+run_questa.sh started 2026-11-27 23:08:18 on <rice-server>
+Questa Sim-64 vsim 2023.2 Simulator 2023.04 Apr 11 2023
+VARIANTS=A B ONLY=
+finished 2026-11-27 23:38:39

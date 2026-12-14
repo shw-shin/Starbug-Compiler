@@ -1,0 +1,15 @@
+div probe: N1=8 N2=72
+div_scalar   cycles(N1)=225 cycles(N2)=1825 per_iter_x100=2500 PASS
+div_l0       cycles(N1)=201 cycles(N2)=1609 per_iter_x100=2200 PASS
+div_l1       cycles(N1)=201 cycles(N2)=1609 per_iter_x100=2200 PASS
+div_l3       cycles(N1)=201 cycles(N2)=1609 per_iter_x100=2200 PASS
+div2_scalar  cycles(N1)=361 cycles(N2)=3049 per_iter_x100=4200 PASS
+div2_l12     cycles(N1)=201 cycles(N2)=1609 per_iter_x100=2200 PASS
+mul3_scalar  cycles(N1)=89 cycles(N2)=601 per_iter_x100=800 PASS
+mul3_l123    cycles(N1)=65 cycles(N2)=385 per_iter_x100=500 PASS
+fdiv_scalar  cycles(N1)=154 cycles(N2)=1178 per_iter_x100=1600 PASS
+fdiv_l1      cycles(N1)=130 cycles(N2)=962 per_iter_x100=1300 PASS
+add_scalar   cycles(N1)=89 cycles(N2)=601 per_iter_x100=800 PASS
+add_l0       cycles(N1)=65 cycles(N2)=385 per_iter_x100=500 PASS
+summary: 0/12 failed
+

@@ -1,0 +1,89 @@
+nohup: ignoring input
+run_questa.sh started 2026-11-28 02:20:56 on <rice-server>
+Questa Sim-64 vsim 2023.2 Simulator 2023.04 Apr 11 2023
+ONLY=
+== rv32gc: compiled in 11s
+rv32gc	biquad_cascade_df2T_f32_sos3_n1_scalar_wally	0	6	TEST PASS	126	105	197500
+rv32gc	biquad_cascade_df2T_f32_sos3_n1_empty_wally	0	3	TEST PASS	27	-	68230
+rv32gc	biquad_cascade_df2T_f32_sos3_n128_scalar_wally	0	6	TEST PASS	4635	104	273280
+rv32gc	biquad_cascade_df2T_f32_sos3_n128_empty_wally	0	4	TEST PASS	27	-	68230
+rv32gc	dct4_2048_f32_scalar_wally	0	46	TEST PASS	304097	105	3584320
+rv32gc	dct4_2048_f32_empty_wally	0	4	TEST PASS	27	-	68230
+rv32gc	dct4_512_f32_scalar_wally	0	14	TEST PASS	64849	119	928260
+rv32gc	dct4_512_f32_empty_wally	0	3	TEST PASS	27	-	68230
+rv32gc	fir_f32_taps256_n1_scalar_wally	0	127	TEST PASS	3660	134	9474540
+rv32gc	fir_f32_taps256_n1_empty_wally	0	3	TEST PASS	27	-	68230
+rv32gc	fir_f32_taps256_n128_scalar_wally	0	100	TEST PASS	233653	129	7216310
+rv32gc	fir_f32_taps256_n128_empty_wally	0	4	TEST PASS	27	-	68230
+rv32gc	lms_f32_taps256_n1_scalar_wally	0	202	TEST PASS	5737	138	14800040
+rv32gc	lms_f32_taps256_n1_empty_wally	0	4	TEST PASS	27	-	68230
+rv32gc	lms_f32_taps256_n128_scalar_wally	0	214	TEST PASS	497726	81	15148840
+rv32gc	lms_f32_taps256_n128_empty_wally	0	4	TEST PASS	27	-	68230
+rv32gc	rfft2048_f32_scalar_wally	0	24	TEST PASS	128281	137	1873450
+rv32gc	rfft2048_f32_empty_wally	0	4	TEST PASS	27	-	68230
+rv32gc	rfft512_f32_scalar_wally	0	9	TEST PASS	27739	138	553530
+rv32gc	rfft512_f32_empty_wally	0	4	TEST PASS	27	-	68230
+rv32gc	biquad_cascade_df2T_f32_sos3_n1_vliw_wally	0	5	TEST PASS	186	105	199460
+rv32gc	biquad_cascade_df2T_f32_sos3_n128_vliw_wally	0	7	TEST PASS	4685	104	275200
+rv32gc	dct4_2048_f32_vliw_wally	0	44	TEST PASS	287066	105	3413590
+rv32gc	dct4_512_f32_vliw_wally	0	14	TEST PASS	58643	121	858920
+rv32gc	fir_f32_taps256_n1_vliw_wally	0	99	TEST PASS	2458	134	6391910
+rv32gc	fir_f32_taps256_n128_vliw_wally	0	79	TEST PASS	156130	129	4890710
+rv32gc	lms_f32_taps256_n1_vliw_wally	0	156	TEST PASS	3963	138	10268150
+rv32gc	lms_f32_taps256_n128_vliw_wally	0	166	TEST PASS	343021	81	10509070
+rv32gc	rfft2048_f32_vliw_wally	0	27	TEST PASS	144424	137	2053610
+rv32gc	rfft512_f32_vliw_wally	0	10	TEST PASS	28988	139	559050
+== starbug: compiled in 11s
+starbug	biquad_cascade_df2T_f32_sos3_n1_scalar_wally	0	5	TEST PASS	132	105	204150
+starbug	biquad_cascade_df2T_f32_sos3_n1_empty_wally	0	3	TEST PASS	27	-	68130
+starbug	biquad_cascade_df2T_f32_sos3_n1_vliw_wally	0	6	TEST PASS	136	105	184860
+starbug	biquad_cascade_df2T_f32_sos3_n1_starbug	0	5	TEST PASS	145	105	189290
+starbug	biquad_cascade_df2T_f32_sos3_n1_empty_starbug	0	4	TEST PASS	27	-	68520
+starbug	biquad_cascade_df2T_f32_sos3_n128_scalar_wally	0	7	TEST PASS	5379	104	289780
+starbug	biquad_cascade_df2T_f32_sos3_n128_empty_wally	0	3	TEST PASS	27	-	68130
+starbug	biquad_cascade_df2T_f32_sos3_n128_vliw_wally	0	7	TEST PASS	3079	104	248890
+starbug	biquad_cascade_df2T_f32_sos3_n128_starbug	0	5	TEST PASS	3192	104	242480
+starbug	biquad_cascade_df2T_f32_sos3_n128_empty_starbug	0	4	TEST PASS	27	-	68520
+starbug	dct4_2048_f32_scalar_wally	0	46	TEST PASS	337116	105	3956450
+starbug	dct4_2048_f32_empty_wally	0	4	TEST PASS	27	-	68130
+starbug	dct4_2048_f32_vliw_wally	0	45	TEST PASS	228987	105	2875250
+starbug	dct4_2048_f32_starbug	0	42	TEST PASS	234197	109	2771160
+starbug	dct4_2048_f32_empty_starbug	0	3	TEST PASS	27	-	68520
+starbug	dct4_512_f32_scalar_wally	0	15	TEST PASS	72749	119	1023680
+starbug	dct4_512_f32_empty_wally	0	4	TEST PASS	27	-	68130
+starbug	dct4_512_f32_vliw_wally	0	14	TEST PASS	50903	121	793010
+starbug	dct4_512_f32_starbug	0	13	TEST FAIL	54077	114	776290
+starbug	dct4_512_f32_empty_starbug	0	4	TEST PASS	27	-	68520
+starbug	fir_f32_taps256_n1_scalar_wally	0	131	TEST PASS	4660	134	12100860
+starbug	fir_f32_taps256_n1_empty_wally	0	3	TEST PASS	27	-	68130
+starbug	fir_f32_taps256_n1_vliw_wally	0	101	TEST PASS	2123	134	5581520
+starbug	fir_f32_taps256_n1_starbug	0	88	TEST PASS	2274	134	6008010
+starbug	fir_f32_taps256_n1_empty_starbug	0	4	TEST PASS	27	-	68520
+starbug	fir_f32_taps256_n128_scalar_wally	0	106	TEST PASS	299437	129	9199590
+starbug	fir_f32_taps256_n128_empty_wally	0	4	TEST PASS	27	-	68130
+starbug	fir_f32_taps256_n128_vliw_wally	0	72	TEST PASS	121898	129	3873450
+starbug	fir_f32_taps256_n128_starbug	0	65	TEST PASS	134769	129	4252140
+starbug	fir_f32_taps256_n128_empty_starbug	0	4	TEST PASS	27	-	68520
+starbug	lms_f32_taps256_n1_scalar_wally	0	213	TEST PASS	7492	138	19390890
+starbug	lms_f32_taps256_n1_empty_wally	0	3	TEST PASS	27	-	68130
+starbug	lms_f32_taps256_n1_vliw_wally	0	161	TEST PASS	3619	138	9439020
+starbug	lms_f32_taps256_n1_starbug	0	152	TEST PASS	4072	138	10589170
+starbug	lms_f32_taps256_n1_empty_starbug	0	4	TEST PASS	27	-	68520
+starbug	lms_f32_taps256_n128_scalar_wally	0	226	TEST PASS	628534	81	19086290
+starbug	lms_f32_taps256_n128_empty_wally	0	4	TEST PASS	27	-	68130
+starbug	lms_f32_taps256_n128_vliw_wally	0	168	TEST PASS	295351	81	9093220
+starbug	lms_f32_taps256_n128_starbug	0	168	TEST PASS	350448	81	10737640
+starbug	lms_f32_taps256_n128_empty_starbug	0	3	TEST PASS	27	-	68520
+starbug	rfft2048_f32_scalar_wally	0	24	TEST PASS	132862	137	1961090
+starbug	rfft2048_f32_empty_wally	0	4	TEST PASS	27	-	68130
+starbug	rfft2048_f32_vliw_wally	0	27	TEST PASS	98300	137	1628480
+starbug	rfft2048_f32_starbug	0	23	TEST PASS	86548	136	1328240
+starbug	rfft2048_f32_empty_starbug	0	3	TEST PASS	27	-	68520
+starbug	rfft512_f32_scalar_wally	0	9	TEST PASS	28728	138	574640
+starbug	rfft512_f32_empty_wally	0	3	TEST PASS	27	-	68130
+starbug	rfft512_f32_vliw_wally	0	9	TEST PASS	25422	139	534900
+starbug	rfft512_f32_starbug	0	9	TEST PASS	23192	139	460840
+starbug	rfft512_f32_empty_starbug	0	3	TEST PASS	27	-	68520
+finished 2026-11-28 03:18:27
+
+Bring this file back to ~/Starbug:  <pkg>/results-<rice-server>-20261128-0318.tar.gz

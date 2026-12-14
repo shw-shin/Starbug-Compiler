@@ -1,0 +1,11 @@
+pc probePROBE auipc_l0         t0-addr=0 t1=7 sled=0 target=0 fallthrough=0
+PROBE auipc_l1         t0-addr=0 t1=7 sled=0 target=0 fallthrough=0
+PROBE auipc_l3         t0-addr=0 t1=7 sled=0 target=1 fallthrough=1
+PROBE jal_l0           t0-addr=4 t1=0 sled=0 target=1 fallthrough=0
+PROBE beq_taken_l0     t0-addr=2147482302 t1=0 sled=0 target=1 fallthrough=0
+PROBE bne_nottaken_l0  t0-addr=2147482110 t1=7 sled=4 target=1 fallthrough=1
+PROBE jal_l1           t0-addr=4 t1=7 sled=0 target=1 fallthrough=0
+PROBE beq_taken_l1     t0-addr=2147481722 t1=7 sled=0 target=1 fallthrough=0
+PROBE auipc_scalar     t0-addr=0 t1=7 sled=0 target=0 fallthrough=0
+summary: 0/9 failed
+Single Elf file tests are not signatured verified.

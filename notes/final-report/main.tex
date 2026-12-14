@@ -1,0 +1,896 @@
+% ELEC 554 final report -- STARBUG compiler project
+% Build: make   (latexmk -pdf main.tex)
+% Korean review companion: report.ko.md
+% Page budget (target 7 of 6-8 pages) is noted at each section.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+% palette (same as notes/report figures)
+\definecolor{sbblue}{HTML}{257DE0}
+\definecolor{sborange}{HTML}{F47230}
+\definecolor{sbaqua}{HTML}{00B894}
+\definecolor{inkgray}{HTML}{666666}
+\definecolor{axisgray}{HTML}{C2C2C2}
+\definecolor{gridgray}{HTML}{E7E7E7}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Reproducing and Improving LLVM Code Generation for STARBUG}
+
+\author{\IEEEauthorblockN{Seunghwan Shin}
+\IEEEauthorblockA{\textit{Department of Electrical and Computer Engineering} \\
+\textit{Rice University}\\
+Houston, Texas \\
+ss665@rice.edu}}
+
+\maketitle
+
+% ---------------------------------------------------------------- 0.3 p
+\begin{abstract}
+This project reproduces and improves the LLVM-based compiler backend for
+STARBUG, a RISC-V core that issues up to four instructions together when a
+compressed HINT marks them as a bundle. The team's hardware and compiler were
+rebuilt from their public repositories and run in RTL simulation with
+Verilator, cross-checked in Questa. The team's published cycle counts were
+reproduced exactly once one misdocumented option setting was identified.
+Timing the hot loops on the RTL showed that the compiler loses most cycles
+to scheduling restricted by possible memory aliasing before register
+allocation, not to lane constraints or instruction placement. Three opt-in
+changes raise the geometric-mean speedup over scalar code on the five
+headline CMSIS-DSP programs from 1.402 to 1.596: a branch-size fixpoint in
+the layout pass, scalar interleaving with LLVM's run-time alias checks, and
+a shorter packetizer look-ahead. The compiled code thus becomes 8.9\% faster
+than the team's hand-scheduled code. A corrected checker rule rejects
+PC-relative and control-flow instructions in any lane of a bundle. Upper
+bounds show that the final build still obtains only 41\% of the gain
+reachable with its own instructions. FPGA measurement is outside the scope
+of this project.
+\end{abstract}
+
+\begin{IEEEkeywords}
+RISC-V, VLIW, LLVM, compiler backend, instruction scheduling,
+hardware-software co-design
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------- reason
+\section{Reason for Selecting the Project}
+% Adapted from proposal sec. I (user's own text), tense updated.
+I learned how an instruction set architecture (ISA) influences processor
+behavior and design through coursework in computer architecture and RISC-V.
+I also gained experience with an FPGA-based AI accelerator project, which
+showed me that efficient execution depends not only on the hardware
+architecture but also on how software is organized for that hardware. These
+experiences led me to an interest in hardware-software co-design. I selected
+the Compiler for STARBUG project to study how a compiler can generate code
+that reflects the execution characteristics of a specific hardware
+architecture. Because STARBUG combines RISC-V instructions with VLIW
+execution, the project gave me an opportunity to extend my knowledge of
+processor design to compiler instruction scheduling and bundle formation, and
+to analyze how compiler optimizations tailored to a RISC-V VLIW architecture
+affect program execution.
+
+% ---------------------------------------------------------------- intro+background
+\section{Introduction and Background}
+% Condensed from proposal sec. II-A..C.
+\subsection{Hint-Delimited VLIW}
+In the RISC-V compressed instruction set, encodings of \texttt{c.li} with
+destination \texttt{x0} are reserved as HINTs: a processor that does not
+interpret them executes them as no-ops~\cite{patterson_cod,patterson_soc,riscv_c_ext}.
+STARBUG uses \texttt{c.li x0, $N$}, with $N$ from 1 to 4, as a bundle marker
+(Fig.~\ref{fig:bundle}): a STARBUG processor may issue the next $N$
+instructions together, while an ordinary RISC-V processor ignores the
+marker and runs them one after another~\cite{starbug_poster,starbug_midterm}.
+One binary therefore runs on both kinds of core. The hardware does not check
+what a bundle contains, so a bundle must be correct both as parallel issue
+and as sequential code, and ensuring this is the compiler's task.
+
+\begin{figure}[b]
+\centering
+\footnotesize
+\begin{tabular}{@{}l@{\hspace{3mm}}l@{\hspace{3mm}}l@{}}
+\toprule
+Lane & Instruction & \\
+\midrule
+ & \texttt{c.li\ \ \ \ x0, 4} & hint: next 4 form a bundle \\
+0 & \texttt{flw\ \ \ \ \ fa0, 0(a0)} & the only memory operation \\
+1 & \texttt{fmadd.s fa2, fa3, fa4, fa2} & \\
+2 & \texttt{addi\ \ \ \ a1, a1, 4} & \\
+3 & \texttt{addi\ \ \ \ a2, a2, -1} & \\
+\bottomrule
+\end{tabular}
+\caption{A STARBUG bundle. The hint marks the next four instructions, which
+must be independent of each other. A scalar RISC-V core executes the hint
+as a no-op and the rest in order.}
+\label{fig:bundle}
+\end{figure}
+
+\subsection{STARBUG Bundle Contract}
+STARBUG extends the CORE-V Wally core~\cite{cvw}, an in-order RV32 pipeline,
+to issue up to four instructions per cycle. Lanes are assigned by position in
+the bundle. The team's contract requires that bundle members be mutually
+independent (no read-after-write or write-after-write dependence among
+them), that a bundle contain at most one load or store, and that it be in lane
+0. The contract also allows branches, jumps and PC-relative instructions
+only in lane 0; Section~\ref{sec:bottleneck}-B shows that even lane 0 is
+unsafe for them. Compressed instructions may be members. The fetch unit
+declines a bundle whose hint and members cross a 64-byte instruction-cache
+line; the members then run sequentially, which is correct but loses the
+parallelism.
+
+\subsection{Existing LLVM-Based Backend}
+The STARBUG LLVM fork~\cite{starbug_llvm} adds a CPU,
+\texttt{-mcpu=starbug-vliw}, to the RISC-V backend. Its main components are
+the following.
+\begin{itemize}
+\item \emph{Loop-unrolling preferences} on LLVM IR, tuned for STARBUG.
+\item A \emph{packetizer} that runs after register allocation. It moves
+instructions within a basic block to form legal bundles and inserts a
+bundle-hint pseudo-instruction before each one, checking each bundle again
+before it emits the hint.
+\item A \emph{layout pass}, the last pass before emission, that moves or
+drops hints so that no bundle crosses a cache line.
+\item The assembly printer, which emits each hint as \texttt{c.li x0, $N$}.
+\end{itemize}
+A trace scheduler and LLVM's machine pipeliner can also be enabled, but both
+are off in the team's flow. Outside the compiler, the workspace provides a
+static checker that scans a binary for bundles that break the contract, a
+Spike-based profiler for issue slots, and the benchmark flows~\cite{starbug_ws}.
+The team reported that the compiled code reaches 95.6\% of the performance of
+its hand-scheduled code on the headline CMSIS-DSP set.
+
+\subsection{Research Question and Contributions}
+The proposal asked which compiler stage most limits the generation of safe
+and effective bundles: instruction scheduling, lane constraints or
+instruction placement. To answer it, this project reproduced the team's
+hardware and compiler flow, located where the compiled code loses cycles,
+implemented and evaluated changes guided by that analysis, and bounded how
+much speed remains. The contributions are as follows.
+\begin{itemize}
+\item A reproducible flow: the RTL runs in Verilator, agrees with Questa in
+all 125 runs compared, and reproduces every published cycle table, with one
+misdocumented option.
+\item A corrected bundle contract: every lane sees the hint's address as its
+PC, so PC-relative and control-flow instructions are unsafe in any lane, and
+the checker now enforces this.
+\item An analysis showing that the main loss is scheduling restricted by
+possible aliasing before register allocation, not lane constraints or
+placement.
+\item Three opt-in compiler changes that raise the headline geometric mean
+from 1.402 to 1.596 and make compiled code faster than hand-scheduled code on
+nine of ten programs, verified on the RTL, Spike and Questa.
+\item Upper bounds showing that the final build obtains 41\% of the gain
+reachable with its own instructions, and where the rest is lost.
+\end{itemize}
+Section~\ref{sec:setup} describes the setup, Section~\ref{sec:repro} the
+reproduction, Section~\ref{sec:bottleneck} the analysis,
+Section~\ref{sec:improve} the changes, Section~\ref{sec:eval} the
+evaluation and Section~\ref{sec:limits} the bounds and limits.
+
+% ---------------------------------------------------------------- 0.8 p
+\section{Experimental Setup}\label{sec:setup}
+% Sources: notes/report/report.md sec. 2, repos.lock,
+% experiments/2026-11-25-env-validation, 2026-11-28-embench
+\subsection{Sources and Tools}
+The hardware, compiler and benchmarks were taken from the STARBUG team's
+public GitHub repositories at the revisions the team pinned: the
+STARBUG-enabled CVW RTL~\cite{cvw}, the LLVM fork~\cite{starbug_llvm} and the
+compiler workspace with its benchmarks and tools~\cite{starbug_ws}. The LLVM
+fork (LLVM 23.0.0git) is built locally with clang and the RISC-V target only.
+Scalar code is compiled with GCC 14.2.0. The RTL is simulated with Verilator
+5.036 and cross-checked with Questa Sim-64 2023.2, and Spike 1.1.1-dev serves
+as the ISA reference. The changes described in Section~\ref{sec:improve} are
+kept on a local branch, each behind a command-line option that is off by
+default. With all of them off, the compiler produces output byte-identical to
+the pinned compiler for every benchmark in this report.
+
+\subsection{Simulation Flow}                  % Verilator patch, Questa cross-check
+The team simulated the RTL only in Questa. The pinned RTL does not build in
+Verilator: one cache module declares a signal twice, a testbench wrapper
+refers to register-file paths that no longer exist, and lint warnings are
+treated as errors. A two-file fix on a local branch makes it build without
+changing the design. To show that the fix changes no behavior, the
+unmodified RTL was also run in Questa on a Rice server for every set of
+results that this report relies on: the hardware probes (21 runs), the
+reproduced benchmark suite (80 runs) and the final programs (24 runs). In
+all 125 runs, the cycle counts, pass/fail results, signal-to-noise ratios
+(SNR) and simulation end times are identical to Verilator.
+
+Three core configurations are used. \texttt{starbug} is the four-wide core
+that honors bundle hints; its branch predictor is disabled. \texttt{rv32gc} is
+the scalar Wally core with branch prediction, on which the team measured its
+scalar baseline. \texttt{starbug\_scalar} is \texttt{starbug} with bundle
+issue turned off; it is not in the pinned tree and was generated by changing
+the one configuration line that the team's documentation names. Spike serves
+as a sequential reference: a legal bundle must give the same result as its
+instructions run one after another, so each final program's output on Spike
+is compared with its output on the RTL.
+
+\subsection{Benchmarks}                       % 10 CMSIS-DSP, 13 integer kernels
+The main suite is the team's set of ten CMSIS-DSP single-precision
+programs~\cite{cmsis_dsp}: FIR (256 taps), LMS (256 taps) and a biquad
+cascade, each on 1 and 128 samples, and DCT-IV and real FFT on 512 and 2048
+points. Five of them (\texttt{fir\_n128}, \texttt{biquad\_n128},
+\texttt{lms\_n128}, \texttt{dct4\_512} and \texttt{rfft512}) form the team's
+headline set. Each program is built with the team's Makefile targets
+unchanged: GCC \texttt{-O3} scalar code, the team's hand-scheduled assembly,
+and clang \texttt{-O3 -mcpu=starbug-vliw} with the Makefile's default backend
+options. The LLVM baseline adds one option that the team's published numbers
+require (Section~\ref{sec:repro}).
+
+A second suite is the team's 13 integer kernels (AES S-box, binary search,
+bit operations, 2-D convolution, CRC-32, dot product, FIR, IIR, matrix
+multiply, SAD, SAXPY, sort and string operations), built with the team's
+flow. The option values in Section~\ref{sec:improve} were chosen on the
+CMSIS-DSP programs, so this suite serves as a partial hold-out set. Finally,
+the team's hand-scheduled dot product, FIR and FFT test the hardware alone.
+
+\subsection{Metrics}                          % same-core warm speedup, geomean, slots, size, correctness
+\emph{Cycles.} Each benchmark harness reads \texttt{mcycle} around the kernel
+call. Builds and simulations are deterministic (an object compiled three
+times is byte-identical, and repeated runs give the same cycle count), so each
+program is run once.
+
+\emph{Speedup.} To compare with the team, the CMSIS-DSP speedup is the GCC
+scalar cycle count on \texttt{rv32gc} divided by the cycle count on
+\texttt{starbug}, summarized as the geometric mean over the five headline
+programs and over all ten. This baseline is conservative: the same scalar
+program is 3.6--30.6\% slower on \texttt{starbug}, whose branch predictor is
+off. For the integer kernels, the baseline is clang scalar code on
+\texttt{starbug\_scalar}, as in the team's flow.
+
+\emph{Correctness.} CMSIS-DSP outputs are checked by the harness's SNR test
+against golden outputs, and integer kernels by checksums against scalar code.
+Every program is also scanned by the team's static bundle checker, extended
+in Section~\ref{sec:improve}, and compared against Spike.
+
+\emph{Bundle utilization and code size.} Issue-slot use is profiled on Spike
+with the team's tools for the dominant kernel function. Spike treats a bundle
+that crosses an instruction-cache line as issued, while the RTL runs it
+sequentially, so these counts are corrected for such bundles. Code size is
+reported for the CMSIS kernel functions and for the whole \texttt{.text}
+section.
+
+% ---------------------------------------------------------------- 1.0 p
+\section{Reproducing the Baseline}\label{sec:repro}
+% Sources: notes/phase1-summary.md, phase1-verilator-report.md,
+% notes/report/report.md sec. 3-4
+\subsection{Hardware Behavior}
+Before the compiler was studied, the RTL was checked against what the
+compiler assumes. A loop of 12 independent instructions takes 12 cycles per
+iteration as scalar code, 7 cycles when its three bundles are separated by
+NOPs, and 6 cycles when the bundles follow one another, so bundles need no
+padding. An accepted hint costs no cycle of its own
+(Section~\ref{sec:bottleneck}). A bundle whose hint and members cross a
+64-byte instruction-cache line is silently declined and runs sequentially;
+avoiding this is the purpose of the backend's layout pass. Two further facts
+affect measurement: the branch predictor is disabled in the
+\texttt{starbug} configuration, and \texttt{minstret} does not count
+instructions retired in lanes 1--3, so cycle counts, not instruction counts,
+are used throughout.
+
+The team's hand-scheduled integer kernels give correct results on the RTL.
+With a warm instruction cache, the dot product, FIR and FFT kernels run
+1.47$\times$, 1.37$\times$ and 1.25$\times$ faster than scalar code, against
+1.51$\times$, 1.38$\times$ and 1.22$\times$ in the team's
+write-up~\cite{starbug_midterm}, which does not state its method. With a cold
+cache the dot product reaches only 1.15$\times$, so speedups of short
+kernels depend on the cache state.
+
+\subsection{Compiler Results}
+The ten CMSIS-DSP programs were built in all three ways and run on the RTL.
+The GCC scalar and hand-scheduled cycle counts equal the team's in all 30
+cases, and the team's table of bundle issue slots matches in all 40 values.
+The LLVM cycle counts at first differed by about 1\%. Narrowing the
+difference stage by stage showed that the build without the layout pass
+matched in all ten cases, and that the team's headline numbers were produced
+with the layout pass's conditional-branch size prediction turned off
+(\texttt{-starbug-vliw-layout-}\allowbreak\texttt{predict-cond-branch=false}), although the
+pinned default and the team's documents have it on. With the option off, the
+five headline programs match exactly (Table~\ref{tab:baseline}); with the
+default, the geometric mean is 1.387$\times$ instead of 1.402$\times$. The
+build with the option off is the LLVM baseline for the rest of this report.
+The 80 benchmark runs also match Verilator when repeated in Questa on the
+unmodified RTL.
+
+\begin{table}[t]
+\caption{Reproduced Baseline: Speedup Over GCC Scalar on \texttt{rv32gc}}
+\label{tab:baseline}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Benchmark & Scalar cyc. & Hand & LLVM & LLVM/hand \\
+\midrule
+\texttt{fir\_n128}    & 233,653 & 1.917 & 1.846 & 0.963 \\
+\texttt{biquad\_n128} &   4,635 & 1.505 & 1.479 & 0.982 \\
+\texttt{lms\_n128}    & 497,726 & 1.685 & 1.439 & 0.854 \\
+\texttt{dct4\_512}    &  64,849 & 1.274 & 1.180 & 0.926 \\
+\texttt{rfft512}      &  27,739 & 1.091 & 1.167 & 1.069 \\
+\midrule
+Geomean (5)  & & 1.465 & 1.402 & 0.956 \\
+Geomean (10) & & 1.404 & 1.366 & 0.974 \\
+\bottomrule
+\multicolumn{5}{@{}p{0.95\columnwidth}@{}}{\scriptsize All values equal
+the team's published numbers. LLVM: team Makefile defaults with branch-size
+prediction off.}
+\end{tabular}
+\end{table}
+
+LLVM reaches 95.6\% of the hand-scheduled performance on the headline set.
+It trails most on \texttt{lms\_n128} and is ahead on \texttt{rfft512}.
+\texttt{dct4\_512} fails its SNR threshold (114\,dB against 118\,dB) in every
+clang build, including plain clang without any STARBUG option, as the team
+also reports. The failure therefore comes from clang's code for this kernel,
+not from bundling, and it is carried as a known failure in all later results.
+
+\subsection{Differences From Reported Claims}
+Almost every numeric claim in the team's documents reproduces exactly.
+Besides the option above, three are described inaccurately. The reported
+1.057$\times$ code-size ratio is a ratio of all allocated bytes; the ratio
+of code alone is 1.147$\times$. A reported drop in FIR line-crossing bundles
+from 16 to 5 compares a whole-program count with a one-function count; for
+the same function it is 7 to 5. The integer-kernel static results were
+produced before the layout pass was added. Two tables, a build without
+linker relaxation or the layout pass and a line-crossing count with
+prediction on, are not reproduced by any setting tried. A claimed
+unrolling knee at factor 8 cannot be tested, because the unroll-factor
+options change no binary (Section~\ref{sec:improve}-E). Finally, the claim
+that the design was verified in Verilator does not hold for the pinned RTL
+without the fix of Section~\ref{sec:setup}-B. None of these differences
+affects the baseline numbers.
+
+% ---------------------------------------------------------------- 1.0 p
+\section{Bottleneck Analysis}\label{sec:bottleneck}
+% Sources: notes/phase3-summary.md, phase3-1-differences.md,
+% phase3-2-compiler-structure.md, experiments/2026-11-28-hw-constraints,
+% 2026-11-28-kernel-bottlenecks
+\subsection{Compiler Structure}
+The STARBUG passes run late in the backend. The packetizer forms bundles
+after register allocation. It works greedily within one basic block, looks
+up to 64 instructions ahead, ranks candidates with fixed heuristic scores
+and has no scheduling model, so it knows no instruction latencies. It puts
+at most one memory operation in a bundle, never moves a load above a store,
+and treats branches, calls and \texttt{auipc} as barriers. The layout pass
+runs last and only re-places hints so that no bundle crosses a cache line. To
+compute instruction offsets it must know the size of each conditional
+branch, which may later be compressed; instead of deriving that from the
+branch distance, it applies one global guess, the prediction option of
+Section~\ref{sec:repro}-B. It also cannot see linker relaxation, which can
+move code after the pass has run.
+
+\subsection{Hardware Constraints}
+The bundle contract allows control flow and PC-relative instructions in lane
+0. Probes on the RTL show that every lane of a bundle sees the hint's address
+as its PC. An \texttt{auipc} in lane 0 therefore computes a value 2 bytes too
+low, and a taken branch or jump in lane 0 lands 2 bytes early while the rest
+of the bundle still executes. In lanes 1--3, branches do not redirect at all,
+but a jump still writes its link register. These instructions are unsafe in
+any lane. The compiler never bundles them, but the hand-scheduled CMSIS-DSP
+code does, and it runs correctly only because of where its bundles happen to
+be placed. Integer dividers, in contrast, work correctly in every lane; a
+divide stalls the whole core, and two divides in one bundle overlap.
+
+\subsection{Per-Kernel Hot Loops}
+To find where LLVM loses cycles to hand scheduling, the hot loops of
+\texttt{lms\_n128} and \texttt{fir\_n128} were copied byte for byte from each
+binary into a test program, at the same offset within a 64-byte line so that
+their bundles and line crossings stay the same, and timed on the RTL.
+Separate probes gave the core's timing rules: an accepted bundle issues in
+one cycle with the hint free; a load or floating-point result can be used two
+cycles later; a load right after a store waits one extra cycle; and a taken
+branch costs two extra cycles, because branch prediction is off. An in-order
+model built on these rules matches the RTL within one cycle on five of the
+six loops (Table~\ref{tab:hotloops}), and the loops account for the
+benchmarks' measured cycles.
+
+\begin{table}[t]
+\caption{Hot Loops on the RTL (Cycles per Iteration of 8 Taps)}
+\label{tab:hotloops}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Hand} & \multicolumn{2}{c}{LLVM baseline} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Loop & RTL & Model & RTL & Model \\
+\midrule
+LMS filter & 30 & 30 & 30 & 29 \\
+LMS update & 41 & 38 & 53 & 53 \\
+FIR        & 29 & 28 & 30 & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \texttt{lms\_n128}, the filter loop, which carries the long dependence
+chain, takes the same time in both builds. The whole gap is the coefficient
+update loop: 12 cycles per iteration, 97\% of the difference between the two
+programs. In LLVM's version, every tap passes through one floating-point
+register: it is loaded, used in a fused multiply-add and stored, and the next
+tap reloads the same register. Each tap therefore waits for its load, for its
+multiply-add and for the load after the store, which gives 22 stall cycles
+per iteration against 10 for the hand code, which loads taps ahead and
+overlaps stores with later arithmetic. Three properties of the compiler
+combine here: register allocation has already serialized the taps before the
+packetizer runs; the packetizer may not move a load above a store, although
+the two arrays are distinct at run time; and no stage models latency. This
+contradicts the team's explanation of the gap, a longer dependence chain,
+since the loop with that chain is equal. In \texttt{fir\_n128}, both builds
+take about 30 cycles, limited by a single accumulator chain and one declined
+bundle each; LLVM's declined bundle comes from the layout pass's branch-size
+guess, not from linker relaxation.
+
+\subsection{Ranked Candidates}
+These findings point to six candidate changes, ranked by the evidence:
+(1) latency-aware scheduling before register allocation, for the stalls in
+the LMS update loop; (2) alias information that lets loads pass stores to
+distinct arrays; (3) branch sizes computed from actual distances in the
+layout pass, for the FIR line crossing; (4) a checker rule that rejects
+PC-relative and control-flow instructions in any lane; (5) finding why the
+unroll-factor options change no binary; and (6) several accumulators for the
+reduction loops. The answer to the proposal's question is thus that
+instruction scheduling, and the information it lacks, limits the
+compiler most. Instruction placement costs a few percent on FIR, and none of
+the measured losses came from the lane constraints.
+
+% ---------------------------------------------------------------- 1.3 p
+\section{Compiler Improvements}\label{sec:improve}
+% Sources: notes/phase4-summary.md sec. 4.2, patches/
+The candidates were taken in the order 4, 3, 1, 2, 5, 6. Four changes were
+adopted: a checker rule and three compiler options. Each compiler change is
+an option that is off by default, so the baseline is unchanged unless it is
+requested. Fig.~\ref{fig:pipeline} shows where each change acts, and
+Table~\ref{tab:changes} summarizes them. Speedups below are the team-method
+geometric means over the five headline programs; Section~\ref{sec:eval}
+gives the complete results.
+
+\begin{figure}[t]
+\centering
+\input{figures/pipeline.tex}
+\caption{Where each change acts in the compiler. STARBUG-specific passes are
+shaded. Below the dashed line, register allocation has fixed which register
+each value uses, so reordering there cannot undo a serialization made
+earlier. Gray notes mark trials that were not adopted.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Summary of the Changes (Geomean: Team Method, Five Headline Programs)}
+\label{tab:changes}
+\centering
+\footnotesize
+\begin{tabular}{@{}llllp{0.36\textwidth}@{}}
+\toprule
+ & Change & Stage & Geomean & Main effect \\
+\midrule
+A & Any-lane rule for PC-relative and control flow & Bundle checker & no binary change
+  & Hand CMSIS-DSP: 6 $\rightarrow$ 36 unsafe bundles; LLVM: 0 \\
+B & Branch-size fixpoint & Layout pass & 1.402 $\rightarrow$ 1.416
+  & Hint offsets exact in every function; \texttt{fir\_n128} $-3.2$\% \\
+C & Scalar interleave 4 with run-time alias check & Loop vectorizer & 1.416 $\rightarrow$ 1.540
+  & \texttt{lms\_n128} $-24.8$\%, \texttt{fir\_n128} $-8.5$\%; overlap test 485/485 \\
+D & Look-ahead 4 (existing option) & Packetizer & 1.540 $\rightarrow$ 1.596
+  & Fewer load-to-use stalls; integer kernels 1.577 $\rightarrow$ 1.634 \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\emph{Not adopted}} \\
+ & \texttt{-mtune} scheduling models & Pre-RA scheduler & no gain & LMS update loop unchanged; 10-program mean lower \\
+ & Honor unroll factor & Loop unroller & unchanged & Integer knee at factor 4, not 8; CMSIS-DSP unaffected \\
+ & Four accumulators with look-ahead 4 & Loop vectorizer & 1.657 & Integer SAD 10\% slower \\
+ & Forced interleave on every loop & Loop vectorizer & 1.596 & Integer 2-D convolution 40\% slower \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Checker Rule for PC-Relative and Control-Flow Instructions}
+The team's static checker, like its contract, allowed \texttt{auipc}, jumps
+and branches in lane 0. Following Section~\ref{sec:bottleneck}-B, the checker
+now rejects them in any lane, and the contract text states the measured
+behavior. The rule changes no binary. All LLVM programs remain free of
+unsafe bundles, because the packetizer never bundles these instructions. The
+hand-scheduled CMSIS-DSP programs, however, go from 6 to 36 unsafe bundles,
+in FIR, DCT-IV and biquad. They run correctly only because of their layout.
+
+\subsection{Branch-Size Fixpoint in the Layout Pass}
+The layout pass sized every conditional branch with one global guess
+(Section~\ref{sec:bottleneck}-A). In the FIR hot loop, a branch that the
+assembler compresses to two bytes was counted as four, so the following hint
+was placed two bytes off and its bundle crossed a line and was declined. The
+new option \texttt{-starbug-vliw-layout-branch-fixpoint} sizes branches the
+way the assembler does. All compressible branches start short; each round
+widens those whose target is out of the compressed range, until nothing
+changes. With it, the hint offsets predicted by the pass match the object
+files in every function; before, 10 of 29 functions per benchmark were wrong.
+The line crossings in the FIR and LMS kernels disappear, \texttt{fir\_n128}
+runs 3.2\% faster, and the geometric mean rises from 1.402 to 1.416. The
+change also outperforms both settings of the prediction option, so that
+option no longer matters. The remaining line crossings in DCT-IV and FFT come
+from linker relaxation of calls, which the pass cannot see.
+
+\subsection{Runtime Alias Checks With Scalar Interleaving}
+The first trial targeted the LMS stalls with a latency model. Four existing
+LLVM scheduling models, selected with \texttt{-mtune}, left the LMS update
+loop unchanged and lowered the ten-program mean. The cause is aliasing. In C,
+the LMS state and coefficient arrays may overlap, so no pass may move the
+next tap's load above the previous tap's store. A diagnostic copy of the
+kernel that declares the arrays \texttt{restrict} let LLVM's existing
+scheduler pipeline the loop before register allocation, with no latency
+model, and \texttt{lms\_n128} became 21.3\% faster. The team's no-alias
+options act in the packetizer, after register allocation, which is too late:
+they give 0.1\% or nothing.
+
+\texttt{restrict} cannot be assumed for library code, but LLVM can establish
+the same fact at run time. Its loop vectorizer can version a loop: it checks
+at run time that the arrays do not overlap and, if so, runs a copy marked as
+alias-free. On STARBUG this never happens. The core has no vector registers,
+so the maximum interleave factor for scalar loops is 1 and the vectorizer
+returns at once. Moreover, LLVM refuses scalar interleaving that needs
+run-time checks, leaving such loops to the unroller. A new option,
+\texttt{-starbug-vliw-scalar-interleave=$N$}, sets STARBUG's interleave factor
+for scalar loops. A new target hook, false by default for every target and
+true for STARBUG when the option is set, lets these loops use run-time
+checks. The cost model still decides for each loop.
+
+Correctness rests on the overlap check. A new test runs 485 cases on the RTL
+with overlapping and non-overlapping arrays of many offsets and lengths,
+including the real LMS kernel with its coefficients placed inside its state
+buffer. All cases match unoptimized reference code. A negative control that
+falsely declares the arrays \texttt{restrict} fails 35 cases, showing that
+the test detects wrong reordering. With $N=4$, \texttt{lms\_n128} runs 24.8\%
+faster and \texttt{fir\_n128} 8.5\% faster, and the geometric mean rises from
+1.416 to 1.540. About two thirds of the gain comes from the alias check
+alone; the rest comes from the vectorizer splitting each sum into two
+accumulators, which the benchmarks' \texttt{-ffast-math} allows. Factors 2 and
+8 give 1.531 and 1.540, so the result is not sensitive to $N$.
+
+\subsection{Packetizer Look-Ahead Limit}
+After the previous change, the FIR and LMS filter loops already have two
+accumulators, enough to cover the two-cycle floating-point latency; four
+accumulators add only 1.1\%. The loop model of Section~\ref{sec:bottleneck}-C
+showed a different limit. Each 16-tap iteration has 32 loads, so the
+one-memory-operation rule sets a floor of 34 cycles, yet the FIR and LMS
+loops took 51 and 53 cycles, with 12--14 load-to-use stalls. The packetizer
+looks up to 64 instructions ahead and pulls each multiply-add into the bundle
+right after its load, which forces a stall. The existing option
+\texttt{-starbug-vliw-packetizer-lookahead} limits this window. With the two
+accumulators of the final build, a window of 4 lowers both loops to 48
+cycles in the model. The window matters more when there is more independent
+work: with four accumulators, it lowers the FIR loop from 50 to 38 cycles,
+close to the floor, and windows both smaller and larger are worse
+(Fig.~\ref{fig:lookahead}). On the RTL, look-ahead 4 raises the geometric
+mean from 1.540 to 1.596 and the integer kernels from 1.577 to 1.634. No
+compiler code changes.
+
+\begin{figure}[t]
+\centering
+\input{figures/lookahead.tex}
+\caption{Packetizer look-ahead against loop-model cycles per 16 taps, with
+four accumulators. The dashed line is the floor set by one memory operation
+per bundle. The default window is 64.}
+\label{fig:lookahead}
+\end{figure}
+
+\subsection{Options Tried and Not Adopted}
+Three further options were measured and not adopted. The unroll-factor
+options turned out to be dead code: the target sets an unroll count, but the
+unroller resets it before choosing one. A new option,
+\texttt{-starbug-vliw-honor-unroll-factor}, makes the count take effect. On
+the integer kernels, the best factor is 4, not 8 as the team reported, and
+factors of 16 and 32 lose heavily. CMSIS-DSP is unaffected, because its
+loops have run-time trip counts. Four accumulators together with the
+look-ahead limit give 1.657 on CMSIS-DSP, but slow the integer SAD kernel by
+10\%. Forcing interleaving on every loop gives 1.596, but makes the integer
+2-D convolution 40\% slower. The final build is therefore the LLVM baseline
+with the branch-size fixpoint, scalar interleave factor 4 and look-ahead 4.
+
+% ---------------------------------------------------------------- 1.2 p
+\section{Evaluation}\label{sec:eval}
+% Sources: notes/phase4-summary.md sec. 4.3-4.4,
+% experiments/2026-11-29-phase4-verify, 2026-11-29-phase4-perf
+This section evaluates the final build, the LLVM baseline with changes B,
+C and D of Section~\ref{sec:improve}, on 24 programs: the ten CMSIS-DSP
+programs, the 13 integer kernels and the overlap test.
+
+\subsection{Correctness}
+With all new options off, the compiler reproduces the pinned compiler's
+binaries for every program. For the final build, the extended checker finds
+no unsafe bundle in any of the 24 programs. On the RTL, nine CMSIS-DSP
+programs pass their SNR tests and \texttt{dct4\_512} fails as in every clang
+build (Section~\ref{sec:repro}-B); all 13 integer checksums and all 485
+overlap cases are correct. Spike, which ignores the hints and runs each
+program sequentially, gives the same results as the RTL for all 24 programs,
+so every bundle that was formed computes the sequential result. The
+unmodified RTL in Questa gives the same results, cycle counts and end times
+as Verilator for all 24. SNR changes only where a sum is split into two
+accumulators, which the benchmarks' \texttt{-ffast-math} permits: it rises
+from 129 to 137\,dB on \texttt{fir\_n128} and falls from 138 to 132\,dB on
+\texttt{lms\_n1}, against a threshold of 80\,dB.
+
+\subsection{Performance}
+Fig.~\ref{fig:steps} shows the geometric mean after each change. The final
+build reaches 1.596$\times$ on the five headline programs and 1.585$\times$
+on all ten, against 1.402$\times$ and 1.366$\times$ for the baseline and
+1.465$\times$ and 1.404$\times$ for the hand-scheduled code. It is therefore
+8.9\% faster than hand scheduling on the headline set and 12.9\% faster on
+all ten, where the baseline was 4.4\% and 2.6\% slower. Table~\ref{tab:perbench} gives
+the cycle counts. The final build is faster than hand-scheduled code on nine
+of ten programs; the exception is \texttt{dct4\_512}, at 0.979 of the hand
+code. The largest gains are on LMS and FIR, where changes C and D act. The
+conclusion does not depend on the scalar baseline: against GCC scalar code on
+the same \texttt{starbug} core the headline speedup rises from 1.638$\times$
+to 1.866$\times$, and against clang scalar code from 1.719$\times$ to
+1.958$\times$.
+
+One caveat applies to the comparison with hand scheduling. The hand-scheduled
+programs contain 36 bundles that the any-lane rule of
+Section~\ref{sec:improve}-A rejects. ``Faster than hand scheduling'' thus
+compares legal compiled code with hand code that the stricter checker would
+not accept.
+
+\begin{figure}[t]
+\centering
+\input{figures/steps.tex}
+\caption{Geometric-mean speedup (team method) after each change, and of the
+hand-scheduled code. B: branch-size fixpoint; C: scalar interleave with
+run-time alias check; D: look-ahead 4.}
+\label{fig:steps}
+\end{figure}
+
+\begin{table}[t]
+\caption{CMSIS-DSP Cycles on the RTL}
+\label{tab:perbench}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Benchmark & Hand & Baseline & Final & \parbox[b]{8mm}{\raggedleft Final/ base} & \parbox[b]{8mm}{\raggedleft Hand/ final} \\
+\midrule
+\texttt{biquad\_n1}            &     136 &     132 &     132 & 1.000 & 1.030 \\
+\texttt{biquad\_n128}$^\ast$   &   3,079 &   3,134 &   3,038 & 0.969 & 1.013 \\
+\texttt{dct4\_2048}            & 228,987 & 237,825 & 221,788 & 0.933 & 1.032 \\
+\texttt{dct4\_512}$^\ast$      &  50,903 &  54,972 &  52,011 & 0.946 & 0.979 \\
+\texttt{fir\_n1}               &   2,123 &   2,179 &   1,625 & 0.746 & 1.306 \\
+\texttt{fir\_n128}$^\ast$      & 121,898 & 126,546 & 107,831 & 0.852 & 1.130 \\
+\texttt{lms\_n1}               &   3,619 &   4,035 &   2,637 & 0.654 & 1.372 \\
+\texttt{lms\_n128}$^\ast$      & 295,351 & 345,839 & 231,411 & 0.669 & 1.276 \\
+\texttt{rfft2048}              &  98,300 &  89,155 &  85,159 & 0.955 & 1.154 \\
+\texttt{rfft512}$^\ast$        &  25,422 &  23,775 &  23,713 & 0.997 & 1.072 \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\scriptsize $^\ast$Headline set. Hand/final $>1$: the final build is faster.}
+\end{tabular}
+\end{table}
+
+\subsection{Bundle Utilization}
+Issue-slot use was profiled on Spike with the team's tools, for the dominant
+kernel function of each program (Table~\ref{tab:ilp}). ILP is the number of
+payload instructions per issue cycle, a bundle counting as one cycle. The
+effective ILP counts line-crossing bundles as sequential, as the RTL runs
+them. On the headline set, the effective ILP rises only from 1.490 to 1.518,
+although the cycle counts fall by 12\%. The changes thus remove stalls
+rather than fill bundles: LMS and FIR gain ILP, while the FFT butterfly loses
+ILP (2.036 to 1.800 on \texttt{rfft512}) and still becomes slightly faster.
+Because Spike does not model latency, issue-slot counts do not predict
+cycles on this core, and cycle counts remain the primary metric. Two further
+points follow from the table. In the final build, no bundle in a dominant
+function is declined except in DCT-IV, so ILP and effective ILP coincide.
+And the hand-scheduled code's lead in raw ILP shrinks once its declined
+bundles are counted, from 1.513 to 1.400 on the headline set.
+
+\begin{table}[t]
+\caption{Issue-Slot Use of the Dominant Kernel Function (Spike)}
+\label{tab:ilp}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Hand} & Baseline & \multicolumn{2}{c}{Final} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(l){5-6}
+Benchmark & ILP & Eff. & Eff. & Eff. & Cov.\,\% \\
+\midrule
+\texttt{biquad\_n1}           & 2.537 & 2.210 & 1.893 & 1.947 & 82.5 \\
+\texttt{biquad\_n128}$^\ast$  & 2.608 & 2.102 & 1.941 & 2.002 & 85.3 \\
+\texttt{dct4\_2048}           & 1.331 & 1.251 & 1.080 & 1.088 & 18.1 \\
+\texttt{dct4\_512}$^\ast$     & 1.333 & 1.266 & 1.084 & 1.092 & 18.6 \\
+\texttt{fir\_n1}              & 1.386 & 1.345 & 1.266 & 1.282 & 39.0 \\
+\texttt{fir\_n128}$^\ast$     & 1.560 & 1.479 & 1.352 & 1.479 & 56.7 \\
+\texttt{lms\_n1}              & 1.381 & 1.258 & 1.193 & 1.296 & 39.7 \\
+\texttt{lms\_n128}$^\ast$     & 1.462 & 1.367 & 1.268 & 1.384 & 48.5 \\
+\texttt{rfft2048}             & 2.616 & 2.024 & 2.042 & 1.973 & 71.3 \\
+\texttt{rfft512}$^\ast$       & 1.000 & 1.000 & 2.036 & 1.800 & 64.7 \\
+\midrule
+Geomean (5)                   & 1.513 & 1.400 & 1.490 & 1.518 & \\
+Geomean (10)                  & 1.632 & 1.481 & 1.467 & 1.496 & \\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{\scriptsize $^\ast$Headline set.
+Eff.: line-crossing bundles counted as sequential. Cov.: share of payload
+issued in bundles. The hand-scheduled \texttt{rfft512} uses no bundles in
+this function.}
+\end{tabular}
+\end{table}
+
+\subsection{Code Size}
+Change C keeps the original loop as the fallback for overlapping arrays, so
+versioned loops exist twice, together with their overlap checks. The CMSIS
+kernel functions grow from 41,162 to 59,446 bytes (44\%). For whole programs,
+\texttt{.text} grows by 12.5\% (18,340 bytes over the suite), comparable to
+the 19,898 bytes that the team's hand-scheduled code adds over GCC. The
+integer kernels' code shrinks by 2\%.
+
+\subsection{Integer Kernels}
+The integer kernels, on which no option value was chosen, improve from
+1.579$\times$ to 1.634$\times$ over clang scalar code, almost entirely
+through the look-ahead limit. The AES S-box kernel gains 17.5\%, SAD 8.7\%
+and the bit operations 4.8\%; the largest loss is 1.8\%, on binary search.
+All checksums are unchanged at every step.
+
+% ---------------------------------------------------------------- 0.8 p
+\section{Upper Bounds and Limitations}\label{sec:limits}
+% Sources: experiments/2026-12-07-upper-bound,
+% notes/limits-and-alternatives.md; Table IV
+\begin{table}[t]
+\caption{Speedups and Upper Bounds (Team Method, Geomean)}
+\label{tab:bounds}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & 5 headline & All 10 \\
+\midrule
+LLVM baseline                 & 1.402 & 1.366 \\
+Hand-scheduled                & 1.465 & 1.404 \\
+Final build                   & 1.596 & 1.585 \\
+Bound (a): same code, ideal schedule & 2.460 & 2.304 \\
+Bound (b): essential work only & 3.189 & 3.080 \\
+\midrule
+Gain reached, (a) / (b) & 41\% / 27\% & 45\% / 28\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\caption{Remaining Limits, Alternatives and Model Estimates (Team-Method Geomean, Five Headline Programs; Final Build 1.596)}
+\label{tab:alternatives}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lL{0.25\textwidth}L{0.18\textwidth}L{0.26\textwidth}L{0.21\textwidth}@{}}
+\toprule
+ & Limit & Size now & Alternative & Estimated effect \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\emph{Compiler}} \\
+A1 & No overlap across loop iterations & 31\% of cycles (FFT 31--42\%) & Modulo scheduling or latency-aware packetizer & Up to bound (a), 2.460 \\
+A2 & In-place calls fail the overlap check & DCT-IV only & Accept source $=$ destination for element-wise loops & 1.646 (DCT-IV $-13$ to $-14$\%) \\
+A3 & Biquad stages run one after another & Dependence chain sets bound (a) & Interleave the stages & Up to $\sim$1,060 fewer cycles on \texttt{biquad\_n128} \\
+A4 & Code size of versioned loops & CMSIS kernels $+44$\% & Interleave only where it pays & Not estimated \\
+A5 & Line crossings after linker relaxation & 41 bundles & Lay out after linking & 1.610 \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\emph{Hardware}} \\
+B1 & One memory operation per bundle & Sets every bound (b) & Second load/store port & Bound (b) 3.189 $\rightarrow$ 5.223 \\
+B2 & Branch prediction off in \texttt{starbug} & Taken branch $+2$ cycles & Enable the predictor & 1.650 (perfect prediction) \\
+B3 & Data-cache misses & Up to 23\% of cycles & Larger cache or prefetching & 1.697 (no misses) \\
+B4 & All lanes see the hint address as PC & 36 unsafe hand bundles & Per-lane PC, or keep the checker rule & Correctness, not speed \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{How Far From the Limit}
+Being faster than hand-scheduled code does not show how much speed is left.
+Two upper bounds answer that question for the ten CMSIS-DSP programs. Bound
+(a) keeps the final build's dynamic instruction stream, its block order, its
+branch costs and its cache misses, and schedules the instructions of each
+block ideally under the hardware rules (at most four instructions and one
+memory operation per bundle), with unlimited register renaming. It shows what
+the scheduler and packetizer leave. Bound (b) keeps only the essential work:
+the data loads and stores, the floating-point operations and their dependence
+chains, and the data-cache misses. Integer work, control and spills are free.
+It shows what the whole compiler leaves. Both bounds come from an in-order
+issue model that uses the timing rules of Section~\ref{sec:bottleneck}-C,
+applied to Spike traces of the measured kernel region. The model plus the
+miss cycles counted by the RTL's performance counters lies within $-7.1$\%
+to 0\% of the RTL cycle count in all 40 runs checked.
+
+
+
+\begin{figure}[t]
+\centering
+\input{figures/breakdown.tex}
+\caption{Where the final build's cycles go. Essential work is bound (b);
+code overhead is the difference between bounds (a) and (b), plus
+instruction-cache misses; schedule loss is the difference between the
+modeled cycles and bound (a); the rest is not modeled.}
+\label{fig:breakdown}
+\end{figure}
+
+The final build is far from both bounds (Table~\ref{tab:bounds}). On the
+headline set it achieves 41\% of the gain reachable with its own
+instructions and 27\% of the gain reachable with only the essential work.
+Fig.~\ref{fig:breakdown} shows where its cycles go. On average 31\% of them
+on the headline set are schedule loss: cycles that the same instructions,
+packed better, would not need. The loss is largest in the FFT-based programs
+(31--42\%). Their loops load, run a chain of dependent floating-point
+operations and store, and the next iteration's loads wait for those stores,
+so the chain latency is never hidden. LMS and FIR, in contrast, spend 62--72\%
+of their cycles on essential memory work and are close to the memory floor.
+Two other findings point to specific compiler work. The DCT-IV kernel calls
+element-wise helper functions in place, with the source equal to the
+destination. The overlap check of change C rejects this case, although it
+is safe, so these calls run the serialized copy of the loop. The biquad code
+runs its three filter stages one after another, each with a four-cycle
+recurrence per sample, although the source allows interleaving them. For an
+ideal compiler, the single memory port is the limit: in every program, bound
+(b) is set by the number of memory operations, not by issue width or
+dependence chains.
+
+\subsection{Limits and Alternatives}
+Table~\ref{tab:alternatives} lists the main remaining limits, an alternative
+for each, and an estimate of its effect. The estimates reuse the traces and
+model above; they are not measurements. The largest compiler gain would come
+from overlapping loop iterations, through modulo scheduling or a
+latency-aware packetizer, up to bound (a). The cheapest gains are accepting
+in-place calls in the overlap check and enabling the branch predictor in the
+\texttt{starbug} configuration. Beyond about 3.2$\times$, only a second
+memory port or an algorithm with fewer memory operations would help.
+
+
+
+\subsection{Limits of the Method}
+Several limits apply to the evidence. The option values (interleave factor
+4, look-ahead 4) were chosen on the CMSIS-DSP programs, and the integer
+kernels are only a partial hold-out. All results come from one hardware
+configuration, with branch prediction off, 64-byte lines and 16\,KiB caches.
+The team-method speedup divides by GCC scalar cycles on a different core;
+same-core and clang-scalar ratios are therefore reported beside it. The
+hand-scheduled reference breaks the any-lane rule, so claims of beating it
+compare against code that the stricter checker rejects. \texttt{dct4\_512}
+fails its SNR threshold in every clang build, a problem not investigated
+here. The bounds assume unlimited renaming registers, a perfect layout and
+unchanged miss cycles; they are ceilings, not targets, and the model's
+agreement with the RTL supports its rules, not the reachability of the
+bounds. Finally, the team's Questa version is unknown; the cross-check used
+Questa 2023.2.
+
+% ---------------------------------------------------------------- 0.2 p
+\section{Conclusion}
+This project rebuilt the STARBUG hardware and LLVM backend from the team's
+public sources and reproduced the published results exactly, once one
+layout option was set as the team had actually used it. The analysis answers
+the proposal's question. Instruction scheduling limits the compiler most,
+and its root cause is missing alias information before register allocation.
+Instruction placement costs a few percent, and no measured loss came from
+the lane constraints. Three opt-in changes raise the geometric-mean speedup
+from 1.402$\times$ to 1.596$\times$ on the headline set and from
+1.366$\times$ to 1.585$\times$ on all ten programs: LLVM's run-time alias
+checks enabled on a core without vector registers, branches sized as the
+assembler sizes them, and a shorter packetizer look-ahead. The compiled code
+is now faster than the team's hand-scheduled code, which the corrected
+checker partly rejects. With the options off, the compiler's output is
+unchanged, and every final program gives the same results on the RTL, on
+Spike and in Questa. The final build still reaches only 41\% of the gain its
+own instructions allow. Overlapping loop iterations is the next compiler
+step, and beyond about 3.2$\times$ only a second memory port or an algorithm
+with fewer memory operations would help.
+
+\section*{Acknowledgment}
+I would like to thank Professor Simar for supporting this project. I also
+thank David Harris and the OpenHW Group for the open-source CVW core used in
+this project.
+
+% ---------------------------------------------------------------- 0.5 p
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

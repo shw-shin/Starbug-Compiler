@@ -1,0 +1,13 @@
+=== dynamic bundle straddle: rfft512_f32_vliw_wally.elf (line = 64 B) ===
+  bundle executions      : 2271
+  declined (straddle)    : 635 (28.0%)
+  payload slots in bundles: 7827
+  slots lost to straddle : 2348 (30.0%)
+  extra issue cycles     : 2348  (= 2348 scalar issues vs 635 bundled)
+
+  function                                      live  declined  declined%
+  arm_rfft_fast_f32                              901       383      29.8%
+  arm_cfft_f32                                   735       251      25.5%
+  arm_bitreversal_32                               0         1     100.0%
+  arm_bitreversal_64                               0         0       0.0%
+  arm_bitreversal_16                               0         0       0.0%

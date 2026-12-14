@@ -1,0 +1,115 @@
+<title>Starbug Phases 1–4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical report read and shared by colleagues
+   IDEA a research report's front page: finding as title, key figures, the step chart
+   PICTURE the phase 4 step chart (figure 5), large, beside the key figures
+   COLOUR white ground, near-black ink, the figures' blue #257de0 leading, orange for the hand-scheduled reference
+   TYPE Inter 800 for the title, Inter / Noto Sans KR for text
+   LAYOUT laptop: title across the top, chart left two-thirds, figures column right; phone: title, chart, figures, then the document */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#14161a,#e9ecef);--ink2:light-dark(#5b6168,#a3a9b0);--rule:light-dark(#e3e6ea,#2b3036);--blue:light-dark(#1f6fd1,#5aa2f0);--orange:#f47230;--panel:light-dark(#f5f7f9,#1a1d21);--code:light-dark(#f1f3f5,#1d2125)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink);max-width:62ch;margin:0}
+.meta{color:var(--ink2);font-size:14px;margin:10px 0 0}
+.lang{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-size:14px;padding:8px 14px;border:0;background:transparent;color:var(--ink2);cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:28px;align-items:stretch}
+.chart{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px;display:flex;align-items:center}
+.chart img{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-rows:repeat(4,auto);gap:0;border-top:2px solid var(--ink)}
+.stat{padding:14px 0;border-bottom:1px solid var(--rule)}
+.stat b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.01em;font-weight:800;white-space:nowrap}
+.stat b em{font-style:normal;color:var(--blue)}
+.stat span{color:var(--ink2);font-size:14px}
+.doc{max-width:900px;margin:0 auto}
+.doc h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:56px 0 14px;padding-top:18px;border-top:2px solid var(--ink)}
+.doc h3{font-size:20px;margin:34px 0 10px}
+.doc p,.doc li{max-width:72ch}
+.doc ul,.doc ol{padding-left:1.3em}
+.doc li{margin:4px 0}
+.doc a{color:var(--blue)}
+.doc code,.path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.doc pre{background:var(--code);padding:14px;border-radius:8px;font-size:14px;line-height:1.45}
+.doc pre code{background:none;padding:0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:14.5px;width:100%}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:7px 10px;vertical-align:top}
+td[style*=right],th[style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}
+figure{margin:24px 0 6px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px}
+figure img{width:100%;height:auto;display:block}
+figure+p em,.doc p>em:only-child{color:var(--ink2);font-size:14.5px}
+pre.mermaid{background:light-dark(#fff,#fff);color:#14161a;border:1px solid var(--rule);text-align:center;min-width:560px}
+.foot{color:var(--ink2);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;column-gap:16px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1><span data-lang="en">Starbug: reproduced, then improved</span><span data-lang="ko" lang="ko">Starbug: 재현하고, 개선하다</span></h1>
+        <p class="lede"><span data-lang="en">Every published hardware and compiler number reproduces exactly from the team's pinned sources. Three opt-in compiler changes then take the LLVM back end from 95.6% to 108.9% of the team's hand-scheduled performance, correct on RTL, Spike and Questa.</span><span data-lang="ko" lang="ko">팀이 발표한 하드웨어와 컴파일러 수치가 고정한 소스에서 모두 정확히 재현된다. 이어서 켜야 작동하는 컴파일러 변경 세 개로 LLVM 백엔드가 팀 손 스케줄 성능의 95.6%에서 108.9%가 되고, RTL, Spike, Questa에서 모두 정확하다.</span></p>
+        <p class="meta"><span data-lang="en">Phases 1–4 overview · 2026-11-29 · RTL cycles on the starbug core (Verilator, cross-checked on Questa)</span><span data-lang="ko" lang="ko">1–4단계 개요 · 2026-11-29 · starbug 코어의 RTL 사이클 (Verilator, Questa로 교차 확인)</span></p>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="btn-en" data-set="en" aria-pressed="false">English</button>
+        <button type="button" id="btn-ko" data-set="ko" aria-pressed="true">한국어</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="chart"><img src="figures/fig5_phase4_steps.png" alt="Geomean speedup step by step: baseline 1.402, branch fixpoint 1.416, scalar interleave 1.540, look-ahead 1.596; hand-scheduled 1.465"></div>
+      <div class="stats">
+        <div class="stat"><b>1.402 → <em>1.596</em></b><span data-lang="en">team-method geomean speedup, 5 headline CMSIS-DSP benchmarks (hand: 1.465)</span><span data-lang="ko" lang="ko">팀 방식 기하평균 속도 향상, 대표 CMSIS-DSP 벤치 5개 (손 스케줄: 1.465)</span></div>
+        <div class="stat"><b>0.956 → <em>1.089</em></b><span data-lang="en">LLVM / hand-scheduled; faster than hand on 9 of 10 benchmarks</span><span data-lang="ko" lang="ko">LLVM / 손 스케줄. 벤치 10개 중 9개에서 손보다 빠름</span></div>
+        <div class="stat"><b>30/30 · 5/5 · 40/40</b><span data-lang="en">team tables reproduced to the cycle (scalar and hand, LLVM V2, issue slots)</span><span data-lang="ko" lang="ko">사이클까지 재현한 팀 표 (스칼라·손, LLVM V2, 발행 슬롯)</span></div>
+        <div class="stat"><b>24/24</b><span data-lang="en">final programs identical on Questa and Verilator; Spike = RTL</span><span data-lang="ko" lang="ko">최종 프로그램이 Questa와 Verilator에서 동일, Spike = RTL</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+<!--DOC_EN-->
+<!--DOC_KO-->
+</main>
+
+<footer class="band foot"><div class="wrap"><span data-lang="en">Source: notes/report/report.md and report.ko.md in the Starbug workspace; this page is generated by notes/report/make_html.py. Figures: notes/report/make_figures.py.</span><span data-lang="ko" lang="ko">원본: Starbug 작업 공간의 notes/report/report.ko.md와 report.md. 이 페이지는 notes/report/make_html.py가 만든다. 그림: notes/report/make_figures.py.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+{
+  const els = () => document.querySelectorAll("[data-lang]");
+  const renderMermaid = () => {
+    try {
+      if (!window.mermaid) return;
+      const nodes = document.querySelectorAll('article:not([hidden]) pre.mermaid:not([data-processed])');
+      if (nodes.length) window.mermaid.run({ nodes: Array.from(nodes) });
+    } catch (e) { /* diagrams stay as text */ }
+  };
+  const setLang = (l) => {
+    els().forEach(e => { e.hidden = e.getAttribute("data-lang") !== l; });
+    document.documentElement.lang = l;
+    document.getElementById("btn-en").setAttribute("aria-pressed", String(l === "en"));
+    document.getElementById("btn-ko").setAttribute("aria-pressed", String(l === "ko"));
+    try { localStorage.setItem("starbug-report-lang", l); } catch (e) {}
+    renderMermaid();
+  };
+  try { if (window.mermaid) window.mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "strict" }); } catch (e) {}
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.getAttribute("data-set"))));
+  let start = "ko";
+  try { start = localStorage.getItem("starbug-report-lang") || "ko"; } catch (e) {}
+  setLang(start === "en" ? "en" : "ko");
+}
+</script>

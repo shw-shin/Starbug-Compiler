@@ -1,0 +1,12 @@
+=== dynamic bundle straddle: lms_f32_taps256_n1_starbug.elf (line = 64 B) ===
+  bundle executions      : 128295
+  declined (straddle)    : 24515 (19.1%)
+  payload slots in bundles: 267681
+  slots lost to straddle : 57446 (21.5%)
+  extra issue cycles     : 57446  (= 57446 scalar issues vs 24515 bundled)
+
+  function                                      live  declined  declined%
+  arm_lms_f32                                 103314     24415      19.1%
+  test_main                                      456        98      17.7%
+  snr_f32                                          6         2      25.0%
+  arm_lms_init_f32                                 4         0       0.0%

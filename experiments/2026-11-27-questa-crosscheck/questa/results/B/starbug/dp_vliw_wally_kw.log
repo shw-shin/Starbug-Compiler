@@ -1,0 +1,69 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -debugDB -voptargs=""+acc"" -c -lib wkdir/starbug_xcheck testbenchopt "+TEST=dp_vliw_wally_kw.elf" "+ElfFile=<pkg>/elfs/dp_vliw_wally_kw.elf" -fatal 7 -suppress 3829 -do "onbreak {resume}; onerror {quit -f}; run -all; quit -f" 
+# Start time: 23:27:16 on Nov 27,2026
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //
+# Loading sv_std.std
+# Loading work.cvw(fast)
+# Loading work.testbench_sv_unit(fast)
+# Loading work.testbench(fast)
+# Loading work.instrTrackerTB(fast)
+# Loading work.instrNameDecTB(fast)
+# Loading work.watchdog(fast)
+# Loading work.loggers(fast)
+# Loading work.tlbcamline(fast)
+# Loading work.pmpadrdec(fast)
+# Loading work.cacheway(fast)
+# Loading work.cacheway(fast__1)
+# ** Note: (vsim-8716) Reusing existing debug database vsim.dbg.
+# onbreak {resume}
+#  Warning: onbreak command for use within macro
+#  onerror {quit -f}
+#  Warning: onerror command for use within macro
+#  run -all
+# UART InitializedKWRAP dot_product call=1 cycles=430 instret=184 sum_cycles=430 checksum=b123a6e7
+# output[0] = 400
+# output[1] = 768
+# output[2] = 818
+# output[3] = 1007
+# output[4] = 1232
+# output[5] = 1580
+# output[6] = 1793
+# output[7] = 2057
+# output[8] = 1417
+# output[9] = 1867
+# output[10] = 1945
+# output[11] = 1697
+# output[12] = 2165
+# output[13] = 1935
+# output[14] = 2431
+# output[15] = 2601
+# output[16] = 3330
+# output[17] = 3360
+# output[18] = 2730
+# output[19] = 2730
+# output[20] = 2714
+# output[21] = 1938
+# output[22] = 1452
+# output[23] = 1120
+# output[24] = 230
+# output[25] = -232
+# output[26] = -52
+# output[27] = 368
+# output[28] = 488
+# output[29] = 1004
+# output[30] = 1076
+# output[31] = 754
+# Single Elf file tests are not signatured verified.
+# ** Note: $stop    : <pkg>/rtl/B_starbug-verilator/testbench/testbench.sv(453)
+#    Time: 2253460 ns  Iteration: 1  Instance: /testbench
+# Break at <pkg>/rtl/B_starbug-verilator/testbench/testbench.sv line 453
+# Stopped at <pkg>/rtl/B_starbug-verilator/testbench/testbench.sv line 453
+#  quit -f
+# End time: 23:27:30 on Nov 27,2026, Elapsed time: 0:00:14
+# Errors: 0, Warnings: 0

@@ -1,0 +1,4 @@
+set	what	base	final
+CMSIS (10)	whole .text, sum (geomean of ratios 1.111)	146798	165138
+CMSIS (10)	arm_* functions, sum (geomean of ratios 1.480)	41162	59446
+integer (13)	whole .text, sum (geomean of ratios 0.979)	81074	79420

@@ -1,0 +1,3 @@
+config	elf	rc	wall_s	result	CCNT	SNR	end_us
+starbug	lms_f32_taps256_n128_starbug	0	14	TEST PASS	272151	81	8
+starbug	lms_f32_taps256_n1_starbug	0	15	TEST PASS	3372	138	9

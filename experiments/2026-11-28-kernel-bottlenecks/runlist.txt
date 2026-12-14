@@ -1,0 +1,2 @@
+# plan 3.3: extracted hot loops + latency probes
+starbug $STARBUG_WS/experiments/2026-11-28-kernel-bottlenecks/loop_bench/loop_bench.elf

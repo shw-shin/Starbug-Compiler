@@ -1,0 +1,9 @@
+=== dynamic bundle straddle: lms_f32_taps256_n1_vliw_wally.elf (line = 64 B) ===
+  bundle executions      : 144691
+  declined (straddle)    : 25700 (17.8%)
+  payload slots in bundles: 341296
+  slots lost to straddle : 76329 (22.4%)
+  extra issue cycles     : 76329  (= 76329 scalar issues vs 25700 bundled)
+
+  function                                      live  declined  declined%
+  arm_lms_f32                                 118991     25700      17.8%

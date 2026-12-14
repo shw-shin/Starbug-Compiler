@@ -1,0 +1,113 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -debugDB -voptargs=""+acc"" -c -lib wkdir/rv32gc_xcheck testbenchopt "+TEST=fp_vliw_probe.elf" "+ElfFile=<pkg>/elfs/fp_vliw_probe.elf" -fatal 7 -suppress 3829 -do "onbreak {resume}; onerror {quit -f}; run -all; quit -f" 
+# Start time: 23:21:05 on Nov 27,2026
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //
+# Loading sv_std.std
+# Loading work.cvw(fast)
+# Loading work.testbench_sv_unit(fast)
+# Loading work.testbench(fast)
+# Loading work.instrTrackerTB(fast)
+# Loading work.instrNameDecTB(fast)
+# Loading work.watchdog(fast)
+# Loading work.loggers(fast)
+# Loading work.tlbcamline(fast)
+# Loading work.pmpadrdec(fast)
+# Loading work.cacheway(fast)
+# Loading work.cacheway(fast__1)
+# ** Note: (vsim-8716) Reusing existing debug database vsim.dbg.
+# onbreak {resume}
+#  Warning: onbreak command for use within macro
+#  onerror {quit -f}
+#  Warning: onerror command for use within macro
+#  run -all
+# fp vliw probehint cases use c.li x0,N as bundle markers on starbug.rv32gc should treat those as no-op hints.run 0 scalar_fadd_baseline
+# 0 scalar_fadd_baseline got=40400000 expected=40400000 PASS
+# run 1 scalar_fmul_baseline
+# 1 scalar_fmul_baseline got=41000000 expected=41000000 PASS
+# run 2 bundle_int_then_scalar_fadd
+# 2 bundle_int_then_scalar_fadd got=40400000 expected=40400000 PASS
+# run 3 bundle_int_then_scalar_fmul
+# 3 bundle_int_then_scalar_fmul got=41000000 expected=41000000 PASS
+# run 4 slot0_fadd_hint_relaxed
+# 4 slot0_fadd_hint_relaxed got=40400000 expected=40400000 PASS
+# run 5 slot1_fadd_hint_relaxed
+# 5 slot1_fadd_hint_relaxed got=40400000 expected=40400000 PASS
+# run 6 slot2_fadd_hint_relaxed
+# 6 slot2_fadd_hint_relaxed got=40400000 expected=40400000 PASS
+# run 7 slot0_fmul_hint_relaxed
+# 7 slot0_fmul_hint_relaxed got=41000000 expected=41000000 PASS
+# run 8 slot1_fmul_hint_relaxed
+# 8 slot1_fmul_hint_relaxed got=41000000 expected=41000000 PASS
+# run 9 slot2_fmul_hint_relaxed
+# 9 slot2_fmul_hint_relaxed got=41000000 expected=41000000 PASS
+# run 10 dual_fp_slot0_fadd_slot1_fmul_ret_slot0
+# 10 dual_fp_slot0_fadd_slot1_fmul_ret_slot0 got=40400000 expected=40400000 PASS
+# run 11 dual_fp_slot0_fadd_slot1_fmul_ret_slot1
+# 11 dual_fp_slot0_fadd_slot1_fmul_ret_slot1 got=41000000 expected=41000000 PASS
+# run 12 slot0_fsw_slot1_fadd_store
+# 12 slot0_fsw_slot1_fadd_store got=40800000 expected=40800000 PASS
+# run 13 slot0_fsw_slot1_fadd_result
+# 13 slot0_fsw_slot1_fadd_result got=40400000 expected=40400000 PASS
+# run 14 slot0_fsw_slot1_fmul_store
+# 14 slot0_fsw_slot1_fmul_store got=40800000 expected=40800000 PASS
+# run 15 slot0_fsw_slot1_fmul_result
+# 15 slot0_fsw_slot1_fmul_result got=41000000 expected=41000000 PASS
+# run 16 slot1_fadd_then_scalar_fadd_nogap
+# 16 slot1_fadd_then_scalar_fadd_nogap got=40e00000 expected=40e00000 PASS
+# run 17 slot1_fmul_then_scalar_fadd_nogap
+# 17 slot1_fmul_then_scalar_fadd_nogap got=41100000 expected=41100000 PASS
+# run 18 two_bundle_fadd_chain
+# 18 two_bundle_fadd_chain got=40e00000 expected=40e00000 PASS
+# run 19 two_bundle_fmul_chain
+# 19 two_bundle_fmul_chain got=41100000 expected=41100000 PASS
+# run 20 fp_load_base_from_bundled_addi_highreg
+# 20 fp_load_base_from_bundled_addi_highreg got=40000000 expected=40000000 PASS
+# run 21 fp_store_prev_result_in_hinted_bundle_highreg
+# 21 fp_store_prev_result_in_hinted_bundle_highreg got=40000000 expected=40000000 PASS
+# run 22 bundle_slot2_counter_fp_gap_value
+# 22 bundle_slot2_counter_fp_gap_value got=00000000 expected=00000000 PASS
+# run 23 bundle_slot1_fp_store_base_window_flags
+# 23 bundle_slot1_fp_store_base_window_flags got=00000002 expected=00000002 PASS
+# run 24 arm_mult_style8_scalarized_exact
+# 24 arm_mult_style8_scalarized_exact got=00000000 expected=00000000 PASS
+# run 25 arm_mult_style8_addi_hint_only
+# 25 arm_mult_style8_addi_hint_only got=00000000 expected=00000000 PASS
+# run 26 arm_mult_style8_store_hint_only
+# 26 arm_mult_style8_store_hint_only got=00000000 expected=00000000 PASS
+# run 27 arm_mult_style8_all_hints
+# 27 arm_mult_style8_all_hints got=00000000 expected=00000000 PASS
+# run 28 arm_mult_style16_scalarized_exact
+# 28 arm_mult_style16_scalarized_exact got=00000000 expected=00000000 PASS
+# run 29 arm_mult_style16_all_hints
+# 29 arm_mult_style16_all_hints got=00000000 expected=00000000 PASS
+# run 30 bundle_slot2_counter_fp_gap_value_drained
+# 30 bundle_slot2_counter_fp_gap_value_drained got=00000000 expected=00000000 PASS
+# run 31 bundle_slot1_fp_store_base_window_flags_drained
+# 31 bundle_slot1_fp_store_base_window_flags_drained got=00000002 expected=00000002 PASS
+# run 32 arm_mult_style8_store_hint_only_shifted
+# 32 arm_mult_style8_store_hint_only_shifted got=00000000 expected=00000000 PASS
+# run 33 bundle_slot1_a2_readback_drained
+# 33 bundle_slot1_a2_readback_drained got=00000040 expected=00000040 PASS
+# run 34 arm_mult_style8_addi_hint_only_shifted
+# 34 arm_mult_style8_addi_hint_only_shifted got=00000000 expected=00000000 PASS
+# run 35 bundle_slot1_a2_visible_same_gap
+# 35 bundle_slot1_a2_visible_same_gap got=00000040 expected=00000040 PASS
+# run 36 bundle_slot1_int_store_base_window_flags_drained
+# 36 bundle_slot1_int_store_base_window_flags_drained got=00000002 expected=00000002 PASS
+# run 37 bundle_int_3wide_lane_mask
+# 37 bundle_int_3wide_lane_mask got=00000007 expected=00000007 PASS
+# summary: 0/38 failed
+# Single Elf file tests are not signatured verified.
+# ** Note: $stop    : <pkg>/rtl/A_lock-base/testbench/testbench.sv(453)
+#    Time: 14628500 ns  Iteration: 1  Instance: /testbench
+# Break at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+# Stopped at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+#  quit -f
+# End time: 23:23:08 on Nov 27,2026, Elapsed time: 0:02:03
+# Errors: 0, Warnings: 0

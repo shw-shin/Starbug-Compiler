@@ -1,0 +1,11 @@
+# plan 4.2 candidate 3: fixed-point branch sizing (fix variant) on starbug
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/biquad_cascade_df2T_f32_sos3_n1/biquad_cascade_df2T_f32_sos3_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/biquad_cascade_df2T_f32_sos3_n128/biquad_cascade_df2T_f32_sos3_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/dct4_2048_f32/dct4_2048_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/dct4_512_f32/dct4_512_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/fir_f32_taps256_n1/fir_f32_taps256_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/fir_f32_taps256_n128/fir_f32_taps256_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/lms_f32_taps256_n1/lms_f32_taps256_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/rfft2048_f32/rfft2048_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-branch-fixpoint/fix/embench_starbug/rfft512_f32/rfft512_f32_starbug.elf

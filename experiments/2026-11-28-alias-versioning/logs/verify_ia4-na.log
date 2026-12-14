@@ -1,0 +1,120 @@
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/biquad_cascade_df2T_f32_sos3_n1'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py biquad_cascade_df2T_f32_sos3_n1_starbug.elf
+=== STARBUG bundle report: biquad_cascade_df2T_f32_sos3_n1_starbug.elf ===
+  instructions           : 3773
+  HINTs                  : 92
+  instructions in bundles: 237 (6.4% of payload)
+  bundle sizes           : {2: 48, 3: 35, 4: 9}
+  lane utilisation       : {'lane0': 92, 'lane1': 92, 'lane2': 44, 'lane3': 9}
+  static ILP (issue/cyc) : 1.041
+  UNSAFE bundles         : 0
+  bundles with warnings  : 36
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/biquad_cascade_df2T_f32_sos3_n1'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/biquad_cascade_df2T_f32_sos3_n128'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py biquad_cascade_df2T_f32_sos3_n128_starbug.elf
+=== STARBUG bundle report: biquad_cascade_df2T_f32_sos3_n128_starbug.elf ===
+  instructions           : 3774
+  HINTs                  : 92
+  instructions in bundles: 238 (6.5% of payload)
+  bundle sizes           : {2: 47, 3: 36, 4: 9}
+  lane utilisation       : {'lane0': 92, 'lane1': 92, 'lane2': 45, 'lane3': 9}
+  static ILP (issue/cyc) : 1.041
+  UNSAFE bundles         : 0
+  bundles with warnings  : 37
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/biquad_cascade_df2T_f32_sos3_n128'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/dct4_2048_f32'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py dct4_2048_f32_starbug.elf
+=== STARBUG bundle report: dct4_2048_f32_starbug.elf ===
+  instructions           : 8283
+  HINTs                  : 920
+  instructions in bundles: 2188 (29.7% of payload)
+  bundle sizes           : {2: 678, 3: 136, 4: 106}
+  lane utilisation       : {'lane0': 920, 'lane1': 920, 'lane2': 242, 'lane3': 106}
+  static ILP (issue/cyc) : 1.208
+  UNSAFE bundles         : 0
+  bundles with warnings  : 151
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/dct4_2048_f32'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/dct4_512_f32'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py dct4_512_f32_starbug.elf
+=== STARBUG bundle report: dct4_512_f32_starbug.elf ===
+  instructions           : 8647
+  HINTs                  : 1005
+  instructions in bundles: 2401 (31.4% of payload)
+  bundle sizes           : {2: 728, 3: 163, 4: 114}
+  lane utilisation       : {'lane0': 1005, 'lane1': 1005, 'lane2': 277, 'lane3': 114}
+  static ILP (issue/cyc) : 1.224
+  UNSAFE bundles         : 0
+  bundles with warnings  : 153
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/dct4_512_f32'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/fir_f32_taps256_n1'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py fir_f32_taps256_n1_starbug.elf
+=== STARBUG bundle report: fir_f32_taps256_n1_starbug.elf ===
+  instructions           : 4303
+  HINTs                  : 150
+  instructions in bundles: 384 (9.2% of payload)
+  bundle sizes           : {2: 92, 3: 32, 4: 26}
+  lane utilisation       : {'lane0': 150, 'lane1': 150, 'lane2': 58, 'lane3': 26}
+  static ILP (issue/cyc) : 1.060
+  UNSAFE bundles         : 0
+  bundles with warnings  : 30
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/fir_f32_taps256_n1'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/fir_f32_taps256_n128'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py fir_f32_taps256_n128_starbug.elf
+=== STARBUG bundle report: fir_f32_taps256_n128_starbug.elf ===
+  instructions           : 4203
+  HINTs                  : 134
+  instructions in bundles: 329 (8.1% of payload)
+  bundle sizes           : {2: 88, 3: 31, 4: 15}
+  lane utilisation       : {'lane0': 134, 'lane1': 134, 'lane2': 46, 'lane3': 15}
+  static ILP (issue/cyc) : 1.050
+  UNSAFE bundles         : 0
+  bundles with warnings  : 27
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/fir_f32_taps256_n128'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/lms_f32_taps256_n1'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py lms_f32_taps256_n1_starbug.elf
+=== STARBUG bundle report: lms_f32_taps256_n1_starbug.elf ===
+  instructions           : 4730
+  HINTs                  : 225
+  instructions in bundles: 552 (12.3% of payload)
+  bundle sizes           : {2: 153, 3: 42, 4: 30}
+  lane utilisation       : {'lane0': 225, 'lane1': 225, 'lane2': 72, 'lane3': 30}
+  static ILP (issue/cyc) : 1.078
+  UNSAFE bundles         : 0
+  bundles with warnings  : 33
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/lms_f32_taps256_n1'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/lms_f32_taps256_n128'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py lms_f32_taps256_n128_starbug.elf
+=== STARBUG bundle report: lms_f32_taps256_n128_starbug.elf ===
+  instructions           : 4656
+  HINTs                  : 211
+  instructions in bundles: 510 (11.5% of payload)
+  bundle sizes           : {2: 145, 3: 44, 4: 22}
+  lane utilisation       : {'lane0': 211, 'lane1': 211, 'lane2': 66, 'lane3': 22}
+  static ILP (issue/cyc) : 1.072
+  UNSAFE bundles         : 0
+  bundles with warnings  : 29
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/lms_f32_taps256_n128'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/rfft2048_f32'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py rfft2048_f32_starbug.elf
+=== STARBUG bundle report: rfft2048_f32_starbug.elf ===
+  instructions           : 6317
+  HINTs                  : 606
+  instructions in bundles: 1484 (26.0% of payload)
+  bundle sizes           : {2: 417, 3: 106, 4: 83}
+  lane utilisation       : {'lane0': 606, 'lane1': 606, 'lane2': 189, 'lane3': 83}
+  static ILP (issue/cyc) : 1.182
+  UNSAFE bundles         : 0
+  bundles with warnings  : 118
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/rfft2048_f32'
+make: Entering directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/rfft512_f32'
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py rfft512_f32_starbug.elf
+=== STARBUG bundle report: rfft512_f32_starbug.elf ===
+  instructions           : 6439
+  HINTs                  : 638
+  instructions in bundles: 1580 (27.2% of payload)
+  bundle sizes           : {2: 424, 3: 124, 4: 90}
+  lane utilisation       : {'lane0': 638, 'lane1': 638, 'lane2': 214, 'lane3': 90}
+  static ILP (issue/cyc) : 1.194
+  UNSAFE bundles         : 0
+  bundles with warnings  : 118
+make: Leaving directory '~/Starbug/build/experiments/2026-11-28-alias-versioning/ia4-na/embench_starbug/rfft512_f32'

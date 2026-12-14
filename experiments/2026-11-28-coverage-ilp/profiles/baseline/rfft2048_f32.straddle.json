@@ -1,0 +1,52 @@
+{
+ "elf": "build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/rfft2048_f32//rfft2048_f32_starbug.elf",
+ "line_bytes": 64,
+ "bundle_executions": 27606,
+ "declined": 1283,
+ "slots": 74849,
+ "slots_declined": 3207,
+ "by_function": {
+  "test_main": {
+   "live": 5,
+   "declined": 1,
+   "live_slots": 10,
+   "declined_slots": 3
+  },
+  "snr_f32": {
+   "live": 3591,
+   "declined": 0,
+   "live_slots": 9233,
+   "declined_slots": 0
+  },
+  "arm_bitreversal_32": {
+   "live": 2595,
+   "declined": 0,
+   "live_slots": 5974,
+   "declined_slots": 0
+  },
+  "arm_cfft_f32": {
+   "live": 3080,
+   "declined": 257,
+   "live_slots": 8345,
+   "declined_slots": 644
+  },
+  "arm_cfft_init_1024_f32": {
+   "live": 1,
+   "declined": 0,
+   "live_slots": 2,
+   "declined_slots": 0
+  },
+  "arm_radix8_butterfly_f32": {
+   "live": 12180,
+   "declined": 0,
+   "live_slots": 36790,
+   "declined_slots": 0
+  },
+  "arm_rfft_fast_f32": {
+   "live": 4871,
+   "declined": 1025,
+   "live_slots": 11288,
+   "declined_slots": 2560
+  }
+ }
+}

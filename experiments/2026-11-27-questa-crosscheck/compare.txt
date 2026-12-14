@@ -1,0 +1,28 @@
+end time: A, B = Questa end time (units shown as ns); V = Verilator end time as printed (us,
+          same time units read as ps, rounded). 'time ok' = A == B and V == round(A / 1e6).
+config   ELF                            lines  A=B  B=V     A end     B end V us time ok  last result line
+starbug  bundle_gap_probe                   7  yes  yes   1729210   1729210    2     yes  summary: 0/6 failed
+starbug  dp_empty_wally_kw                  1  yes  yes   1839110   1839110    2     yes  KWRAP dot_product call=1 cycles=26 instret=6 sum_cycles=26 c
+starbug  dp_empty_wally_kw_warm             1  yes  yes   1842640   1842640    2     yes  KWRAP dot_product call=1 cycles=13 instret=11 sum_cycles=13 
+starbug  dp_scalar_wally_kw                 1  yes  yes   2257130   2257130    2     yes  KWRAP dot_product call=1 cycles=489 instret=330 sum_cycles=4
+starbug  dp_scalar_wally_kw_warm            1  yes  yes   2262720   2262720    2     yes  KWRAP dot_product call=1 cycles=368 instret=335 sum_cycles=3
+starbug  dp_vliw_wally_kw                   1  yes  yes   2253460   2253460    2     yes  KWRAP dot_product call=1 cycles=430 instret=184 sum_cycles=4
+starbug  dp_vliw_wally_kw_warm              1  yes  yes   2257280   2257280    2     yes  KWRAP dot_product call=1 cycles=255 instret=189 sum_cycles=2
+starbug  fft_test_empty_wally_kw            1  yes  yes   2296530   2296530    2     yes  KWRAP fft call=1 cycles=26 instret=6 sum_cycles=26 checksum=
+starbug  fft_test_empty_wally_kw_warm       1  yes  yes   2297990   2297990    2     yes  KWRAP fft call=1 cycles=12 instret=10 sum_cycles=12 checksum
+starbug  fft_test_scalar_wally_kw           1  yes  yes   2951160   2951160    3     yes  KWRAP fft call=1 cycles=18620 instret=15982 sum_cycles=18620
+starbug  fft_test_scalar_wally_kw_warm      1  yes  yes   3132310   3132310    3     yes  KWRAP fft call=1 cycles=18078 instret=15986 sum_cycles=18078
+starbug  fft_test_vliw_wally_kw             1  yes  yes   2919500   2919500    3     yes  KWRAP fft call=1 cycles=15436 instret=12699 sum_cycles=15436
+starbug  fft_test_vliw_wally_kw_warm        1  yes  yes   3064670   3064670    3     yes  KWRAP fft call=1 cycles=14462 instret=12703 sum_cycles=14462
+starbug  fir_test_empty_wally_kw            5  yes  yes   1453250   1453250    1     yes  KWRAP fir_filter call=128 cycles=8 instret=6 sum_cycles=1042
+starbug  fir_test_scalar_wally_kw           5  yes  yes   4980260   4980260    5     yes  KWRAP fir_filter call=128 cycles=2600 instret=2444 sum_cycle
+starbug  fir_test_vliw_wally_kw             5  yes  yes   4078550   4078550    4     yes  KWRAP fir_filter call=128 cycles=1895 instret=1443 sum_cycle
+starbug  forwarding_probe                  37  yes  yes  10816890  10816890   11     yes  summary: 0/36 failed
+starbug  fp_vliw_probe                     39  yes  yes  14721070  14721070   15     yes  summary: 0/38 failed
+rv32gc   bundle_gap_probe                   7  yes  yes   1769380   1769380    2     yes  summary: 0/6 failed
+rv32gc   forwarding_probe                  37  yes  yes  10779530  10779530   11     yes  summary: 0/36 failed
+rv32gc   fp_vliw_probe                     39  yes  yes  14628500  14628500   15     yes  summary: 0/38 failed
+
+forwarding_probe debug D lines: A=87 B=87 V=87 identical=yes
+
+OVERALL: all identical

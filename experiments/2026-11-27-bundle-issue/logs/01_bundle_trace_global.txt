@@ -1,0 +1,19 @@
+hints (case@addr)                                                      fit cross D events
+pre_slot0_store_no_gap@0x8000031c, pre_slot0_store_gap_before_hint@0x8   2     0        2
+pre_slot0_rs1_no_gap@0x80000362, pre_slot0_rs1_gap_before_hint@0x80000   1     1        1
+pre_slot0_rs2_no_gap@0x80000396, pre_slot0_rs2_gap_before_hint@0x80000   2     0       20
+pre_slot0_store_chain_no_gap@0x800003e4, pre_slot0_store_chain_gap_bef   2     0        2
+slot1_to_scalar_rs1_no_gap@0x80000430, slot1_to_scalar_rs1_gap_after_b   1     1        2
+lane1_to_scalar_rs1_regreg_no_gap@0x8000044e, lane1_to_scalar_rs1_regr   4     0       26
+slot2_to_scalar_store_no_gap@0x80000492, slot2_to_scalar_store_gap_aft   2     0        2
+lane2_to_scalar_rs1_regreg_no_gap@0x800004c8, lane2_to_scalar_rs1_regr   3     1        3
+post_bundle_two_stores_no_gap@0x80000536, post_bundle_two_stores_gap_a   2     2        2
+triple_store_path_no_gap@0x800005f8, triple_store_path_gap_before_hint   1     1        1
+snippet_shape_no_gap@0x800006be, snippet_shape_gap_before_hint@0x80000   0     2        0
+snippet_shape_loop16_no_gap@0x800007b4, snippet_shape_loop16_gap_befor   0     2        0
+two_bundle_dual_consumer_hint@0x800008a4, two_bundle_dual_consumer_sca   1     1        1
+two_bundle_dual_consumer_hint@0x800008b6                                 0     1        0
+two_bundle_snippet_hint@0x8000095e, two_bundle_snippet_scalarized@0x80   2     0        2
+two_bundle_snippet_hint@0x80000970                                       1     0       20
+two_bundle_branch_hint@0x80000a0e, two_bundle_branch_scalarized@0x8000   2     0        2
+two_bundle_branch_hint@0x80000a20                                        1     0        1

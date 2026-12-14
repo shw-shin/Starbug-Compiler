@@ -1,0 +1,43 @@
+{
+  "elf": "~/Starbug/build/experiments/2026-11-28-llvm-smoke/dp/dp_starbug.elf",
+  "stats": {
+    "total_instructions": 1616,
+    "hint_instructions": 29,
+    "payload_instructions": 1587,
+    "bundled_instructions": 68,
+    "scalar_instructions": 1519,
+    "bundle_size_histogram": {
+      "2": 20,
+      "3": 8,
+      "4": 1
+    },
+    "lane_utilisation": {
+      "lane0": 29,
+      "lane1": 29,
+      "lane2": 9,
+      "lane3": 1
+    },
+    "lane_class_mix": {
+      "lane0": {
+        "alu": 14,
+        "load": 13,
+        "store": 2
+      },
+      "lane1": {
+        "alu": 21,
+        "mul": 8
+      },
+      "lane2": {
+        "alu": 9
+      },
+      "lane3": {
+        "alu": 1
+      }
+    },
+    "bundle_coverage_pct": 4.284814114681789,
+    "static_ilp": 1.0251937984496124,
+    "unsafe_bundles": 0,
+    "bundles_with_warnings": 7
+  },
+  "unsafe": []
+}

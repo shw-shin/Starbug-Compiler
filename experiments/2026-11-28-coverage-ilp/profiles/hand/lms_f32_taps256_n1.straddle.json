@@ -1,0 +1,16 @@
+{
+ "elf": "build/experiments/2026-11-28-embench/C/embench_starbug/lms_f32_taps256_n1//lms_f32_taps256_n1_vliw_wally.elf",
+ "line_bytes": 64,
+ "bundle_executions": 144691,
+ "declined": 25700,
+ "slots": 341296,
+ "slots_declined": 76329,
+ "by_function": {
+  "arm_lms_f32": {
+   "live": 118991,
+   "declined": 25700,
+   "live_slots": 264967,
+   "declined_slots": 76329
+  }
+ }
+}

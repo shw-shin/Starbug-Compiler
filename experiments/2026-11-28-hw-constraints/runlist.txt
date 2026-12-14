@@ -1,0 +1,5 @@
+# plan 3.4: hardware-constraint probes
+starbug $STARBUG_WS/experiments/2026-11-28-hw-constraints/pc_probe/pc_probe.elf +STARBUG_VLIW_DEBUG
+starbug $STARBUG_WS/experiments/2026-11-28-hw-constraints/div_probe/div_probe.elf +STARBUG_VLIW_DEBUG
+rv32gc $STARBUG_WS/experiments/2026-11-28-hw-constraints/pc_probe/pc_probe.elf
+rv32gc $STARBUG_WS/experiments/2026-11-28-hw-constraints/div_probe/div_probe.elf

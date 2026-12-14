@@ -1,0 +1,24 @@
+% Fig.: geomean speedup step by step (pgfplots)
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=6pt,
+  width=\columnwidth, height=46mm,
+  ymin=1.0, ymax=1.8, ytick={1.0,1.2,...,1.8},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1},
+  ylabel={Geomean speedup},
+  symbolic x coords={Baseline,+B,+C,+D (final),Hand},
+  xtick=data,
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny, rotate=90, anchor=west,
+    /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=3},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,1.02)}, anchor=south, legend columns=2, /tikz/every even column/.append style={column sep=3mm}},
+  legend cell align=left,
+  axis line style={axisgray}, tick style={axisgray},
+  ymajorgrids, grid style={gridgray}, enlarge x limits=0.13,
+]
+\addplot[fill=sbblue, draw=none] coordinates {(Baseline,1.402) (+B,1.416) (+C,1.540) (+D (final),1.596) (Hand,1.465)};
+\addlegendentry{5 headline programs}
+\addplot[fill=sborange, draw=none] coordinates {(Baseline,1.366) (+B,1.376) (+C,1.534) (+D (final),1.585) (Hand,1.404)};
+\addlegendentry{All 10 programs}
+\end{axis}
+\end{tikzpicture}

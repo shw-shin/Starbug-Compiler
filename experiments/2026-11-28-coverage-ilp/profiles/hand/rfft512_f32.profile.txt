@@ -1,0 +1,24 @@
+=== STARBUG dynamic profile: rfft512_f32_vliw_wally.elf ===
+  spike --isa=rv32imafc_zicsr_zmmul_zaamo_zalrsc
+  program output              : SNR = 139 | TEST PASS | CCNT = 24906
+  dynamic payload instructions : 37731
+  ... issued inside bundles    : 7827 (20.7%)
+  ... issued scalar            : 29904
+  hint NOPs retired            : 2271
+  bundle executions            : 2271
+  issue cycles (ideal)         : 32175
+  dynamic ILP (issue/cycle)    : 1.173
+  4-lane slot fill             : 86.2%
+  bundle size mix (dynamic)    : {2: 199, 3: 859, 4: 1213}
+  lane occupancy (dynamic)     : {'lane0': 2271, 'lane1': 2271, 'lane2': 2072, 'lane3': 1213}
+  scalar residue by class      : {'fpu': 8271, 'alu': 8032, 'load': 5251, 'jump': 2938, 'store': 2732, 'branch': 2491, 'mul': 142, 'pcrel': 32, 'system': 14, 'fpdiv': 1}
+  hottest functions (top 8):
+    function                                    payload  %prog  bundled%    ILP
+    arm_radix8_butterfly_f32                       8856   23.5       0.0  1.000
+    snr_f32                                        8214   21.8       0.0  1.000
+    arm_rfft_fast_f32                              5402   14.3      80.7  2.322
+    arm_bitreversal_32                             4412   11.7       0.0  1.000
+    arm_cfft_f32                                   3953   10.5      87.7  2.682
+    tohost_exit                                    2750    7.3       0.0  1.000
+    __mulsf3                                       1368    3.6       0.0  1.000
+    __addsf3                                        609    1.6       0.0  1.000

@@ -1,0 +1,52 @@
+{
+ "elf": "build/experiments/2026-11-28-llvm-diff/layout_off/embench_starbug/rfft512_f32//rfft512_f32_starbug.elf",
+ "line_bytes": 64,
+ "bundle_executions": 7239,
+ "declined": 1257,
+ "slots": 20390,
+ "slots_declined": 3964,
+ "by_function": {
+  "test_main": {
+   "live": 6,
+   "declined": 0,
+   "live_slots": 13,
+   "declined_slots": 0
+  },
+  "snr_f32": {
+   "live": 901,
+   "declined": 130,
+   "live_slots": 2317,
+   "declined_slots": 327
+  },
+  "arm_bitreversal_32": {
+   "live": 612,
+   "declined": 110,
+   "live_slots": 1386,
+   "declined_slots": 247
+  },
+  "arm_cfft_f32": {
+   "live": 1155,
+   "declined": 194,
+   "live_slots": 3220,
+   "declined_slots": 643
+  },
+  "arm_cfft_init_256_f32": {
+   "live": 1,
+   "declined": 0,
+   "live_slots": 2,
+   "declined_slots": 0
+  },
+  "arm_radix8_butterfly_f32": {
+   "live": 1760,
+   "declined": 440,
+   "live_slots": 5684,
+   "declined_slots": 1596
+  },
+  "arm_rfft_fast_f32": {
+   "live": 1547,
+   "declined": 383,
+   "live_slots": 3804,
+   "declined_slots": 1151
+  }
+ }
+}

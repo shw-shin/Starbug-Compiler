@@ -1,0 +1,6 @@
+run_questa.sh started 2026-11-28 02:20:56 on <rice-server>
+Questa Sim-64 vsim 2023.2 Simulator 2023.04 Apr 11 2023
+ONLY=
+== rv32gc: compiled in 11s
+== starbug: compiled in 11s
+finished 2026-11-28 03:18:27

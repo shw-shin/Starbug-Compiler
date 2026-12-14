@@ -1,0 +1,5 @@
+KWRAP fir_filter call=1 cycles=2079 instret=2079 sum_cycles=2079 checksum=e5598959
+KWRAP fir_filter call=32 cycles=2079 instret=2079 sum_cycles=66528 checksum=e5598959
+KWRAP fir_filter call=64 cycles=2079 instret=2079 sum_cycles=133056 checksum=e5598959
+KWRAP fir_filter call=96 cycles=2079 instret=2079 sum_cycles=199584 checksum=e5598959
+KWRAP fir_filter call=128 cycles=2079 instret=2079 sum_cycles=266112 checksum=e5598959

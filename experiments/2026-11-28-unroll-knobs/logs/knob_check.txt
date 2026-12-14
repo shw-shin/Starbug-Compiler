@@ -1,0 +1,44 @@
+== fir
+  default                                                                          514b35d1  full32 full32 x34 x64 x2
+  -mllvm -starbug-vliw-unroll-factor=1                                             514b35d1  full32 full32 x34 x64 x2
+  -mllvm -starbug-vliw-unroll-factor=32                                            514b35d1  full32 full32 x34 x64 x2
+  -mllvm -starbug-vliw-max-unroll=64                                               514b35d1  full32 full32 x34 x64 x2
+  -mllvm -starbug-vliw-force-unroll=false                                          514b35d1  full32 full32 x34 x64 x2
+  -mllvm -starbug-vliw-partial-unroll-threshold=2000                               3709e2e1  full32 full32 x272 x256 x16
+  -mllvm -starbug-vliw-unroll-threshold=4000                                       352f7381  full32 full544 full32 full512 x2
+  -mllvm -unroll-count=4                                                           04861a5b  x4 x4 x4 x4 x4
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=1 bd064b6a  x1 x1 x1 x1 x1
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=8 1f47c57c  x8 x8 x8 x8 x8
+== dot_product
+  default                                                                          4ce5d8fd  x32 x32
+  -mllvm -starbug-vliw-unroll-factor=1                                             4ce5d8fd  x32 x32
+  -mllvm -starbug-vliw-unroll-factor=32                                            4ce5d8fd  x32 x32
+  -mllvm -starbug-vliw-max-unroll=64                                               4ce5d8fd  x32 x32
+  -mllvm -starbug-vliw-force-unroll=false                                          4ce5d8fd  x32 x32
+  -mllvm -starbug-vliw-partial-unroll-threshold=2000                               ddfdc8a5  x128 x256
+  -mllvm -starbug-vliw-unroll-threshold=4000                                       2f1e2f1f  full512 x32
+  -mllvm -unroll-count=4                                                           5aae972b  x4 x4
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=1 0cb8905f  x1 x1
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=8 a0071f1c  x8 x8
+== matmul
+  default                                                                          f7d78867  full24 full24 full24 x2 x4 x3
+  -mllvm -starbug-vliw-unroll-factor=1                                             f7d78867  full24 full24 full24 x2 x4 x3
+  -mllvm -starbug-vliw-unroll-factor=32                                            f7d78867  full24 full24 full24 x2 x4 x3
+  -mllvm -starbug-vliw-max-unroll=64                                               f7d78867  full24 full24 full24 x2 x4 x3
+  -mllvm -starbug-vliw-force-unroll=false                                          f7d78867  full24 full24 full24 x2 x4 x3
+  -mllvm -starbug-vliw-partial-unroll-threshold=2000                               8c0d2b3a  full24 full24 full24 x12 full24 full24
+  -mllvm -starbug-vliw-unroll-threshold=4000                                       7b23e7e1  full24 full24 full24 full24 full24 full24
+  -mllvm -unroll-count=4                                                           645b96a7  x4 x4 x4 x4 x4 x4 full24
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=1 85678f4b  x1 x1 x1 x1 x1 x1 x6
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=8 8370b1e3  x8 x8 x8 x8 x8 x8
+== bitops
+  default                                                                          64342c8d  x8
+  -mllvm -starbug-vliw-unroll-factor=1                                             64342c8d  x8
+  -mllvm -starbug-vliw-unroll-factor=32                                            64342c8d  x8
+  -mllvm -starbug-vliw-max-unroll=64                                               64342c8d  x8
+  -mllvm -starbug-vliw-force-unroll=false                                          64342c8d  x8
+  -mllvm -starbug-vliw-partial-unroll-threshold=2000                               2322a682  x64
+  -mllvm -starbug-vliw-unroll-threshold=4000                                       64342c8d  x8
+  -mllvm -unroll-count=4                                                           d3d9041f  x4
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=1 966d807f  x1
+  -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=8 64342c8d  x8

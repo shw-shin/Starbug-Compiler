@@ -1,0 +1,25 @@
+function fir_filter: 22 hints, 30738 bundle events in Decode
+      addr  N line+ bytes crosses D events
+0x800001d2  2    18     8      no      128
+0x800001da  3    26    10      no      128
+0x800001ec  4    44    10      no      128
+0x800001f6  4    54    10      no      128
+0x80000200  2     0     6      no      128
+0x80000206  2     6     6      no      128
+0x8000020c  4    12    14      no      128
+0x8000021a  4    26    12      no      128
+0x80000232  2    50    10      no     3584
+0x8000035c  2    28     8      no     2176
+0x80000380  3     0    12      no     2176
+0x80000392  3    18    12      no     2176
+0x8000039e  3    30    14      no     2176
+0x800003b2  3    50    14      no     2194
+0x800003c4  3     4    14      no     2176
+0x800003d2  4    18    18      no     2176
+0x800003e4  4    36    16      no     2176
+0x800003f4  3    52    14     yes        0
+0x80000402  3     2    12      no     2176
+0x8000040e  3    14    12      no     2176
+0x8000041a  3    26    14      no     2176
+0x80000428  3    40    14      no     2176
+summary: hints=22 crossing_line=1 seen_in_decode=21 events_from_other_code=0

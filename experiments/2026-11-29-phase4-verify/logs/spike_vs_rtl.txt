@@ -1,0 +1,25 @@
+biquad_cascade_df2T_f32_sos3_n1_starbug       spike TEST PASS|105|-              rtl TEST PASS|105|-              same
+biquad_cascade_df2T_f32_sos3_n128_starbug     spike TEST PASS|104|-              rtl TEST PASS|104|-              same
+dct4_2048_f32_starbug                         spike TEST PASS|109|-              rtl TEST PASS|109|-              same
+dct4_512_f32_starbug                          spike TEST FAIL|114|-              rtl TEST FAIL|114|-              same
+fir_f32_taps256_n1_starbug                    spike TEST PASS|2147483647|-       rtl TEST PASS|2147483647|-       same
+fir_f32_taps256_n128_starbug                  spike TEST PASS|137|-              rtl TEST PASS|137|-              same
+lms_f32_taps256_n1_starbug                    spike TEST PASS|132|-              rtl TEST PASS|132|-              same
+lms_f32_taps256_n128_starbug                  spike TEST PASS|81|-               rtl TEST PASS|81|-               same
+rfft2048_f32_starbug                          spike TEST PASS|136|-              rtl TEST PASS|136|-              same
+rfft512_f32_starbug                           spike TEST PASS|139|-              rtl TEST PASS|139|-              same
+aes_sbox                                      spike -|-|d3780400                 rtl -|-|d3780400                 same
+binsearch                                     spike -|-|000000ab                 rtl -|-|000000ab                 same
+bitops                                        spike -|-|0fa4856f                 rtl -|-|0fa4856f                 same
+conv2d                                        spike -|-|00017bb0                 rtl -|-|00017bb0                 same
+crc32                                         spike -|-|1bd7a130                 rtl -|-|1bd7a130                 same
+dot_product                                   spike -|-|f2889d00                 rtl -|-|f2889d00                 same
+fir                                           spike -|-|17951000                 rtl -|-|17951000                 same
+iir                                           spike -|-|0001fd68                 rtl -|-|0001fd68                 same
+matmul                                        spike -|-|010c62c0                 rtl -|-|010c62c0                 same
+sad                                           spike -|-|00005398                 rtl -|-|00005398                 same
+saxpy                                         spike -|-|00c32000                 rtl -|-|00c32000                 same
+sort                                          spike -|-|5ec1283c                 rtl -|-|5ec1283c                 same
+strops                                        spike -|-|7b7ba3fe                 rtl -|-|7b7ba3fe                 same
+alias_test_starbug                            spike TEST PASS|-|-                rtl TEST PASS|-|-                same
+spike = RTL (result|SNR|checksum): 24/24

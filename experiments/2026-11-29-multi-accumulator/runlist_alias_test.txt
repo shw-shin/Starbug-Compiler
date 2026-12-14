@@ -1,0 +1,1 @@
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/alias_test/r4_la4/embench_starbug/alias_test/alias_test_starbug.elf

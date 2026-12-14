@@ -1,0 +1,222 @@
+From e5541f7f1fba9a9710d79b776129d0dfc000c7dd Mon Sep 17 00:00:00 2001
+From: Seunghwan Shin <328057803+shw-shin@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 22:10:12 -0600
+Subject: [PATCH] =?UTF-8?q?[Starbug]=20Scalar=20interleaving=20with=20runt?=
+ =?UTF-8?q?ime=20alias=20checks=20(option,=20default=20off)=20(=EC=8A=A4?=
+ =?UTF-8?q?=EC=B9=BC=EB=9D=BC=20interleave=EC=99=80=20=EC=8B=A4=ED=96=89?=
+ =?UTF-8?q?=20=EC=8B=9C=EC=A0=90=20=EB=B3=84=EC=B9=AD=20=EA=B2=80=EC=82=AC?=
+ =?UTF-8?q?,=20=EC=98=B5=EC=85=98,=20=EA=B8=B0=EB=B3=B8=EA=B0=92=20?=
+ =?UTF-8?q?=EA=BA=BC=EC=A7=90)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+New hidden option -starbug-vliw-scalar-interleave=N (Starbug VLIW only; 0/1 = off).
+When on, RISCVTTIImpl::getMaxInterleaveFactor returns N for VF = 1, so the loop
+vectorizer runs on this core without vector registers, and a new TTI hook
+enableScalarInterleavingWithRuntimeChecks() (default false for every target)
+lets the cost model interleave scalar loops that need runtime pointer checks
+instead of leaving them to the unroller. The checked copy carries no-alias
+metadata, so the pre-RA scheduler can move loads above stores (lms update
+loop: one register per tap -> 16 loads ahead of the stores). The packetizer
+cannot do this after register allocation.
+Test: clang/test/CodeGen/RISCV/starbug-scalar-interleave.c (a clang test
+because opt aborts on the existing pass/option name clash
+"starbug-vliw-bundle-layout").
+
+---
+
+새 숨은 옵션 -starbug-vliw-scalar-interleave=N (Starbug VLIW 전용, 0/1 = 꺼짐).
+켜면 RISCVTTIImpl::getMaxInterleaveFactor가 VF = 1에 N을 돌려주어, 벡터
+레지스터가 없는 이 코어에서도 loop vectorizer가 돈다. 새 TTI hook
+enableScalarInterleavingWithRuntimeChecks() (모든 타깃 기본값 false)는 실행
+시점 포인터 검사가 필요한 스칼라 루프도 unroller에 넘기지 않고 비용 모델이
+interleave하게 한다. 검사를 통과한 복사본에는 무별칭 metadata가 붙어 pre-RA
+스케줄러가 로드를 저장 위로 옮길 수 있다 (lms 갱신 루프: 탭마다 레지스터
+하나 -> 로드 16개를 저장보다 먼저). packetizer는 레지스터 할당 뒤라 이것을
+할 수 없다.
+시험: clang/test/CodeGen/RISCV/starbug-scalar-interleave.c (opt가 기존
+pass/옵션 이름 충돌 "starbug-vliw-bundle-layout"로 죽어서 clang 시험으로 둠).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../CodeGen/RISCV/starbug-scalar-interleave.c | 29 ++++++++++++++++++
+ .../llvm/Analysis/TargetTransformInfo.h       |  7 +++++
+ .../llvm/Analysis/TargetTransformInfoImpl.h   |  4 +++
+ llvm/lib/Analysis/TargetTransformInfo.cpp     |  4 +++
+ .../Target/RISCV/RISCVTargetTransformInfo.cpp | 30 +++++++++++++++++++
+ .../Target/RISCV/RISCVTargetTransformInfo.h   | 11 ++-----
+ .../Transforms/Vectorize/LoopVectorize.cpp    |  3 +-
+ 7 files changed, 79 insertions(+), 9 deletions(-)
+ create mode 100644 clang/test/CodeGen/RISCV/starbug-scalar-interleave.c
+
+diff --git a/clang/test/CodeGen/RISCV/starbug-scalar-interleave.c b/clang/test/CodeGen/RISCV/starbug-scalar-interleave.c
+new file mode 100644
+index 000000000000..2b8f09c1ca3a
+--- /dev/null
++++ b/clang/test/CodeGen/RISCV/starbug-scalar-interleave.c
+@@ -0,0 +1,29 @@
++// Starbug VLIW (plan 4.2, candidate 2): with -starbug-vliw-scalar-interleave=N the loop
++// vectorizer interleaves a scalar loop whose pointers may alias, behind a runtime overlap
++// check, and marks the checked copy with no-alias metadata. Off by default (upstream:
++// such loops are left to the unroller), and never for other CPUs.
++// (A clang test because `opt` aborts on the Starbug pass/option name clash
++// "starbug-vliw-bundle-layout" registered twice.)
++// REQUIRES: riscv-registered-target
++// RUN: %clang_cc1 -triple riscv32 -target-cpu starbug-vliw -target-feature +f -O2 -vectorize-loops \
++// RUN:   -emit-llvm -o - %s | FileCheck %s --check-prefix=OFF
++// RUN: %clang_cc1 -triple riscv32 -target-cpu starbug-vliw -target-feature +f -O2 -vectorize-loops \
++// RUN:   -mllvm -starbug-vliw-scalar-interleave=4 -emit-llvm -o - %s \
++// RUN:   | FileCheck %s --check-prefix=ON
++// RUN: %clang_cc1 -triple riscv32 -target-cpu generic-rv32 -target-feature +f -O2 -vectorize-loops \
++// RUN:   -mllvm -starbug-vliw-scalar-interleave=4 -emit-llvm -o - %s \
++// RUN:   | FileCheck %s --check-prefix=OFF
++
++// OFF-NOT: vector.memcheck
++// OFF-NOT: !alias.scope
++
++// ON-LABEL: @upd(
++// ON: vector.memcheck:
++// ON: vector.body:
++// ON-COUNT-4: load float, ptr {{.*}}!alias.scope
++// ON: ret void
++
++void upd(float *pb, const float *px, float w, unsigned n) {
++  for (unsigned i = 0; i < n; i++)
++    pb[i] += w * px[i];
++}
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfo.h b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+index a7fb0efedadd..abcbe80f0f94 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfo.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+@@ -1109,6 +1109,13 @@ public:
+   /// Don't restrict interleaved unrolling to small loops.
+   LLVM_ABI bool enableAggressiveInterleaving(bool LoopHasReductions) const;
+ 
++  /// Allow the loop vectorizer to interleave a scalar (VF = 1) loop that needs
++  /// runtime pointer checks. The interleaved copy is guarded by the checks and
++  /// carries no-alias metadata, so later passes may reorder its memory
++  /// accesses. Off by default: the generic choice is to leave such loops to
++  /// the unroller.
++  LLVM_ABI bool enableScalarInterleavingWithRuntimeChecks() const;
++
+   /// Returns options for expansion of memcmp. IsZeroCmp is
+   // true if this is the expansion of memcmp(p1, p2, s) == 0.
+   struct MemCmpExpansionOptions {
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+index 454be56aed6c..1ee3b6e753d2 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+@@ -530,6 +530,10 @@ public:
+     return false;
+   }
+ 
++  virtual bool enableScalarInterleavingWithRuntimeChecks() const {
++    return false;
++  }
++
+   virtual TTI::MemCmpExpansionOptions
+   enableMemCmpExpansion(bool OptSize, bool IsZeroCmp) const {
+     return {};
+diff --git a/llvm/lib/Analysis/TargetTransformInfo.cpp b/llvm/lib/Analysis/TargetTransformInfo.cpp
+index 0e745a978656..7473c6e5558d 100644
+--- a/llvm/lib/Analysis/TargetTransformInfo.cpp
++++ b/llvm/lib/Analysis/TargetTransformInfo.cpp
+@@ -701,6 +701,10 @@ bool TargetTransformInfo::enableAggressiveInterleaving(
+   return TTIImpl->enableAggressiveInterleaving(LoopHasReductions);
+ }
+ 
++bool TargetTransformInfo::enableScalarInterleavingWithRuntimeChecks() const {
++  return TTIImpl->enableScalarInterleavingWithRuntimeChecks();
++}
++
+ TargetTransformInfo::MemCmpExpansionOptions
+ TargetTransformInfo::enableMemCmpExpansion(bool OptSize, bool IsZeroCmp) const {
+   return TTIImpl->enableMemCmpExpansion(OptSize, IsZeroCmp);
+diff --git a/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp b/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp
+index f27cf0aa0c66..d48d46a8c9b9 100644
+--- a/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp
++++ b/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp
+@@ -46,6 +46,15 @@ static cl::opt<unsigned>
+                              "vectorization while tail-folding."),
+                     cl::init(5), cl::Hidden);
+ 
++// Starbug VLIW: let the loop vectorizer interleave scalar loops (VF = 1). The
++// vectorizer then versions a loop with a runtime overlap check of its pointers,
++// and the no-alias copy lets the pre-RA scheduler move loads above stores
++// (plan 4.2, candidate 2). 0 or 1 = off (upstream behaviour).
++static cl::opt<unsigned> StarbugVScalarInterleave(
++    "starbug-vliw-scalar-interleave", cl::init(0), cl::Hidden,
++    cl::desc("Starbug VLIW: maximum interleave factor for scalar (VF=1) "
++             "loops in the loop vectorizer; 0/1 = off"));
++
+ static cl::opt<bool> EnableOrLikeSelectOpt("enable-riscv-or-like-select",
+                                            cl::init(true), cl::Hidden);
+ 
+@@ -2805,6 +2814,27 @@ InstructionCost RISCVTTIImpl::getPointersChainCost(
+   return Cost;
+ }
+ 
++unsigned RISCVTTIImpl::getMaxInterleaveFactor(ElementCount VF) const {
++  // Don't interleave if the loop has been vectorized with scalable vectors.
++  if (VF.isScalable())
++    return 1;
++  // If the loop will not be vectorized, don't interleave the loop.
++  // Let regular unroll to unroll the loop.
++  if (VF.isScalar()) {
++    if (ST->hasStarbugVLIW() && StarbugVScalarInterleave > 1)
++      return StarbugVScalarInterleave;
++    return 1;
++  }
++  return ST->getMaxInterleaveFactor();
++}
++
++bool RISCVTTIImpl::enableScalarInterleavingWithRuntimeChecks() const {
++  // With scalar interleaving on, a Starbug loop whose loads and stores may
++  // alias is worth versioning: the checked copy lets the pre-RA scheduler move
++  // loads above stores, which the packetizer cannot do after RA (plan 4.2).
++  return ST->hasStarbugVLIW() && StarbugVScalarInterleave > 1;
++}
++
+ void RISCVTTIImpl::getUnrollingPreferences(
+     Loop *L, ScalarEvolution &SE, TTI::UnrollingPreferences &UP,
+     OptimizationRemarkEmitter *ORE) const {
+diff --git a/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.h b/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.h
+index 9e9277f050e0..50f2618906bb 100644
+--- a/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.h
++++ b/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.h
+@@ -412,14 +412,9 @@ public:
+     }
+   }
+ 
+-  unsigned getMaxInterleaveFactor(ElementCount VF) const override {
+-    // Don't interleave if the loop has been vectorized with scalable vectors.
+-    if (VF.isScalable())
+-      return 1;
+-    // If the loop will not be vectorized, don't interleave the loop.
+-    // Let regular unroll to unroll the loop.
+-    return VF.isScalar() ? 1 : ST->getMaxInterleaveFactor();
+-  }
++  // Defined in the .cpp: Starbug VLIW may allow scalar interleaving (option).
++  unsigned getMaxInterleaveFactor(ElementCount VF) const override;
++  bool enableScalarInterleavingWithRuntimeChecks() const override;
+ 
+   bool enableInterleavedAccessVectorization() const override { return true; }
+ 
+diff --git a/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp b/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp
+index b28c3d949c96..7ffdd0e8e73c 100644
+--- a/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp
++++ b/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp
+@@ -4866,7 +4866,8 @@ LoopVectorizationPlanner::selectInterleaveCount(VPlan &Plan, ElementCount VF,
+          return Legal->blockNeedsPredication(BB);
+        }));
+   bool ScalarInterleavingRequiresRuntimePointerCheck =
+-      (VF.isScalar() && Legal->getRuntimePointerChecking()->Need);
++      (VF.isScalar() && Legal->getRuntimePointerChecking()->Need &&
++       !TTI.enableScalarInterleavingWithRuntimeChecks());
+ 
+   // We want to interleave small loops in order to reduce the loop overhead and
+   // potentially expose ILP opportunities.
+-- 
+2.34.1
+

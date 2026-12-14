@@ -1,0 +1,25 @@
+# Clones of external repositories (each has its own git history; commits pinned in repos.lock)
+/hw/
+/compiler/
+/sim/
+/docs/starbug-fp-docs
+
+# Build outputs
+/build/
+
+# Local reference material (not distributed)
+/reference/
+
+# Large experiment outputs (logs, configs, summaries are tracked)
+experiments/**/incoming/
+experiments/**/*.elf
+experiments/**/*.hex
+experiments/**/*.vcd
+experiments/**/*.fst
+experiments/**/obj_dir/
+
+# Misc
+__pycache__/
+*.pyc
+.vscode/
+*.swp

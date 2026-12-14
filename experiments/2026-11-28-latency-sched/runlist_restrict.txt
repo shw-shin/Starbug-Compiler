@@ -1,0 +1,3 @@
+# diagnostic: lms with restrict-qualified update helper (source change, upper bound)
+starbug $STARBUG_WS/build/experiments/2026-11-28-latency-sched/restrict/embench_starbug/lms_f32_taps256_n1/lms_f32_taps256_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-latency-sched/restrict/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_starbug.elf

@@ -1,0 +1,12 @@
+objdump fallback for dct4_2048_f32/dct4_2048_f32_scalar_wally.elf: skipped .rodata.twiddleCoef_rfft_2048 .rodata.twiddleCoef_1024
+objdump fallback for dct4_2048_f32/dct4_2048_f32_starbug.elf: skipped .rodata.twiddleCoef_1024 .rodata.twiddleCoef_rfft_2048
+objdump fallback for dct4_2048_f32/dct4_2048_f32_vliw_wally.elf: skipped .rodata.twiddleCoef_rfft_2048 .rodata.twiddleCoef_1024
+objdump fallback for dct4_512_f32/dct4_512_f32_scalar_wally.elf: skipped .rodata.Weights_512 .rodata.twiddleCoef_256
+objdump fallback for dct4_512_f32/dct4_512_f32_starbug.elf: skipped .rodata.twiddleCoef_256 .rodata.Weights_512
+objdump fallback for dct4_512_f32/dct4_512_f32_vliw_wally.elf: skipped .rodata.Weights_512 .rodata.twiddleCoef_256
+objdump fallback for rfft2048_f32/rfft2048_f32_scalar_wally.elf: skipped .rodata.twiddleCoef_rfft_2048 .rodata.twiddleCoef_1024
+objdump fallback for rfft2048_f32/rfft2048_f32_starbug.elf: skipped .rodata.twiddleCoef_1024 .rodata.twiddleCoef_rfft_2048
+objdump fallback for rfft2048_f32/rfft2048_f32_vliw_wally.elf: skipped .rodata.twiddleCoef_rfft_2048 .rodata.twiddleCoef_1024
+objdump fallback for rfft512_f32/rfft512_f32_scalar_wally.elf: skipped .rodata.twiddleCoef_256
+objdump fallback for rfft512_f32/rfft512_f32_starbug.elf: skipped .rodata.twiddleCoef_256
+objdump fallback for rfft512_f32/rfft512_f32_vliw_wally.elf: skipped .rodata.twiddleCoef_256

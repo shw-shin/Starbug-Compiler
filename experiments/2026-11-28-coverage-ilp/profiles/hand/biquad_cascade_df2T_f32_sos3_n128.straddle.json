@@ -1,0 +1,16 @@
+{
+ "elf": "build/experiments/2026-11-28-embench/C/embench_starbug/biquad_cascade_df2T_f32_sos3_n128//biquad_cascade_df2T_f32_sos3_n128_vliw_wally.elf",
+ "line_bytes": 64,
+ "bundle_executions": 1971,
+ "declined": 357,
+ "slots": 5553,
+ "slots_declined": 894,
+ "by_function": {
+  "arm_biquad_cascade_df2T_f32": {
+   "live": 1614,
+   "declined": 357,
+   "live_slots": 4659,
+   "declined_slots": 894
+  }
+ }
+}

@@ -1,0 +1,21 @@
+# candidate 6: more accumulators (nested scalar reduction interleave)
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/biquad_cascade_df2T_f32_sos3_n1/biquad_cascade_df2T_f32_sos3_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/biquad_cascade_df2T_f32_sos3_n128/biquad_cascade_df2T_f32_sos3_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/dct4_2048_f32/dct4_2048_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/dct4_512_f32/dct4_512_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/fir_f32_taps256_n1/fir_f32_taps256_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/fir_f32_taps256_n128/fir_f32_taps256_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/lms_f32_taps256_n1/lms_f32_taps256_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/rfft2048_f32/rfft2048_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r4/embench_starbug/rfft512_f32/rfft512_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/biquad_cascade_df2T_f32_sos3_n1/biquad_cascade_df2T_f32_sos3_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/biquad_cascade_df2T_f32_sos3_n128/biquad_cascade_df2T_f32_sos3_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/dct4_2048_f32/dct4_2048_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/dct4_512_f32/dct4_512_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/fir_f32_taps256_n1/fir_f32_taps256_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/fir_f32_taps256_n128/fir_f32_taps256_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/lms_f32_taps256_n1/lms_f32_taps256_n1_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/rfft2048_f32/rfft2048_f32_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-29-multi-accumulator/cmsis/r8-s8/embench_starbug/rfft512_f32/rfft512_f32_starbug.elf

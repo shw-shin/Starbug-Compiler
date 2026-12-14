@@ -1,0 +1,86 @@
+=== STARBUG bundle report: fft_test_starbug.elf ===
+  instructions           : 2528
+  HINTs                  : 174
+  instructions in bundles: 425 (18.1% of payload)
+  bundle sizes           : {2: 124, 3: 23, 4: 27}
+  lane utilisation       : {'lane0': 174, 'lane1': 174, 'lane2': 50, 'lane3': 27}
+  static ILP (issue/cyc) : 1.119
+  UNSAFE bundles         : 0
+  bundles with warnings  : 65
+  warn @0x8000026a: WAR (anti-dependence) on x14 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000027a: bundle spans an I-cache line boundary (0x8000027a..0x80000281); hardware will fall back to scalar execution
+  warn @0x80000310: WAR (anti-dependence) on x8 between lane 1 and lane 2; safe, but check intent
+  warn @0x8000039e: WAR (anti-dependence) on x9 between lane 1 and lane 2; safe, but check intent
+  warn @0x8000039e: WAR (anti-dependence) on x14 between lane 2 and lane 3; safe, but check intent
+  warn @0x800003ac: WAR (anti-dependence) on x15 between lane 0 and lane 1; safe, but check intent
+  warn @0x800003b4: bundle spans an I-cache line boundary (0x800003b4..0x800003c1); hardware will fall back to scalar execution
+  warn @0x800003fe: bundle spans an I-cache line boundary (0x800003fe..0x80000405); hardware will fall back to scalar execution
+  warn @0x80000420: WAR (anti-dependence) on x19 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000420: WAR (anti-dependence) on x28 between lane 1 and lane 2; safe, but check intent
+  warn @0x80000420: WAR (anti-dependence) on x9 between lane 2 and lane 3; safe, but check intent
+  warn @0x80000432: bundle spans an I-cache line boundary (0x80000432..0x80000441); hardware will fall back to scalar execution
+  warn @0x8000044a: WAR (anti-dependence) on x9 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000452: WAR (anti-dependence) on x9 between lane 1 and lane 2; safe, but check intent
+  warn @0x80000460: WAR (anti-dependence) on x9 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000480: WAR (anti-dependence) on x8 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000049a: WAR (anti-dependence) on x22 between lane 0 and lane 2; safe, but check intent
+  warn @0x800004a4: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800004be: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800004be: bundle spans an I-cache line boundary (0x800004be..0x800004c7); hardware will fall back to scalar execution
+  warn @0x800004dc: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800004ea: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800004fe: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800004fe: bundle spans an I-cache line boundary (0x800004fe..0x80000507); hardware will fall back to scalar execution
+  warn @0x8000050c: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000520: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000052e: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000053a: bundle spans an I-cache line boundary (0x8000053a..0x80000541); hardware will fall back to scalar execution
+  warn @0x8000054e: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000055a: WAR (anti-dependence) on x22 between lane 0 and lane 3; safe, but check intent
+  warn @0x80000566: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800005d8: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800005ea: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800005f8: bundle spans an I-cache line boundary (0x800005f8..0x80000607); hardware will fall back to scalar execution
+  warn @0x8000062c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000063a: bundle spans an I-cache line boundary (0x8000063a..0x8000064b); hardware will fall back to scalar execution
+  warn @0x8000064c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000065c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000066c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000067c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000067c: bundle spans an I-cache line boundary (0x8000067c..0x8000068b); hardware will fall back to scalar execution
+  warn @0x8000068c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000694: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000069c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006a4: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006ac: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006b4: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006bc: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006bc: bundle spans an I-cache line boundary (0x800006bc..0x800006c3); hardware will fall back to scalar execution
+  warn @0x800006c4: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006cc: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006d4: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006dc: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006e4: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006ee: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006f6: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006fe: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x800006fe: bundle spans an I-cache line boundary (0x800006fe..0x80000705); hardware will fall back to scalar execution
+  warn @0x8000070c: WAR (anti-dependence) on x12 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000714: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000722: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000732: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000073a: bundle spans an I-cache line boundary (0x8000073a..0x80000741); hardware will fall back to scalar execution
+  warn @0x80000784: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800007b8: WAR (anti-dependence) on x10 between lane 0 and lane 1; safe, but check intent
+  warn @0x800007f6: WAR (anti-dependence) on x14 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000a32: bundle spans an I-cache line boundary (0x80000a32..0x80000a43); hardware will fall back to scalar execution
+  warn @0x80000aba: WAR (anti-dependence) on x9 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000aba: bundle spans an I-cache line boundary (0x80000aba..0x80000ac5); hardware will fall back to scalar execution
+  warn @0x80000af2: WAR (anti-dependence) on x18 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000af2: WAR (anti-dependence) on x10 between lane 0 and lane 2; safe, but check intent
+  warn @0x80000af2: WAR (anti-dependence) on x10 between lane 1 and lane 2; safe, but check intent
+  warn @0x80000af2: bundle spans an I-cache line boundary (0x80000af2..0x80000b01); hardware will fall back to scalar execution
+  warn @0x80000b7a: bundle spans an I-cache line boundary (0x80000b7a..0x80000b83); hardware will fall back to scalar execution
+  warn @0x80000bfc: bundle spans an I-cache line boundary (0x80000bfc..0x80000c01); hardware will fall back to scalar execution
+  warn @0x80000d3c: bundle spans an I-cache line boundary (0x80000d3c..0x80000d43); hardware will fall back to scalar execution
+  warn @0x80000dbc: bundle spans an I-cache line boundary (0x80000dbc..0x80000dc5); hardware will fall back to scalar execution

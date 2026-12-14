@@ -1,0 +1,11 @@
+## LLVM/clang unit tests (build/llvm, llvm-project f7af93a25fd6)
+PASS: Clang :: CodeGen/RISCV/starbug-scalar-interleave.c (1 of 3)
+PASS: LLVM :: CodeGen/RISCV/starbug-vliw-packetizer.ll (2 of 3)
+PASS: Clang :: CodeGen/RISCV/starbug-honor-unroll-factor.c (3 of 3)
+  Passed: 3 (100.00%)
+
+## bundle checker self-test (copy of compiler/starbug-llvm/tools, 13f545f)
+  pass: case 9 auipc in lane 0 flagged
+  pass: case 10 branch in lane 0 flagged
+  pass: case 11 jal in lane 0 flagged
+=== all verifier self-tests passed ===

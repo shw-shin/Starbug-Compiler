@@ -1,0 +1,2 @@
+cvw HEAD: db201dcc6 starbug-verilator  NONPROF=--stats -Wno-fatal
+Verilator 5.036 2025-04-27 rev v5.036

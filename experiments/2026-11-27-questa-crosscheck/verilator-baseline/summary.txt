@@ -1,0 +1,26 @@
+== V starbug: build model
+   built in 7s
+V  starbug  forwarding_probe.elf                 rc=0     19s  summary: 0/36 failed
+V  starbug  fp_vliw_probe.elf                    rc=0     23s  summary: 0/38 failed
+V  starbug  bundle_gap_probe.elf                 rc=0      2s  summary: 0/6 failed
+V  starbug  dp_scalar_wally_kw.elf               rc=0      4s  KWRAP dot_product call=1 cycles=489
+V  starbug  dp_vliw_wally_kw.elf                 rc=0      6s  KWRAP dot_product call=1 cycles=430
+V  starbug  dp_empty_wally_kw.elf                rc=0      3s  KWRAP dot_product call=1 cycles=26
+V  starbug  fir_test_scalar_wally_kw.elf         rc=0      7s  KWRAP fir_filter call=128 cycles=2600
+V  starbug  fir_test_vliw_wally_kw.elf           rc=0      6s  KWRAP fir_filter call=128 cycles=1895
+V  starbug  fir_test_empty_wally_kw.elf          rc=0      3s  KWRAP fir_filter call=128 cycles=8
+V  starbug  fft_test_scalar_wally_kw.elf         rc=0      4s  KWRAP fft call=1 cycles=18620
+V  starbug  fft_test_vliw_wally_kw.elf           rc=0      4s  KWRAP fft call=1 cycles=15436
+V  starbug  fft_test_empty_wally_kw.elf          rc=0      6s  KWRAP fft call=1 cycles=26
+V  starbug  dp_scalar_wally_kw_warm.elf          rc=0      4s  KWRAP dot_product call=1 cycles=368
+V  starbug  dp_vliw_wally_kw_warm.elf            rc=0      3s  KWRAP dot_product call=1 cycles=255
+V  starbug  dp_empty_wally_kw_warm.elf           rc=0      3s  KWRAP dot_product call=1 cycles=13
+V  starbug  fft_test_scalar_wally_kw_warm.elf    rc=0      5s  KWRAP fft call=1 cycles=18078
+V  starbug  fft_test_vliw_wally_kw_warm.elf      rc=0      4s  KWRAP fft call=1 cycles=14462
+V  starbug  fft_test_empty_wally_kw_warm.elf     rc=0      4s  KWRAP fft call=1 cycles=12
+V  starbug  forwarding_probe.elf_debug           rc=0     20s  <no result line>
+== V rv32gc: build model
+   built in 7s
+V  rv32gc   forwarding_probe.elf                 rc=0     11s  summary: 0/36 failed
+V  rv32gc   fp_vliw_probe.elf                    rc=0     16s  summary: 0/38 failed
+V  rv32gc   bundle_gap_probe.elf                 rc=0      1s  summary: 0/6 failed

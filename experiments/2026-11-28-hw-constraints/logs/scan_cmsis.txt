@@ -1,0 +1,52 @@
+biquad_cascade_df2T_f32_sos3_n1_vliw_wally.elf	bundles=26	pc_or_cf_members=1
+    hint 0x800003b4 (arm_biquad_cascade_df2T_f32) lane 0: beqz	t1,80000440 <arm_biquad_cascade_df2T_f32+0xca>
+biquad_cascade_df2T_f32_sos3_n128_vliw_wally.elf	bundles=26	pc_or_cf_members=1
+    hint 0x800003bc (arm_biquad_cascade_df2T_f32) lane 0: beqz	t1,80000448 <arm_biquad_cascade_df2T_f32+0xca>
+dct4_2048_f32_vliw_wally.elf	bundles=518	pc_or_cf_members=9
+    hint 0x800003e0 (arm_mult_f32) lane 0: beqz	a5,800004c0 <arm_mult_f32+0xee>
+    hint 0x800003e6 (arm_mult_f32) lane 0: beq	a5,a4,800004a0 <arm_mult_f32+0xce>
+    hint 0x800003ee (arm_mult_f32) lane 0: beq	a5,t0,80000484 <arm_mult_f32+0xb2>
+    hint 0x800003f6 (arm_mult_f32) lane 0: beq	a5,t1,8000046a <arm_mult_f32+0x98>
+    hint 0x800003fe (arm_mult_f32) lane 0: beq	a5,t2,8000044e <arm_mult_f32+0x7c>
+    hint 0x80000406 (arm_mult_f32) lane 0: beq	a5,a7,80000430 <arm_mult_f32+0x5e>
+    hint 0x800006e0 (arm_cmplx_mult_cmplx_f32) lane 0: beqz	a5,80000798 <arm_cmplx_mult_cmplx_f32+0xc6>
+    hint 0x800006e6 (arm_cmplx_mult_cmplx_f32) lane 0: beq	a5,a4,8000075e <arm_cmplx_mult_cmplx_f32+0x8c>
+    hint 0x800022f2 (arm_dct4_f32) lane 1: beqz	t5,8000237a <arm_dct4_f32+0x608>
+dct4_512_f32_vliw_wally.elf	bundles=424	pc_or_cf_members=9
+    hint 0x800008b0 (arm_mult_f32) lane 0: beqz	a5,80000990 <arm_mult_f32+0xee>
+    hint 0x800008b6 (arm_mult_f32) lane 0: beq	a5,a4,80000970 <arm_mult_f32+0xce>
+    hint 0x800008be (arm_mult_f32) lane 0: beq	a5,t0,80000954 <arm_mult_f32+0xb2>
+    hint 0x800008c6 (arm_mult_f32) lane 0: beq	a5,t1,8000093a <arm_mult_f32+0x98>
+    hint 0x800008ce (arm_mult_f32) lane 0: beq	a5,t2,8000091e <arm_mult_f32+0x7c>
+    hint 0x800008d6 (arm_mult_f32) lane 0: beq	a5,a7,80000900 <arm_mult_f32+0x5e>
+    hint 0x80000bb0 (arm_cmplx_mult_cmplx_f32) lane 0: beqz	a5,80000c68 <arm_cmplx_mult_cmplx_f32+0xc6>
+    hint 0x80000bb6 (arm_cmplx_mult_cmplx_f32) lane 0: beq	a5,a4,80000c2e <arm_cmplx_mult_cmplx_f32+0x8c>
+    hint 0x800021c2 (arm_dct4_f32) lane 1: beqz	t5,8000224a <arm_dct4_f32+0x608>
+fir_f32_taps256_n1_vliw_wally.elf	bundles=46	pc_or_cf_members=6
+    hint 0x800003e8 (arm_fir_f32) lane 0: beqz	a6,800004a8 <arm_fir_f32+0x10a>
+    hint 0x800003f0 (arm_fir_f32) lane 0: beq	a6,t6,80000496 <arm_fir_f32+0xf8>
+    hint 0x800003f8 (arm_fir_f32) lane 0: beq	a6,t6,80000486 <arm_fir_f32+0xe8>
+    hint 0x80000400 (arm_fir_f32) lane 0: beq	a6,t6,80000472 <arm_fir_f32+0xd4>
+    hint 0x80000408 (arm_fir_f32) lane 0: beq	a6,t6,8000045e <arm_fir_f32+0xc0>
+    hint 0x80000410 (arm_fir_f32) lane 0: beq	a6,t6,80000448 <arm_fir_f32+0xaa>
+fir_f32_taps256_n128_vliw_wally.elf	bundles=46	pc_or_cf_members=6
+    hint 0x800003e6 (arm_fir_f32) lane 0: beqz	a6,800004a6 <arm_fir_f32+0x10a>
+    hint 0x800003ee (arm_fir_f32) lane 0: beq	a6,t6,80000494 <arm_fir_f32+0xf8>
+    hint 0x800003f6 (arm_fir_f32) lane 0: beq	a6,t6,80000484 <arm_fir_f32+0xe8>
+    hint 0x800003fe (arm_fir_f32) lane 0: beq	a6,t6,80000470 <arm_fir_f32+0xd4>
+    hint 0x80000406 (arm_fir_f32) lane 0: beq	a6,t6,8000045c <arm_fir_f32+0xc0>
+    hint 0x8000040e (arm_fir_f32) lane 0: beq	a6,t6,80000446 <arm_fir_f32+0xaa>
+lms_f32_taps256_n1_vliw_wally.elf	bundles=67	pc_or_cf_members=0
+lms_f32_taps256_n128_vliw_wally.elf	bundles=67	pc_or_cf_members=0
+rfft2048_f32_vliw_wally.elf	bundles=313	pc_or_cf_members=0
+rfft512_f32_vliw_wally.elf	bundles=219	pc_or_cf_members=0
+biquad_cascade_df2T_f32_sos3_n1_starbug.elf	bundles=95	pc_or_cf_members=0
+biquad_cascade_df2T_f32_sos3_n128_starbug.elf	bundles=95	pc_or_cf_members=0
+dct4_2048_f32_starbug.elf	bundles=627	pc_or_cf_members=0
+dct4_512_f32_starbug.elf	bundles=657	pc_or_cf_members=0
+fir_f32_taps256_n1_starbug.elf	bundles=123	pc_or_cf_members=0
+fir_f32_taps256_n128_starbug.elf	bundles=107	pc_or_cf_members=0
+lms_f32_taps256_n1_starbug.elf	bundles=152	pc_or_cf_members=0
+lms_f32_taps256_n128_starbug.elf	bundles=138	pc_or_cf_members=0
+rfft2048_f32_starbug.elf	bundles=446	pc_or_cf_members=0
+rfft512_f32_starbug.elf	bundles=476	pc_or_cf_members=0

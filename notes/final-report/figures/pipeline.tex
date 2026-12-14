@@ -1,0 +1,34 @@
+% Fig.: where each change acts in the compiler pipeline (TikZ)
+\begin{tikzpicture}[
+  font=\footnotesize,
+  stage/.style={draw=axisgray, rounded corners=1.5pt, minimum width=27mm,
+                minimum height=4.6mm, inner sep=1.5pt, align=center},
+  sb/.style={stage, fill=sbblue!12, draw=sbblue},
+  note/.style={anchor=west, align=left, font=\scriptsize, inner sep=1pt},
+  arr/.style={-{Stealth[length=1.6mm]}, draw=inkgray},
+  node distance=2.4mm]
+\node[stage] (src) {C source};
+\node[stage, below=of src] (ir)  {IR optimizations};
+\node[stage, below=of ir]  (lv)  {Loop vectorizer};
+\node[stage, below=of lv]  (lu)  {Loop unroller};
+\node[stage, below=of lu]  (ms)  {Pre-RA scheduler};
+\node[stage, below=of ms]  (ra)  {Register allocation};
+\node[sb,    below=5mm of ra] (pk) {STARBUG packetizer};
+\node[sb,    below=of pk]  (ly)  {STARBUG layout pass};
+\node[stage, below=of ly]  (as)  {Assembler, linker};
+\node[stage, below=of as]  (ck)  {Bundle checker};
+\foreach \a/\b in {src/ir, ir/lv, lv/lu, lu/ms, ms/ra, ra/pk, pk/ly, ly/as, as/ck}
+  \draw[arr] (\a) -- (\b);
+% before / after register allocation
+\coordinate (mid) at ($(ra.south)!0.5!(pk.north)$);
+\draw[dashed, draw=sborange] ([xshift=-15mm]mid) -- ([xshift=68mm]mid)
+  node[pos=1, above left, font=\scriptsize, text=sborange, inner sep=1pt] {registers fixed below this line};
+% annotations
+\node[note, right=3mm of lv] {\textbf{C}: scalar interleave with\\run-time alias check};
+\node[note, right=3mm of lu] {\textcolor{inkgray}{E: honor unroll factor (not adopted)}};
+\node[note, right=3mm of ms] {\textcolor{inkgray}{C trial: \texttt{-mtune} models, no effect}};
+\node[note, right=3mm of pk] {\textbf{D}: look-ahead 64 $\rightarrow$ 4\\\textcolor{inkgray}{team no-alias options: too late}};
+\node[note, right=3mm of ly] {\textbf{B}: branch-size fixpoint};
+\node[note, right=3mm of as] {\textcolor{inkgray}{linker relaxation: not seen by B}};
+\node[note, right=3mm of ck] {\textbf{A}: PC-relative and control\\flow rejected in any lane};
+\end{tikzpicture}

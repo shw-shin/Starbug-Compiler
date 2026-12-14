@@ -1,0 +1,75 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -debugDB -voptargs=""+acc"" -c -lib wkdir/starbug_xcheck testbenchopt "+TEST=forwarding_probe.elf" "+ElfFile=<pkg>/elfs/forwarding_probe.elf" -fatal 7 -suppress 3829 -do "onbreak {resume}; onerror {quit -f}; run -all; quit -f" 
+# Start time: 23:08:31 on Nov 27,2026
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //
+# Loading sv_std.std
+# Loading work.cvw(fast)
+# Loading work.testbench_sv_unit(fast)
+# Loading work.testbench(fast)
+# Loading work.instrTrackerTB(fast)
+# Loading work.instrNameDecTB(fast)
+# Loading work.watchdog(fast)
+# Loading work.loggers(fast)
+# Loading work.tlbcamline(fast)
+# Loading work.pmpadrdec(fast)
+# Loading work.cacheway(fast)
+# Loading work.cacheway(fast__1)
+# ** Note: (vsim-8900) Creating design debug database vsim.dbg.
+# It appears vopt was not run with -debugdb option on this design.
+# Advanced Causality and Schematic debug features will not be available.
+# onbreak {resume}
+#  Warning: onbreak command for use within macro
+#  onerror {quit -f}
+#  Warning: onerror command for use within macro
+#  run -all
+# forwarding probeno_gap cases require the immediate bypass path; gap cases shift the same dependency by one cycle.all hint-bearing cases in this probe activate more than one lane, and several cases make the consumer a store.two_bundle_* cases specifically test a real bundle immediately followed by another real bundle or a scalarized control case.pre_slot0_store_no_gap                 got=0x0000000f expected=0x0000000f PASS
+# pre_slot0_store_gap_before_hint        got=0x0000000f expected=0x0000000f PASS
+# pre_slot0_rs1_no_gap                   got=0x00000013 expected=0x00000013 PASS
+# pre_slot0_rs1_gap_before_hint          got=0x00000013 expected=0x00000013 PASS
+# pre_slot0_rs2_no_gap                   got=0x00000005 expected=0x00000005 PASS
+# pre_slot0_rs2_gap_before_hint          got=0x00000005 expected=0x00000005 PASS
+# pre_slot0_store_chain_no_gap           got=0x00000021 expected=0x00000021 PASS
+# pre_slot0_store_chain_gap_before_hint  got=0x00000021 expected=0x00000021 PASS
+# slot1_to_scalar_rs1_no_gap             got=0x00000013 expected=0x00000013 PASS
+# slot1_to_scalar_rs1_gap_after_bundle   got=0x00000013 expected=0x00000013 PASS
+# lane1_to_scalar_rs1_regreg_no_gap      got=0x0000000d expected=0x0000000d PASS
+# lane1_to_scalar_rs1_regreg_gap_after_bundle got=0x0000000d expected=0x0000000d PASS
+# lane1_to_scalar_rs2_regreg_no_gap      got=0x0000000d expected=0x0000000d PASS
+# lane1_to_scalar_rs2_regreg_gap_after_bundle got=0x0000000d expected=0x0000000d PASS
+# slot2_to_scalar_store_no_gap           got=0x0000000f expected=0x0000000f PASS
+# slot2_to_scalar_store_gap_after_bundle got=0x0000000f expected=0x0000000f PASS
+# lane2_to_scalar_rs1_regreg_no_gap      got=0x00000005 expected=0x00000005 PASS
+# lane2_to_scalar_rs1_regreg_gap_after_bundle got=0x00000005 expected=0x00000005 PASS
+# lane2_to_scalar_rs2_regreg_no_gap      got=0x00000005 expected=0x00000005 PASS
+# lane2_to_scalar_rs2_regreg_gap_after_bundle got=0x00000005 expected=0x00000005 PASS
+# post_bundle_two_stores_no_gap          got=0x00000d05 expected=0x00000d05 PASS
+# post_bundle_two_stores_gap_after_bundle got=0x00000d05 expected=0x00000d05 PASS
+# dual_lane_dual_source_no_gap           got=0x00000012 expected=0x00000012 PASS
+# dual_lane_dual_source_gap_after_bundle got=0x00000012 expected=0x00000012 PASS
+# triple_store_path_no_gap               got=0x000d2105 expected=0x000d2105 PASS
+# triple_store_path_gap_before_hint      got=0x000d2105 expected=0x000d2105 PASS
+# snippet_shape_no_gap                   got=0x0f0d2105 expected=0x0f0d2105 PASS
+# snippet_shape_gap_before_hint          got=0x0f0d2105 expected=0x0f0d2105 PASS
+# snippet_shape_loop16_no_gap            got=0xf0d21050 expected=0xf0d21050 PASS
+# snippet_shape_loop16_gap_before_hint   got=0xf0d21050 expected=0xf0d21050 PASS
+# two_bundle_dual_consumer_hint          got=0x080f0005 expected=0x080f0005 PASS
+# two_bundle_dual_consumer_scalarized    got=0x080f0005 expected=0x080f0005 PASS
+# two_bundle_snippet_hint                got=0x0f002105 expected=0x0f002105 PASS
+# two_bundle_snippet_scalarized          got=0x0f002105 expected=0x0f002105 PASS
+# two_bundle_branch_hint                 got=0x00000012 expected=0x00000012 PASS
+# two_bundle_branch_scalarized           got=0x00000012 expected=0x00000012 PASS
+# summary: 0/36 failed
+# Single Elf file tests are not signatured verified.
+# ** Note: $stop    : <pkg>/rtl/A_lock-base/testbench/testbench.sv(453)
+#    Time: 10816890 ns  Iteration: 1  Instance: /testbench
+# Break at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+# Stopped at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+#  quit -f
+# End time: 23:09:50 on Nov 27,2026, Elapsed time: 0:01:19
+# Errors: 0, Warnings: 0

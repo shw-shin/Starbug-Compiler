@@ -1,0 +1,27 @@
+% Fig.: where the final build's cycles go, per benchmark (pgfplots, stacked bars)
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, bar width=5pt,
+  scale only axis, width=0.66\columnwidth, height=52mm,
+  xmin=0, xmax=100, xtick={0,20,...,100},
+  xlabel={Share of the final build's cycles (\%)},
+  symbolic y coords={biquad\_n1,biquad\_n128,dct4\_512,dct4\_2048,fir\_n1,fir\_n128,lms\_n1,lms\_n128,rfft512,rfft2048},
+  ytick=data, y dir=reverse,
+  yticklabel style={font=\scriptsize\ttfamily},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,1.02)}, anchor=south, legend columns=2,
+    /tikz/every even column/.append style={column sep=2mm}},
+  legend cell align=left,
+  axis line style={axisgray}, tick style={axisgray},
+  xmajorgrids, grid style={gridgray}, enlarge y limits=0.06,
+]
+\addplot[fill=sbblue, draw=none] coordinates {(28.0,biquad\_n1) (35.8,biquad\_n128) (45.2,dct4\_512) (58.5,dct4\_2048) (63.3,fir\_n1) (61.9,fir\_n128) (68.3,lms\_n1) (71.5,lms\_n128) (43.9,rfft512) (58.5,rfft2048)};
+\addlegendentry{Essential memory work + D\$ misses}
+\addplot[fill=sbaqua, draw=none] coordinates {(57.6,biquad\_n1) (34.7,biquad\_n128) (9.6,dct4\_512) (4.9,dct4\_2048) (12.1,fir\_n1) (7.5,fir\_n128) (10.8,lms\_n1) (6.9,lms\_n128) (10.8,rfft512) (5.4,rfft2048)};
+\addlegendentry{Code overhead}
+\addplot[fill=sborange, draw=none] coordinates {(11.4,biquad\_n1) (29.5,biquad\_n128) (42.4,dct4\_512) (34.4,dct4\_2048) (17.5,fir\_n1) (25.0,fir\_n128) (15.8,lms\_n1) (18.0,lms\_n128) (40.2,rfft512) (31.4,rfft2048)};
+\addlegendentry{Schedule loss}
+\addplot[fill=axisgray, draw=none] coordinates {(3.0,biquad\_n1) (0.0,biquad\_n128) (2.7,dct4\_512) (2.2,dct4\_2048) (7.1,fir\_n1) (5.6,fir\_n128) (5.2,lms\_n1) (3.6,lms\_n128) (5.1,rfft512) (4.7,rfft2048)};
+\addlegendentry{Not modeled}
+\end{axis}
+\end{tikzpicture}

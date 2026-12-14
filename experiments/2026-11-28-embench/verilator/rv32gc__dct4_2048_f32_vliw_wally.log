@@ -1,0 +1,8 @@
+SNR = 105
+TEST PASS
+CCNT = 287066
+Single Elf file tests are not signatured verified.
+- ~/Starbug/hw/cvw/testbench/testbench.sv:455: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 3us; walltime 4.936 s; speed 668.037 ns/s
+- Verilator: cpu 5.110 s on 1 threads; alloced 455 MB

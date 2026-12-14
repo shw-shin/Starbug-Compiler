@@ -1,0 +1,93 @@
+From db201dcc648c39573f02b86fe66eeab787173931 Mon Sep 17 00:00:00 2001
+From: Seunghwan Shin <328057803+shw-shin@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 21:05:51 -0600
+Subject: [PATCH] =?UTF-8?q?Fix=20Verilator=20build=20of=20the=20Starbug=20?=
+ =?UTF-8?q?core=20(Starbug=20=EC=BD=94=EC=96=B4=EC=9D=98=20Verilator=20?=
+ =?UTF-8?q?=EB=B9=8C=EB=93=9C=20=EC=88=98=EC=A0=95)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The team only simulated with Questa, which accepts both of these.
+Verilator rejects them:
+
+- src/cache/cache.sv: ReadDataLine is an output port (line 49) and was
+  declared again as internal logic on line 79 ("Duplicate declaration").
+  Drop the second declaration.
+- testbench/common/rvvitbwrapper.sv: GPR/FPR taps still pointed at
+  dut.core.ieu.dp.regf and dut.core.fpu.fpu.fregfile. Starbug moved the
+  register files to dut.core.regfile_widened / fregfile_widened. Point at
+  their lane-0 write ports (a3/we3/wd3, wa_0/we0/wd_0). The wrapper is in
+  a disabled generate block, but Verilator resolves every hierarchical name.
+
+Lint warnings (PINMISSING, WIDTH*) are still fatal by default; build with
+NONPROF="--stats -Wno-fatal" (set in the Starbug workspace scripts/env.sh).
+Checked with forwarding_probe: rv32gc and starbug 0/36 failed.
+
+---
+팀은 Questa로만 시뮬레이션했고 Questa는 아래 두 가지를 허용한다.
+Verilator는 거부한다:
+
+- src/cache/cache.sv: 출력 포트(49행)인 ReadDataLine을 79행에서 내부
+  logic으로 다시 선언 ("Duplicate declaration"). 두 번째 선언을 뺀다.
+- testbench/common/rvvitbwrapper.sv: GPR/FPR 연결이 아직
+  dut.core.ieu.dp.regf, dut.core.fpu.fpu.fregfile을 가리켰다. Starbug는
+  레지스터 파일을 dut.core.regfile_widened / fregfile_widened로 옮겼다.
+  레인 0 쓰기 포트(a3/we3/wd3, wa_0/we0/wd_0)를 가리키게 한다. wrapper는
+  꺼진 generate 블록 안에 있지만 Verilator는 계층 이름을 모두 확인한다.
+
+lint 경고(PINMISSING, WIDTH*)는 여전히 기본으로 오류다.
+NONPROF="--stats -Wno-fatal"로 빌드한다 (Starbug 작업 공간
+scripts/env.sh에서 설정). forwarding_probe로 확인: rv32gc, starbug 모두
+실패 0/36.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/cache/cache.sv                |  2 +-
+ testbench/common/rvvitbwrapper.sv | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/src/cache/cache.sv b/src/cache/cache.sv
+index 5e74ab62b..5a44591fa 100644
+--- a/src/cache/cache.sv
++++ b/src/cache/cache.sv
+@@ -76,7 +76,7 @@ module cache import cvw::*; #(parameter cvw_t P,
+   logic [1:0]                    AdrSelMuxSelTag, AdrSelMuxSelLRU;
+   logic [SETLEN-1:0]             CacheSetData;
+   logic [SETLEN-1:0]             CacheSetTag, CacheSetLRU;
+-  logic [LINELEN-1:0]            LineWriteData, ReadDataLine;
++  logic [LINELEN-1:0]            LineWriteData;
+   logic                          ClearDirty, SetDirty, SetValid, ClearValid;
+   logic [LINELEN-1:0]            ReadDataLineWay [NUMWAYS-1:0];
+   logic [NUMWAYS-1:0]            HitWay, ValidWay;
+diff --git a/testbench/common/rvvitbwrapper.sv b/testbench/common/rvvitbwrapper.sv
+index 6832c4337..fa624a18e 100644
+--- a/testbench/common/rvvitbwrapper.sv
++++ b/testbench/common/rvvitbwrapper.sv
+@@ -87,17 +87,17 @@ module rvvitbwrapper import cvw::*; #(parameter cvw_t P,
+   assign Minstret       = dut.core.priv.priv.csr.counters.counters.HPMCOUNTER_REGW[2];
+   assign TrapM          = dut.core.TrapM;
+   assign PrivilegeModeW = dut.core.priv.priv.privmode.PrivilegeModeW;
+-  assign GPRAddr        = dut.core.ieu.dp.regf.a3;
+-  assign GPRWen         = dut.core.ieu.dp.regf.we3;
+-  assign GPRValue       = dut.core.ieu.dp.regf.wd3;
++  assign GPRAddr        = dut.core.regfile_widened.a3;
++  assign GPRWen         = dut.core.regfile_widened.we3;
++  assign GPRValue       = dut.core.regfile_widened.wd3;
+   // Change start
+   // assign GPRAddr        = dut.core.rf.regfile_widened.a3;
+   // assign GPRWen         = dut.core.rf.regfile_widened.we3;
+   // assign GPRValue       = dut.core.rf.regfile_widened.wd3;
+   // Change end
+-  assign FPRAddr        = dut.core.fpu.fpu.fregfile.a4;
+-  assign FPRWen         = dut.core.fpu.fpu.fregfile.we4;
+-  assign FPRValue       = dut.core.fpu.fpu.fregfile.wd4;
++  assign FPRAddr        = dut.core.fregfile_widened.wa_0;
++  assign FPRWen         = dut.core.fregfile_widened.we0;
++  assign FPRValue       = dut.core.fregfile_widened.wd_0;
+ 
+   assign CSRArray[0] = dut.core.priv.priv.csr.csrm.MSTATUS_REGW; // 12'h300
+   assign CSRArray[1] = dut.core.priv.priv.csr.csrm.MSTATUSH_REGW; // 12'h310
+-- 
+2.34.1
+

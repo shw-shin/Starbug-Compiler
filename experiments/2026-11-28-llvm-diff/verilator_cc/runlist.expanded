@@ -1,0 +1,10 @@
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_layout_off_norelax/embench_starbug/biquad_cascade_df2T_f32_sos3_n128/biquad_cascade_df2T_f32_sos3_n128_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_layout_off_norelax/embench_starbug/dct4_512_f32/dct4_512_f32_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_layout_off_norelax/embench_starbug/fir_f32_taps256_n128/fir_f32_taps256_n128_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_layout_off_norelax/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_layout_off_norelax/embench_starbug/rfft512_f32/rfft512_f32_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_predict_off_norelax/embench_starbug/biquad_cascade_df2T_f32_sos3_n128/biquad_cascade_df2T_f32_sos3_n128_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_predict_off_norelax/embench_starbug/dct4_512_f32/dct4_512_f32_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_predict_off_norelax/embench_starbug/fir_f32_taps256_n128/fir_f32_taps256_n128_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_predict_off_norelax/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_starbug.elf
+starbug ~/Starbug/build/experiments/2026-11-28-llvm-diff/cc_predict_off_norelax/embench_starbug/rfft512_f32/rfft512_f32_starbug.elf

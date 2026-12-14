@@ -1,0 +1,16 @@
+=== STARBUG bundle report: dp_starbug.elf ===
+  instructions           : 1616
+  HINTs                  : 29
+  instructions in bundles: 68 (4.3% of payload)
+  bundle sizes           : {2: 20, 3: 8, 4: 1}
+  lane utilisation       : {'lane0': 29, 'lane1': 29, 'lane2': 9, 'lane3': 1}
+  static ILP (issue/cyc) : 1.025
+  UNSAFE bundles         : 0
+  bundles with warnings  : 7
+  warn @0x80000212: WAR (anti-dependence) on x16 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000348: WAR (anti-dependence) on x13 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000035e: WAR (anti-dependence) on x13 between lane 0 and lane 1; safe, but check intent
+  warn @0x80000374: WAR (anti-dependence) on x13 between lane 0 and lane 1; safe, but check intent
+  warn @0x8000038a: WAR (anti-dependence) on x13 between lane 0 and lane 1; safe, but check intent
+  warn @0x800003a0: WAR (anti-dependence) on x13 between lane 0 and lane 1; safe, but check intent
+  warn @0x800003b6: WAR (anti-dependence) on x13 between lane 0 and lane 1; safe, but check intent

@@ -1,0 +1,10 @@
+      addr  N line+ bytes crosses executed
+0x80000238  4    56    12     yes        8
+0x80000248  2     8    10      no        8
+0x80000252  2    18    10      no        8
+0x8000025c  2    28    10      no        8
+0x80000266  2    38    10      no        8
+0x80000274  2    52    10      no        8
+0x8000027e  2    62    10     yes        8
+0x8000028c  2    12    10      no        8
+summary dot_product: dynamic hints=64 crossing_line=16 (25.0%)

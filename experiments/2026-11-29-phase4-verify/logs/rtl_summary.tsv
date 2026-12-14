@@ -1,0 +1,25 @@
+config	elf	rc	wall_s	result	CCNT	SNR	end_us
+starbug	aes_sbox	0	2	-	-	-	-
+starbug	alias_test_starbug	0	60	TEST PASS	-	-	36
+starbug	binsearch	0	2	-	-	-	-
+starbug	biquad_cascade_df2T_f32_sos3_n128_starbug	0	1	TEST PASS	3038	104	-
+starbug	biquad_cascade_df2T_f32_sos3_n1_starbug	0	1	TEST PASS	132	105	-
+starbug	bitops	0	2	-	-	-	-
+starbug	conv2d	0	2	-	-	-	-
+starbug	crc32	0	1	-	-	-	-
+starbug	dct4_2048_f32_starbug	0	6	TEST PASS	221788	109	3
+starbug	dct4_512_f32_starbug	0	2	TEST FAIL	52011	114	-
+starbug	dot_product	0	1	-	-	-	-
+starbug	fir	0	3	-	-	-	-
+starbug	fir_f32_taps256_n128_starbug	0	8	TEST PASS	107831	137	3
+starbug	fir_f32_taps256_n1_starbug	0	10	TEST PASS	1625	2147483647	4
+starbug	iir	0	0	-	-	-	-
+starbug	lms_f32_taps256_n128_starbug	0	16	TEST PASS	231411	81	7
+starbug	lms_f32_taps256_n1_starbug	0	15	TEST PASS	2637	132	7
+starbug	matmul	0	2	-	-	-	-
+starbug	rfft2048_f32_starbug	0	3	TEST PASS	85159	136	1
+starbug	rfft512_f32_starbug	0	1	TEST PASS	23713	139	-
+starbug	sad	0	2	-	-	-	1
+starbug	saxpy	0	1	-	-	-	-
+starbug	sort	0	5	-	-	-	2
+starbug	strops	0	1	-	-	-	-

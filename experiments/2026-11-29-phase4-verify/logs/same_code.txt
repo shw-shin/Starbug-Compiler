@@ -1,0 +1,5 @@
+final CMSIS = candidate-6 ref_la4: identical 10/10
+final integer = candidate-6 la4: identical 13/13
+options off, CMSIS = 2.9 baseline (predict off): identical 10/10
+options off, integer starbug = 3.5 runner default: identical 13/13
+options off, integer clang scalar = 3.5 baseline: identical 13/13

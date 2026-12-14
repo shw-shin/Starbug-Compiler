@@ -1,0 +1,244 @@
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py biquad_cascade_df2T_f32_sos3_n1_vliw_wally.elf
+=== STARBUG bundle report: biquad_cascade_df2T_f32_sos3_n1_vliw_wally.elf ===
+  instructions           : 3414
+  HINTs                  : 26
+  instructions in bundles: 72 (2.1% of payload)
+  bundle sizes           : {2: 8, 3: 16, 4: 2}
+  lane utilisation       : {'lane0': 26, 'lane1': 26, 'lane2': 18, 'lane3': 2}
+  static ILP (issue/cyc) : 1.014
+  UNSAFE bundles         : 0
+  bundles with warnings  : 6
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py biquad_cascade_df2T_f32_sos3_n1_starbug.elf
+=== STARBUG bundle report: biquad_cascade_df2T_f32_sos3_n1_starbug.elf ===
+  instructions           : 3775
+  HINTs                  : 93
+  instructions in bundles: 239 (6.5% of payload)
+  bundle sizes           : {2: 49, 3: 35, 4: 9}
+  lane utilisation       : {'lane0': 93, 'lane1': 93, 'lane2': 44, 'lane3': 9}
+  static ILP (issue/cyc) : 1.041
+  UNSAFE bundles         : 0
+  bundles with warnings  : 34
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py biquad_cascade_df2T_f32_sos3_n128_vliw_wally.elf
+=== STARBUG bundle report: biquad_cascade_df2T_f32_sos3_n128_vliw_wally.elf ===
+  instructions           : 3406
+  HINTs                  : 26
+  instructions in bundles: 72 (2.1% of payload)
+  bundle sizes           : {2: 8, 3: 16, 4: 2}
+  lane utilisation       : {'lane0': 26, 'lane1': 26, 'lane2': 18, 'lane3': 2}
+  static ILP (issue/cyc) : 1.014
+  UNSAFE bundles         : 0
+  bundles with warnings  : 8
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py biquad_cascade_df2T_f32_sos3_n128_starbug.elf
+=== STARBUG bundle report: biquad_cascade_df2T_f32_sos3_n128_starbug.elf ===
+  instructions           : 3776
+  HINTs                  : 93
+  instructions in bundles: 240 (6.5% of payload)
+  bundle sizes           : {2: 48, 3: 36, 4: 9}
+  lane utilisation       : {'lane0': 93, 'lane1': 93, 'lane2': 45, 'lane3': 9}
+  static ILP (issue/cyc) : 1.042
+  UNSAFE bundles         : 0
+  bundles with warnings  : 35
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py dct4_2048_f32_vliw_wally.elf
+=== STARBUG bundle report: dct4_2048_f32_vliw_wally.elf ===
+  instructions           : 6358
+  HINTs                  : 518
+  instructions in bundles: 1466 (25.1% of payload)
+  bundle sizes           : {2: 219, 3: 163, 4: 136}
+  lane utilisation       : {'lane0': 516, 'lane1': 516, 'lane2': 298, 'lane3': 136}
+  static ILP (issue/cyc) : 1.194
+  UNSAFE bundles         : 2
+  bundles with warnings  : 129
+
+  !! unsafe bundle at 0x80000c12 in <arm_bitreversal_16> (len=3)
+       lane0: 0x80000c14  sh	a1,2(t6)
+       lane1: 0x80000c18  srli	a6,t3,0x2
+       lane2: 0x80000c1c  slli	t6,a6,0x1
+       ERROR: RAW dependence on x16 between lane 1 (srli	a6,t3,0x2) and lane 2 (slli	t6,a6,0x1)
+
+  !! unsafe bundle at 0x800022f2 in <arm_dct4_f32> (len=2)
+       lane0: 0x800022f4  fsw	fa5,-4(t4)
+       lane1: 0x800022f8  beqz	t5,8000237a <arm_dct4_f32+0x608>
+       ERROR: lane 1 holds a branch instruction (beqz	t5,8000237a <arm_dct4_f32+0x608>) at 0x800022f8; worker lanes cannot execute it
+make[2]: *** [../common/bench_common.mk:210: verify-vliw] Error 1
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py dct4_2048_f32_starbug.elf
+=== STARBUG bundle report: dct4_2048_f32_starbug.elf ===
+  instructions           : 6834
+  HINTs                  : 622
+  instructions in bundles: 1551 (25.0% of payload)
+  bundle sizes           : {2: 410, 3: 117, 4: 95}
+  lane utilisation       : {'lane0': 622, 'lane1': 622, 'lane2': 212, 'lane3': 95}
+  static ILP (issue/cyc) : 1.176
+  UNSAFE bundles         : 0
+  bundles with warnings  : 131
+make[1]: *** [../common/bench_common.mk:205: verify] Error 1
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py dct4_512_f32_vliw_wally.elf
+=== STARBUG bundle report: dct4_512_f32_vliw_wally.elf ===
+  instructions           : 6234
+  HINTs                  : 424
+  instructions in bundles: 1149 (19.8% of payload)
+  bundle sizes           : {2: 203, 3: 136, 4: 85}
+  lane utilisation       : {'lane0': 422, 'lane1': 422, 'lane2': 220, 'lane3': 85}
+  static ILP (issue/cyc) : 1.143
+  UNSAFE bundles         : 2
+  bundles with warnings  : 102
+
+  !! unsafe bundle at 0x800010e2 in <arm_bitreversal_16> (len=3)
+       lane0: 0x800010e4  sh	a1,2(t6)
+       lane1: 0x800010e8  srli	a6,t3,0x2
+       lane2: 0x800010ec  slli	t6,a6,0x1
+       ERROR: RAW dependence on x16 between lane 1 (srli	a6,t3,0x2) and lane 2 (slli	t6,a6,0x1)
+
+  !! unsafe bundle at 0x800021c2 in <arm_dct4_f32> (len=2)
+       lane0: 0x800021c4  fsw	fa5,-4(t4)
+       lane1: 0x800021c8  beqz	t5,8000224a <arm_dct4_f32+0x608>
+       ERROR: lane 1 holds a branch instruction (beqz	t5,8000224a <arm_dct4_f32+0x608>) at 0x800021c8; worker lanes cannot execute it
+make[2]: *** [../common/bench_common.mk:210: verify-vliw] Error 1
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py dct4_512_f32_starbug.elf
+=== STARBUG bundle report: dct4_512_f32_starbug.elf ===
+  instructions           : 6995
+  HINTs                  : 657
+  instructions in bundles: 1669 (26.3% of payload)
+  bundle sizes           : {2: 415, 3: 129, 4: 113}
+  lane utilisation       : {'lane0': 657, 'lane1': 657, 'lane2': 242, 'lane3': 113}
+  static ILP (issue/cyc) : 1.190
+  UNSAFE bundles         : 0
+  bundles with warnings  : 138
+make[1]: *** [../common/bench_common.mk:205: verify] Error 1
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py fir_f32_taps256_n1_vliw_wally.elf
+=== STARBUG bundle report: fir_f32_taps256_n1_vliw_wally.elf ===
+  instructions           : 3563
+  HINTs                  : 46
+  instructions in bundles: 120 (3.4% of payload)
+  bundle sizes           : {2: 25, 3: 14, 4: 7}
+  lane utilisation       : {'lane0': 46, 'lane1': 46, 'lane2': 21, 'lane3': 7}
+  static ILP (issue/cyc) : 1.021
+  UNSAFE bundles         : 0
+  bundles with warnings  : 19
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py fir_f32_taps256_n1_starbug.elf
+=== STARBUG bundle report: fir_f32_taps256_n1_starbug.elf ===
+  instructions           : 4051
+  HINTs                  : 125
+  instructions in bundles: 329 (8.4% of payload)
+  bundle sizes           : {2: 70, 3: 31, 4: 24}
+  lane utilisation       : {'lane0': 125, 'lane1': 125, 'lane2': 55, 'lane3': 24}
+  static ILP (issue/cyc) : 1.055
+  UNSAFE bundles         : 0
+  bundles with warnings  : 36
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py fir_f32_taps256_n128_vliw_wally.elf
+=== STARBUG bundle report: fir_f32_taps256_n128_vliw_wally.elf ===
+  instructions           : 3551
+  HINTs                  : 46
+  instructions in bundles: 120 (3.4% of payload)
+  bundle sizes           : {2: 25, 3: 14, 4: 7}
+  lane utilisation       : {'lane0': 46, 'lane1': 46, 'lane2': 21, 'lane3': 7}
+  static ILP (issue/cyc) : 1.022
+  UNSAFE bundles         : 0
+  bundles with warnings  : 17
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py fir_f32_taps256_n128_starbug.elf
+=== STARBUG bundle report: fir_f32_taps256_n128_starbug.elf ===
+  instructions           : 3951
+  HINTs                  : 109
+  instructions in bundles: 274 (7.1% of payload)
+  bundle sizes           : {2: 66, 3: 30, 4: 13}
+  lane utilisation       : {'lane0': 109, 'lane1': 109, 'lane2': 43, 'lane3': 13}
+  static ILP (issue/cyc) : 1.045
+  UNSAFE bundles         : 0
+  bundles with warnings  : 33
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py lms_f32_taps256_n1_vliw_wally.elf
+=== STARBUG bundle report: lms_f32_taps256_n1_vliw_wally.elf ===
+  instructions           : 3715
+  HINTs                  : 67
+  instructions in bundles: 165 (4.5% of payload)
+  bundle sizes           : {2: 49, 3: 5, 4: 13}
+  lane utilisation       : {'lane0': 67, 'lane1': 67, 'lane2': 18, 'lane3': 13}
+  static ILP (issue/cyc) : 1.028
+  UNSAFE bundles         : 0
+  bundles with warnings  : 13
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py lms_f32_taps256_n1_starbug.elf
+=== STARBUG bundle report: lms_f32_taps256_n1_starbug.elf ===
+  instructions           : 4255
+  HINTs                  : 152
+  instructions in bundles: 388 (9.5% of payload)
+  bundle sizes           : {2: 91, 3: 38, 4: 23}
+  lane utilisation       : {'lane0': 152, 'lane1': 152, 'lane2': 61, 'lane3': 23}
+  static ILP (issue/cyc) : 1.061
+  UNSAFE bundles         : 0
+  bundles with warnings  : 43
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py lms_f32_taps256_n128_vliw_wally.elf
+=== STARBUG bundle report: lms_f32_taps256_n128_vliw_wally.elf ===
+  instructions           : 3717
+  HINTs                  : 67
+  instructions in bundles: 165 (4.5% of payload)
+  bundle sizes           : {2: 49, 3: 5, 4: 13}
+  lane utilisation       : {'lane0': 67, 'lane1': 67, 'lane2': 18, 'lane3': 13}
+  static ILP (issue/cyc) : 1.028
+  UNSAFE bundles         : 0
+  bundles with warnings  : 11
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py lms_f32_taps256_n128_starbug.elf
+=== STARBUG bundle report: lms_f32_taps256_n128_starbug.elf ===
+  instructions           : 4181
+  HINTs                  : 138
+  instructions in bundles: 346 (8.6% of payload)
+  bundle sizes           : {2: 83, 3: 40, 4: 15}
+  lane utilisation       : {'lane0': 138, 'lane1': 138, 'lane2': 55, 'lane3': 15}
+  static ILP (issue/cyc) : 1.054
+  UNSAFE bundles         : 0
+  bundles with warnings  : 39
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py rfft2048_f32_vliw_wally.elf
+=== STARBUG bundle report: rfft2048_f32_vliw_wally.elf ===
+  instructions           : 5271
+  HINTs                  : 313
+  instructions in bundles: 969 (19.5% of payload)
+  bundle sizes           : {2: 92, 3: 96, 4: 125}
+  lane utilisation       : {'lane0': 312, 'lane1': 312, 'lane2': 220, 'lane3': 125}
+  static ILP (issue/cyc) : 1.153
+  UNSAFE bundles         : 1
+  bundles with warnings  : 83
+
+  !! unsafe bundle at 0x80000744 in <arm_bitreversal_16> (len=3)
+       lane0: 0x80000746  sh	a1,2(t6)
+       lane1: 0x8000074a  srli	a6,t3,0x2
+       lane2: 0x8000074e  slli	t6,a6,0x1
+       ERROR: RAW dependence on x16 between lane 1 (srli	a6,t3,0x2) and lane 2 (slli	t6,a6,0x1)
+make[2]: *** [../common/bench_common.mk:210: verify-vliw] Error 1
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py rfft2048_f32_starbug.elf
+=== STARBUG bundle report: rfft2048_f32_starbug.elf ===
+  instructions           : 5597
+  HINTs                  : 444
+  instructions in bundles: 1136 (22.0% of payload)
+  bundle sizes           : {2: 273, 3: 94, 4: 77}
+  lane utilisation       : {'lane0': 444, 'lane1': 444, 'lane2': 171, 'lane3': 77}
+  static ILP (issue/cyc) : 1.155
+  UNSAFE bundles         : 0
+  bundles with warnings  : 99
+make[1]: *** [../common/bench_common.mk:205: verify] Error 1
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py rfft512_f32_vliw_wally.elf
+=== STARBUG bundle report: rfft512_f32_vliw_wally.elf ===
+  instructions           : 5147
+  HINTs                  : 219
+  instructions in bundles: 652 (13.2% of payload)
+  bundle sizes           : {2: 76, 3: 69, 4: 74}
+  lane utilisation       : {'lane0': 218, 'lane1': 218, 'lane2': 142, 'lane3': 74}
+  static ILP (issue/cyc) : 1.097
+  UNSAFE bundles         : 1
+  bundles with warnings  : 51
+
+  !! unsafe bundle at 0x80000c14 in <arm_bitreversal_16> (len=3)
+       lane0: 0x80000c16  sh	a1,2(t6)
+       lane1: 0x80000c1a  srli	a6,t3,0x2
+       lane2: 0x80000c1e  slli	t6,a6,0x1
+       ERROR: RAW dependence on x16 between lane 1 (srli	a6,t3,0x2) and lane 2 (slli	t6,a6,0x1)
+make[2]: *** [../common/bench_common.mk:210: verify-vliw] Error 1
+python3 ~/Starbug/compiler/starbug-llvm/tools/starbug_bundle_check.py rfft512_f32_starbug.elf
+=== STARBUG bundle report: rfft512_f32_starbug.elf ===
+  instructions           : 5755
+  HINTs                  : 477
+  instructions in bundles: 1251 (23.7% of payload)
+  bundle sizes           : {2: 275, 3: 107, 4: 95}
+  lane utilisation       : {'lane0': 477, 'lane1': 477, 'lane2': 202, 'lane3': 95}
+  static ILP (issue/cyc) : 1.172
+  UNSAFE bundles         : 0
+  bundles with warnings  : 107
+make[1]: *** [../common/bench_common.mk:205: verify] Error 1
+verify: at least one binary has illegal bundles
+make: *** [Makefile:18: verify] Error 1

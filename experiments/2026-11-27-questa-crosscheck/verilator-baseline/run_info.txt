@@ -1,0 +1,4 @@
+run_verilator_baseline.sh started 2026-11-27 22:32:50 on DESKTOP-DB9BFFD
+Verilator 5.036 2025-04-27 rev v5.036
+cvw db201dcc6 (starbug-verilator), NONPROF=--stats -Wno-fatal
+finished 2026-11-27 22:35:42

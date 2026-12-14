@@ -1,0 +1,10 @@
+biquad_cascade_df2T_f32_sos3_n128 off TOTAL funcs=1 funcs_with_mismatch=0 hints=51 mismatch=0 straddles=0
+biquad_cascade_df2T_f32_sos3_n128 fix TOTAL funcs=1 funcs_with_mismatch=0 hints=51 mismatch=0 straddles=0
+fir_f32_taps256_n128 off TOTAL funcs=1 funcs_with_mismatch=1 hints=58 mismatch=96 straddles=5
+fir_f32_taps256_n128 fix TOTAL funcs=1 funcs_with_mismatch=0 hints=60 mismatch=0 straddles=0
+lms_f32_taps256_n128 off TOTAL funcs=1 funcs_with_mismatch=1 hints=86 mismatch=84 straddles=6
+lms_f32_taps256_n128 fix TOTAL funcs=1 funcs_with_mismatch=0 hints=85 mismatch=0 straddles=0
+dct4_2048_f32 off TOTAL funcs=5 funcs_with_mismatch=3 hints=495 mismatch=638 straddles=47
+dct4_2048_f32 fix TOTAL funcs=5 funcs_with_mismatch=3 hints=490 mismatch=548 straddles=41
+rfft512_f32 off TOTAL funcs=4 funcs_with_mismatch=2 hints=433 mismatch=562 straddles=53
+rfft512_f32 fix TOTAL funcs=4 funcs_with_mismatch=2 hints=435 mismatch=444 straddles=41

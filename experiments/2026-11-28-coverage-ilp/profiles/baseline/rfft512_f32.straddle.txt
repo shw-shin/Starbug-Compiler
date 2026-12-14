@@ -1,0 +1,15 @@
+=== dynamic bundle straddle: rfft512_f32_starbug.elf (line = 64 B) ===
+  bundle executions      : 6652
+  declined (straddle)    : 643 (9.7%)
+  payload slots in bundles: 18288
+  slots lost to straddle : 1708 (9.3%)
+  extra issue cycles     : 1708  (= 1708 scalar issues vs 643 bundled)
+
+  function                                      live  declined  declined%
+  arm_radix8_butterfly_f32                      2236         0       0.0%
+  arm_rfft_fast_f32                             1288       385      23.0%
+  arm_cfft_f32                                   936       257      21.5%
+  snr_f32                                        903         0       0.0%
+  arm_bitreversal_32                             640         0       0.0%
+  test_main                                        5         1      16.7%
+  arm_cfft_init_256_f32                            1         0       0.0%

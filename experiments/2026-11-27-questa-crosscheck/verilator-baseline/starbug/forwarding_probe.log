@@ -1,0 +1,42 @@
+forwarding probeno_gap cases require the immediate bypass path; gap cases shift the same dependency by one cycle.all hint-bearing cases in this probe activate more than one lane, and several cases make the consumer a store.two_bundle_* cases specifically test a real bundle immediately followed by another real bundle or a scalarized control case.pre_slot0_store_no_gap                 got=0x0000000f expected=0x0000000f PASS
+pre_slot0_store_gap_before_hint        got=0x0000000f expected=0x0000000f PASS
+pre_slot0_rs1_no_gap                   got=0x00000013 expected=0x00000013 PASS
+pre_slot0_rs1_gap_before_hint          got=0x00000013 expected=0x00000013 PASS
+pre_slot0_rs2_no_gap                   got=0x00000005 expected=0x00000005 PASS
+pre_slot0_rs2_gap_before_hint          got=0x00000005 expected=0x00000005 PASS
+pre_slot0_store_chain_no_gap           got=0x00000021 expected=0x00000021 PASS
+pre_slot0_store_chain_gap_before_hint  got=0x00000021 expected=0x00000021 PASS
+slot1_to_scalar_rs1_no_gap             got=0x00000013 expected=0x00000013 PASS
+slot1_to_scalar_rs1_gap_after_bundle   got=0x00000013 expected=0x00000013 PASS
+lane1_to_scalar_rs1_regreg_no_gap      got=0x0000000d expected=0x0000000d PASS
+lane1_to_scalar_rs1_regreg_gap_after_bundle got=0x0000000d expected=0x0000000d PASS
+lane1_to_scalar_rs2_regreg_no_gap      got=0x0000000d expected=0x0000000d PASS
+lane1_to_scalar_rs2_regreg_gap_after_bundle got=0x0000000d expected=0x0000000d PASS
+slot2_to_scalar_store_no_gap           got=0x0000000f expected=0x0000000f PASS
+slot2_to_scalar_store_gap_after_bundle got=0x0000000f expected=0x0000000f PASS
+lane2_to_scalar_rs1_regreg_no_gap      got=0x00000005 expected=0x00000005 PASS
+lane2_to_scalar_rs1_regreg_gap_after_bundle got=0x00000005 expected=0x00000005 PASS
+lane2_to_scalar_rs2_regreg_no_gap      got=0x00000005 expected=0x00000005 PASS
+lane2_to_scalar_rs2_regreg_gap_after_bundle got=0x00000005 expected=0x00000005 PASS
+post_bundle_two_stores_no_gap          got=0x00000d05 expected=0x00000d05 PASS
+post_bundle_two_stores_gap_after_bundle got=0x00000d05 expected=0x00000d05 PASS
+dual_lane_dual_source_no_gap           got=0x00000012 expected=0x00000012 PASS
+dual_lane_dual_source_gap_after_bundle got=0x00000012 expected=0x00000012 PASS
+triple_store_path_no_gap               got=0x000d2105 expected=0x000d2105 PASS
+triple_store_path_gap_before_hint      got=0x000d2105 expected=0x000d2105 PASS
+snippet_shape_no_gap                   got=0x0f0d2105 expected=0x0f0d2105 PASS
+snippet_shape_gap_before_hint          got=0x0f0d2105 expected=0x0f0d2105 PASS
+snippet_shape_loop16_no_gap            got=0xf0d21050 expected=0xf0d21050 PASS
+snippet_shape_loop16_gap_before_hint   got=0xf0d21050 expected=0xf0d21050 PASS
+two_bundle_dual_consumer_hint          got=0x080f0005 expected=0x080f0005 PASS
+two_bundle_dual_consumer_scalarized    got=0x080f0005 expected=0x080f0005 PASS
+two_bundle_snippet_hint                got=0x0f002105 expected=0x0f002105 PASS
+two_bundle_snippet_scalarized          got=0x0f002105 expected=0x0f002105 PASS
+two_bundle_branch_hint                 got=0x00000012 expected=0x00000012 PASS
+two_bundle_branch_scalarized           got=0x00000012 expected=0x00000012 PASS
+summary: 0/36 failed
+Single Elf file tests are not signatured verified.
+- ~/Starbug/hw/cvw/testbench/testbench.sv:455: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 11us; walltime 16.861 s; speed 607.870 ns/s
+- Verilator: cpu 17.795 s on 1 threads; alloced 456 MB

@@ -1,0 +1,38 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -debugDB -voptargs=""+acc"" -c -lib wkdir/starbug_xcheck testbenchopt "+TEST=biquad_cascade_df2T_f32_sos3_n128_empty_starbug" "+ElfFile=<pkg>/elfs/biquad_cascade_df2T_f32_sos3_n128_empty_starbug.elf" -fatal 7 -suppress 3829 -do "onbreak {resume}; onerror {quit -f}; run -all; quit -f" 
+# Start time: 02:45:18 on Nov 28,2026
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //
+# Loading sv_std.std
+# Loading work.cvw(fast)
+# Loading work.testbench_sv_unit(fast)
+# Loading work.testbench(fast)
+# Loading work.instrTrackerTB(fast)
+# Loading work.instrNameDecTB(fast)
+# Loading work.watchdog(fast)
+# Loading work.loggers(fast)
+# Loading work.tlbcamline(fast)
+# Loading work.pmpadrdec(fast)
+# Loading work.cacheway(fast)
+# Loading work.cacheway(fast__1)
+# ** Note: (vsim-8716) Reusing existing debug database vsim.dbg.
+# onbreak {resume}
+#  Warning: onbreak command for use within macro
+#  onerror {quit -f}
+#  Warning: onerror command for use within macro
+#  run -all
+# TEST PASS
+# CCNT = 27
+# Single Elf file tests are not signatured verified.
+# ** Note: $stop    : <pkg>/rtl/A_lock-base/testbench/testbench.sv(453)
+#    Time: 68520 ns  Iteration: 1  Instance: /testbench
+# Break at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+# Stopped at <pkg>/rtl/A_lock-base/testbench/testbench.sv line 453
+#  quit -f
+# End time: 02:45:19 on Nov 28,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

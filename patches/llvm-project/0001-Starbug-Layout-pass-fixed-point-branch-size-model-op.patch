@@ -1,0 +1,245 @@
+From 6c48c382d112a065ebaa3cc18f8a40576ccce433 Mon Sep 17 00:00:00 2001
+From: Seunghwan Shin <328057803+shw-shin@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 17:19:46 -0600
+Subject: [PATCH] =?UTF-8?q?[Starbug]=20Layout=20pass:=20fixed-point=20bran?=
+ =?UTF-8?q?ch-size=20model=20(option,=20default=20off)=20(layout=20pass:?=
+ =?UTF-8?q?=20=EA=B3=A0=EC=A0=95=EC=A0=90=20=EB=B6=84=EA=B8=B0=20=ED=81=AC?=
+ =?UTF-8?q?=EA=B8=B0=20=EB=AA=A8=EB=8D=B8,=20=EC=98=B5=EC=85=98,=20?=
+ =?UTF-8?q?=EA=B8=B0=EB=B3=B8=EA=B0=92=20=EA=BA=BC=EC=A7=90)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The layout pass guessed the size of compressible branches: with
+-starbug-vliw-layout-predict-cond-branch=false every beq/bne counted 4
+bytes although the assembler emits c.beqz/c.bnez when in range, so
+offsets drifted and hot-loop hints still crossed I-cache lines (fir).
+New option -starbug-vliw-layout-branch-fixpoint: before each repair
+round, size beq/bne-with-x0 (c.beqz/c.bnez, -256..+254) and PseudoBR
+(c.j, -2048..+2046) as the assembler does: start short, grow branches
+whose target is out of range, repeat until stable. With verbose >= 1
+the pass also prints its final hint offsets for checking.
+Off by default, so the pinned behaviour is unchanged (CMSIS build
+byte-identical with the option off).
+
+---
+
+layout pass는 압축 가능한 분기의 크기를 추측했다. predict 옵션을 끄면
+범위 안이면 어셈블러가 c.beqz/c.bnez를 내는데도 모든 beq/bne를 4바이트로
+세어, 오프셋이 어긋나고 hot 루프 힌트가 여전히 I-cache 라인을 넘었다
+(fir). 새 옵션 -starbug-vliw-layout-branch-fixpoint: 수정 라운드마다
+x0과 비교하는 beq/bne (c.beqz/c.bnez, -256..+254)와 PseudoBR (c.j,
+-2048..+2046)의 크기를 어셈블러처럼 정한다: 짧게 시작해 대상이 범위
+밖인 분기를 키우고, 바뀌지 않을 때까지 반복한다. verbose >= 1이면 최종
+힌트 오프셋도 출력한다. 기본값은 꺼짐이라 고정 동작은 그대로다 (옵션을
+끄면 CMSIS 빌드가 바이트 단위로 같다).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Target/RISCV/StarbugVLIWBundleLayout.cpp  | 135 +++++++++++++++++-
+ 1 file changed, 131 insertions(+), 4 deletions(-)
+
+diff --git a/llvm/lib/Target/RISCV/StarbugVLIWBundleLayout.cpp b/llvm/lib/Target/RISCV/StarbugVLIWBundleLayout.cpp
+index 8f9c0d69a418..d6e7354fb8f8 100644
+--- a/llvm/lib/Target/RISCV/StarbugVLIWBundleLayout.cpp
++++ b/llvm/lib/Target/RISCV/StarbugVLIWBundleLayout.cpp
+@@ -36,6 +36,7 @@
+ #include "RISCVInstrInfo.h"
+ #include "RISCVSubtarget.h"
+ #include "StarbugVLIWConfig.h"
++#include "llvm/ADT/DenseMap.h"
+ #include "llvm/ADT/SmallVector.h"
+ #include "llvm/ADT/Statistic.h"
+ #include "llvm/CodeGen/MachineFunction.h"
+@@ -82,6 +83,16 @@ static cl::opt<bool> StarbugVPredictCondBranch(
+     cl::desc("Assume a compare-against-zero branch emits as C.BEQZ/C.BNEZ; "
+              "wrong whenever the backend relaxes it back to four bytes"));
+ 
++// Starbug reproduction, plan 4.2 candidate 3: size every compressible branch
++// from its actual distance instead of guessing. Off by default so that the
++// pinned behaviour (and every earlier measurement) is unchanged.
++static cl::opt<bool> StarbugVBranchFixpoint(
++    "starbug-vliw-layout-branch-fixpoint", cl::init(false), cl::Hidden,
++    cl::desc("Size c.beqz/c.bnez/c.j candidates by a fixed-point branch-"
++             "distance model (start short, grow out-of-range branches until "
++             "stable), as the assembler does; overrides "
++             "-starbug-vliw-layout-predict-cond-branch"));
++
+ static cl::opt<unsigned> StarbugVLayoutVerbose(
+     "starbug-vliw-bundle-layout-verbose", cl::init(0), cl::Hidden,
+     cl::desc("Trace every bundle the layout pass walks, to stderr"));
+@@ -107,6 +118,14 @@ private:
+   bool repairFirstStraddle(MachineBasicBlock &MBB, uint64_t &Offset,
+                            const RISCVInstrInfo &TII, unsigned HintBytes,
+                            unsigned LineBytes, unsigned MaxWidth, bool HasZca);
++
++  /// Fixed-point branch sizes for the current hint placement (empty unless
++  /// -starbug-vliw-layout-branch-fixpoint). Recomputed every round, since
++  /// adding or removing a hint moves every later offset.
++  void computeBranchSizes(MachineFunction &MF, const RISCVInstrInfo &TII,
++                          unsigned HintBytes);
++
++  DenseMap<const MachineInstr *, unsigned> BranchSizes;
+ };
+ 
+ /// A group of consecutive members that the fetch unit will accept as one
+@@ -132,8 +151,14 @@ struct Group {
+ /// two-byte C.J. Believing the upper bound makes every offset past the first
+ /// branch in a function two bytes too large, and the drift accumulates until
+ /// the straddle test is meaningless -- which is exactly what it did.
+-static unsigned predictedSize(const MachineInstr &MI, const RISCVInstrInfo &TII,
+-                              bool HasZca) {
++static unsigned predictedSize(
++    const MachineInstr &MI, const RISCVInstrInfo &TII, bool HasZca,
++    const DenseMap<const MachineInstr *, unsigned> *Override = nullptr) {
++  if (Override) {
++    auto It = Override->find(&MI);
++    if (It != Override->end())
++      return It->second;
++  }
+   const unsigned Size = TII.getInstSizeInBytes(MI);
+   if (!HasZca || Size != 4)
+     return Size;
+@@ -162,6 +187,88 @@ static unsigned predictedSize(const MachineInstr &MI, const RISCVInstrInfo &TII,
+   }
+ }
+ 
++/// If \p MI is a branch the emitter may write in a compressed form, return its
++/// target block and set \p Reach to the compressed form's range: C.BEQZ /
++/// C.BNEZ reach [-256, +254], C.J reaches [-2048, +2046]. The assembler emits
++/// the short form and relaxes it to four bytes only when out of range.
++static MachineBasicBlock *compressibleBranch(const MachineInstr &MI,
++                                             int64_t &Lo, int64_t &Hi) {
++  switch (MI.getOpcode()) {
++  case RISCV::PseudoBR:
++    if (!MI.getOperand(0).isMBB())
++      return nullptr;
++    Lo = -2048;
++    Hi = 2046;
++    return MI.getOperand(0).getMBB();
++  case RISCV::BEQ:
++  case RISCV::BNE:
++    if (MI.getOperand(1).isReg() && MI.getOperand(1).getReg() == RISCV::X0 &&
++        MI.getOperand(0).isReg() &&
++        RISCV::GPRCRegClass.contains(MI.getOperand(0).getReg()) &&
++        MI.getOperand(2).isMBB()) {
++      Lo = -256;
++      Hi = 254;
++      return MI.getOperand(2).getMBB();
++    }
++    return nullptr;
++  default:
++    return nullptr;
++  }
++}
++
++void StarbugVLIWBundleLayout::computeBranchSizes(MachineFunction &MF,
++                                                 const RISCVInstrInfo &TII,
++                                                 unsigned HintBytes) {
++  BranchSizes.clear();
++  if (!StarbugVBranchFixpoint)
++    return;
++  // Start every candidate short, as the assembler does.
++  for (const MachineBasicBlock &MBB : MF)
++    for (const MachineInstr &MI : MBB) {
++      int64_t Lo, Hi;
++      if (compressibleBranch(MI, Lo, Hi))
++        BranchSizes[&MI] = 2;
++    }
++  if (BranchSizes.empty())
++    return;
++
++  DenseMap<const MachineBasicBlock *, uint64_t> BlockOff;
++  DenseMap<const MachineInstr *, uint64_t> InstOff;
++  // Sizes only grow, so this terminates; the bound is a safety net.
++  for (unsigned Iter = 0, E = BranchSizes.size() + 1; Iter < E; ++Iter) {
++    uint64_t Offset = 0;
++    for (const MachineBasicBlock &MBB : MF) {
++      Offset = alignTo(Offset, MBB.getAlignment());
++      BlockOff[&MBB] = Offset;
++      for (const MachineInstr &MI : MBB) {
++        InstOff[&MI] = Offset;
++        Offset += MI.getOpcode() == RISCV::STARBUG_BUNDLE_HINT
++                      ? HintBytes
++                      : predictedSize(MI, TII, /*HasZca=*/true, &BranchSizes);
++      }
++    }
++    unsigned Grown = 0;
++    for (auto &KV : BranchSizes) {
++      if (KV.second == 4)
++        continue;
++      int64_t Lo, Hi;
++      MachineBasicBlock *Target = compressibleBranch(*KV.first, Lo, Hi);
++      int64_t Dist = static_cast<int64_t>(BlockOff[Target]) -
++                     static_cast<int64_t>(InstOff[KV.first]);
++      if (Dist < Lo || Dist > Hi) {
++        KV.second = 4;
++        ++Grown;
++      }
++    }
++    if (StarbugVLayoutVerbose)
++      errs() << "starbug-layout-fixpoint: " << MF.getName() << " iter " << Iter
++             << " candidates " << BranchSizes.size() << " grown " << Grown
++             << "\n";
++    if (!Grown)
++      return;
++  }
++}
++
+ static SmallVector<Group, 4> planGroups(ArrayRef<unsigned> Sizes,
+                                         uint64_t Cursor, unsigned HintBytes,
+                                         unsigned LineBytes,
+@@ -216,7 +323,7 @@ bool StarbugVLIWBundleLayout::repairFirstStraddle(
+   for (auto MII = MBB.begin(), MIE = MBB.end(); MII != MIE; ++MII) {
+     MachineInstr &MI = *MII;
+     if (MI.getOpcode() != RISCV::STARBUG_BUNDLE_HINT) {
+-      unsigned Sz = predictedSize(MI, TII, HasZca);
++      unsigned Sz = predictedSize(MI, TII, HasZca, &BranchSizes);
+       if (StarbugVLayoutVerbose > 1) {
+         errs() << "  0x" << Twine::utohexstr(Offset) << " +" << Sz << " ";
+         if (StarbugVLayoutVerbose > 2)
+@@ -238,7 +345,7 @@ bool StarbugVLIWBundleLayout::repairFirstStraddle(
+     uint64_t Extent = HintBytes;
+     auto Scan = std::next(MII);
+     while (Members.size() < Len && Scan != MIE) {
+-      unsigned Size = predictedSize(*Scan, TII, HasZca);
++      unsigned Size = predictedSize(*Scan, TII, HasZca, &BranchSizes);
+       if (Size == 0) {
+         ++Scan;
+         continue;
+@@ -383,6 +490,7 @@ bool StarbugVLIWBundleLayout::runOnMachineFunction(MachineFunction &MF) {
+         Budget += 4;
+ 
+   for (unsigned Round = 0; Round < Budget; ++Round) {
++    computeBranchSizes(MF, *TII, HintBytes);
+     uint64_t Offset = 0;
+     bool Repaired = false;
+     for (MachineBasicBlock &MBB : MF) {
+@@ -398,5 +506,24 @@ bool StarbugVLIWBundleLayout::runOnMachineFunction(MachineFunction &MF) {
+     Changed = true;
+   }
+ 
++  if (StarbugVLayoutVerbose) {
++    // Final predicted hint offsets, for checking against the linked binary.
++    computeBranchSizes(MF, *TII, HintBytes);
++    uint64_t Offset = 0;
++    for (const MachineBasicBlock &MBB : MF) {
++      Offset = alignTo(Offset, MBB.getAlignment());
++      for (const MachineInstr &MI : MBB) {
++        if (MI.getOpcode() == RISCV::STARBUG_BUNDLE_HINT) {
++          errs() << "starbug-layout-final: " << MF.getName() << " off=0x"
++                 << Twine::utohexstr(Offset) << " len=" << MI.getOperand(0).getImm()
++                 << "\n";
++          Offset += HintBytes;
++        } else {
++          Offset += predictedSize(MI, *TII, /*HasZca=*/true, &BranchSizes);
++        }
++      }
++    }
++  }
++  BranchSizes.clear();
+   return Changed;
+ }
+-- 
+2.34.1
+

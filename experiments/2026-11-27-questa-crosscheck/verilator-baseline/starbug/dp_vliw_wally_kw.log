@@ -1,0 +1,38 @@
+UART InitializedKWRAP dot_product call=1 cycles=430 instret=184 sum_cycles=430 checksum=b123a6e7
+output[0] = 400
+output[1] = 768
+output[2] = 818
+output[3] = 1007
+output[4] = 1232
+output[5] = 1580
+output[6] = 1793
+output[7] = 2057
+output[8] = 1417
+output[9] = 1867
+output[10] = 1945
+output[11] = 1697
+output[12] = 2165
+output[13] = 1935
+output[14] = 2431
+output[15] = 2601
+output[16] = 3330
+output[17] = 3360
+output[18] = 2730
+output[19] = 2730
+output[20] = 2714
+output[21] = 1938
+output[22] = 1452
+output[23] = 1120
+output[24] = 230
+output[25] = -232
+output[26] = -52
+output[27] = 368
+output[28] = 488
+output[29] = 1004
+output[30] = 1076
+output[31] = 754
+Single Elf file tests are not signatured verified.
+- ~/Starbug/hw/cvw/testbench/testbench.sv:455: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 2us; walltime 3.495 s; speed 641.174 ns/s
+- Verilator: cpu 3.515 s on 1 threads; alloced 456 MB

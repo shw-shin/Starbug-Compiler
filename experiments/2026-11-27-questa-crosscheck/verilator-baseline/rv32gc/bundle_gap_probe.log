@@ -1,0 +1,13 @@
+bundle gap probe: N1=8 N2=72
+back_to_back         cycles(N1)=131 cycles(N2)=911 per_iter_x100=1218 PASS
+nop_between          cycles(N1)=139 cycles(N2)=983 per_iter_x100=1318 PASS
+cnop_between         cycles(N1)=140 cycles(N2)=984 per_iter_x100=1318 PASS
+scalar               cycles(N1)=115 cycles(N2)=765 per_iter_x100=1015 PASS
+back_to_back_store   cycles(N1)=127 cycles(N2)=907 per_iter_x100=1218 PASS
+scalar_store         cycles(N1)=111 cycles(N2)=753 per_iter_x100=1003 PASS
+summary: 0/6 failed
+Single Elf file tests are not signatured verified.
+- ~/Starbug/hw/cvw/testbench/testbench.sv:455: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.036 2025-04-27
+- Verilator: $finish at 2us; walltime 1.529 s; speed 1.048 us/s
+- Verilator: cpu 1.689 s on 1 threads; alloced 455 MB

@@ -1,0 +1,7 @@
+# alias_test: overlapping-pointer correctness
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/alias_test/ref/embench_starbug/alias_test/alias_test_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/alias_test/ia4/embench_starbug/alias_test/alias_test_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/alias_test/il4/embench_starbug/alias_test/alias_test_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/alias_test/ia4-na/embench_starbug/alias_test/alias_test_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/alias_test/il4-na/embench_starbug/alias_test/alias_test_starbug.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/alias_test/lie/embench_starbug/alias_test/alias_test_starbug.elf

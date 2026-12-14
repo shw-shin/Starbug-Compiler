@@ -1,0 +1,116 @@
+make: Entering directory '~/Starbug/hw/cvw/sim/verilator'
+mkdir -p ~/Starbug/hw/cvw/sim/verilator/wkdir/rv32gc_forwarding_probe_forwarding_probe.elf
+verilator \
+--Mdir ~/Starbug/hw/cvw/sim/verilator/wkdir/rv32gc_forwarding_probe_forwarding_probe.elf -o Vtestbench \
+--binary --trace \
+--assert --no-trace-top --stats \
+--top-module testbench  --relative-includes \
+"-I~/Starbug/hw/cvw/config/shared" "-I~/Starbug/hw/cvw/config/rv32gc" "-I~/Starbug/hw/cvw/config/deriv/rv32gc" \
+~/Starbug/hw/cvw/sim/verilator/wrapper.c \
+ \
+ \
+~/Starbug/hw/cvw/src/cvw.sv ~/Starbug/hw/cvw/testbench/testbench.sv ~/Starbug/hw/cvw/testbench/common/*.sv ~/Starbug/hw/cvw/src/*/*.sv ~/Starbug/hw/cvw/src/*/*/*.sv ~/Starbug/hw/cvw/addins/verilog-ethernet/*/*.sv ~/Starbug/hw/cvw/addins/verilog-ethernet/*/*/*/*.sv
+%Warning-PINMISSING: ~/Starbug/hw/cvw/src/lsu/lsu.sv:331:133: Cell has missing pin: 'ReadDataLine'
+  331 |               .NUMWAYS(P.DCACHE_NUMWAYS), .LOGBWPL(LLENLOGBWPL), .WORDLEN(CACHEWORDLEN), .MUXINTERVAL(P.LLEN), .READ_ONLY_CACHE(0)) dcache(
+      |                                                                                                                                     ^~~~~~
+                     ~/Starbug/hw/cvw/src/cache/cache.sv:49:34: ... Location of port declaration
+   49 |   output logic [LINELEN-1:0]     ReadDataLine,
+      |                                  ^~~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.036
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: ~/Starbug/hw/cvw/src/wally/wallypipelinedcore.sv:409:5: Cell has missing pin: 'PCSrcE'
+  409 |     ieu_1(.clk, .reset,
+      |     ^~~~~
+                     ~/Starbug/hw/cvw/src/ieu/ieu.sv:42:29: ... Location of port declaration
+   42 |   output logic              PCSrcE,                           
+      |                             ^~~~~~
+%Warning-PINMISSING: ~/Starbug/hw/cvw/src/wally/wallypipelinedcore.sv:409:5: Cell has missing pin: 'IEUAdrE'
+  409 |     ieu_1(.clk, .reset,
+      |     ^~~~~
+                     ~/Starbug/hw/cvw/src/ieu/ieu.sv:44:29: ... Location of port declaration
+   44 |   output logic [P.XLEN-1:0] IEUAdrE,                          
+      |                             ^~~~~~~
+%Warning-PINMISSING: ~/Starbug/hw/cvw/src/wally/wallypipelinedcore.sv:461:5: Cell has missing pin: 'PCSrcE'
+  461 |     ieu_2(.clk, .reset,
+      |     ^~~~~
+                     ~/Starbug/hw/cvw/src/ieu/ieu.sv:42:29: ... Location of port declaration
+   42 |   output logic              PCSrcE,                           
+      |                             ^~~~~~
+%Warning-PINMISSING: ~/Starbug/hw/cvw/src/wally/wallypipelinedcore.sv:461:5: Cell has missing pin: 'IEUAdrE'
+  461 |     ieu_2(.clk, .reset,
+      |     ^~~~~
+                     ~/Starbug/hw/cvw/src/ieu/ieu.sv:44:29: ... Location of port declaration
+   44 |   output logic [P.XLEN-1:0] IEUAdrE,                          
+      |                             ^~~~~~~
+%Warning-PINMISSING: ~/Starbug/hw/cvw/src/wally/wallypipelinedcore.sv:513:5: Cell has missing pin: 'PCSrcE'
+  513 |     ieu_3(.clk, .reset,
+      |     ^~~~~
+                     ~/Starbug/hw/cvw/src/ieu/ieu.sv:42:29: ... Location of port declaration
+   42 |   output logic              PCSrcE,                           
+      |                             ^~~~~~
+%Warning-PINMISSING: ~/Starbug/hw/cvw/src/wally/wallypipelinedcore.sv:513:5: Cell has missing pin: 'IEUAdrE'
+  513 |     ieu_3(.clk, .reset,
+      |     ^~~~~
+                     ~/Starbug/hw/cvw/src/ieu/ieu.sv:44:29: ... Location of port declaration
+   44 |   output logic [P.XLEN-1:0] IEUAdrE,                          
+      |                             ^~~~~~~
+%Error: ~/Starbug/hw/cvw/src/cache/cache.sv:79:49: Duplicate declaration of signal: 'ReadDataLine'
+   79 |   logic [LINELEN-1:0]            LineWriteData, ReadDataLine;
+      |                                                 ^~~~~~~~~~~~
+        ~/Starbug/hw/cvw/src/cache/cache.sv:49:34: ... Location of original declaration
+   49 |   output logic [LINELEN-1:0]     ReadDataLine,
+      |                                  ^~~~~~~~~~~~
+        ... See the manual at https://verilator.org/verilator_doc.html?v=5.036 for more assistance.
+%Error: ~/Starbug/hw/cvw/testbench/common/rvvitbwrapper.sv:90:43: Can't find definition of 'regf' in dotted scope/variable: 'dut.core.ieu.dp.regf'
+   90 |   assign GPRAddr        = dut.core.ieu.dp.regf.a3;
+      |                                           ^~~~
+        ... Known scopes under 'dut.core.ieu.dp': IEUResultMReg, IFResultWReg, ImmExtEReg, RD1EReg, RD2EReg, SrcAMReg, WriteDataMReg, altresultmux, alu, comp, ext, faemux, fbemux, ieuresultmux, resultmuxW, srcamux, srcbmux
+%Error: ~/Starbug/hw/cvw/testbench/common/rvvitbwrapper.sv:91:43: Can't find definition of 'regf' in dotted scope/variable: 'dut.core.ieu.dp.regf'
+   91 |   assign GPRWen         = dut.core.ieu.dp.regf.we3;
+      |                                           ^~~~
+        ... Known scopes under 'dut.core.ieu.dp': IEUResultMReg, IFResultWReg, ImmExtEReg, RD1EReg, RD2EReg, SrcAMReg, WriteDataMReg, altresultmux, alu, comp, ext, faemux, fbemux, ieuresultmux, resultmuxW, srcamux, srcbmux
+%Error: ~/Starbug/hw/cvw/testbench/common/rvvitbwrapper.sv:92:43: Can't find definition of 'regf' in dotted scope/variable: 'dut.core.ieu.dp.regf'
+   92 |   assign GPRValue       = dut.core.ieu.dp.regf.wd3;
+      |                                           ^~~~
+        ... Known scopes under 'dut.core.ieu.dp': IEUResultMReg, IFResultWReg, ImmExtEReg, RD1EReg, RD2EReg, SrcAMReg, WriteDataMReg, altresultmux, alu, comp, ext, faemux, fbemux, ieuresultmux, resultmuxW, srcamux, srcbmux
+%Error: ~/Starbug/hw/cvw/testbench/common/rvvitbwrapper.sv:98:44: Can't find definition of 'fregfile' in dotted scope/variable: 'dut.core.fpu.fpu.fregfile'
+   98 |   assign FPRAddr        = dut.core.fpu.fpu.fregfile.a4;
+      |                                            ^~~~~~~~
+        ... Known scopes under 'dut.core.fpu.fpu': DEReg1, DEReg2, DEReg3, EMFpReg2, EMFpReg3, EMFpReg4, EMFpReg5, EMFpReg6, EMFpReg7, EMRegCmpFlg, EMRegCvt, EMRegFma2, EMRegFma4, FPUFlgMux, FPUResMux, FResMux, FResultMux, FWriteDataMReg, IntResMux, MWRegFp, MWRegIntCvtRes, MWRegIntDivRes, fclassify, fcmp, fctrl, fcvt, fdivsqrt, fhazard, fma, fsgninj, fxemux, fyaddmux, fyemux, fzemux, fzmulmux, postprocess, unpack
+%Error: ~/Starbug/hw/cvw/testbench/common/rvvitbwrapper.sv:99:44: Can't find definition of 'fregfile' in dotted scope/variable: 'dut.core.fpu.fpu.fregfile'
+   99 |   assign FPRWen         = dut.core.fpu.fpu.fregfile.we4;
+      |                                            ^~~~~~~~
+        ... Known scopes under 'dut.core.fpu.fpu': DEReg1, DEReg2, DEReg3, EMFpReg2, EMFpReg3, EMFpReg4, EMFpReg5, EMFpReg6, EMFpReg7, EMRegCmpFlg, EMRegCvt, EMRegFma2, EMRegFma4, FPUFlgMux, FPUResMux, FResMux, FResultMux, FWriteDataMReg, IntResMux, MWRegFp, MWRegIntCvtRes, MWRegIntDivRes, fclassify, fcmp, fctrl, fcvt, fdivsqrt, fhazard, fma, fsgninj, fxemux, fyaddmux, fyemux, fzemux, fzmulmux, postprocess, unpack
+%Error: ~/Starbug/hw/cvw/testbench/common/rvvitbwrapper.sv:100:44: Can't find definition of 'fregfile' in dotted scope/variable: 'dut.core.fpu.fpu.fregfile'
+  100 |   assign FPRValue       = dut.core.fpu.fpu.fregfile.wd4;
+      |                                            ^~~~~~~~
+        ... Known scopes under 'dut.core.fpu.fpu': DEReg1, DEReg2, DEReg3, EMFpReg2, EMFpReg3, EMFpReg4, EMFpReg5, EMFpReg6, EMFpReg7, EMRegCmpFlg, EMRegCvt, EMRegFma2, EMRegFma4, FPUFlgMux, FPUResMux, FResMux, FResultMux, FWriteDataMReg, IntResMux, MWRegFp, MWRegIntCvtRes, MWRegIntDivRes, fclassify, fcmp, fctrl, fcvt, fdivsqrt, fhazard, fma, fsgninj, fxemux, fyaddmux, fyemux, fzemux, fzmulmux, postprocess, unpack
+%Error: Exiting due to 7 error(s), 7 warning(s)
+make: *** [Makefile:59: ~/Starbug/hw/cvw/sim/verilator/wkdir/rv32gc_forwarding_probe_forwarding_probe.elf/Vtestbench] Error 1
+make: Leaving directory '~/Starbug/hw/cvw/sim/verilator'
+Config=rv32gc tests=None sim=verilator gui=False args='' params='' define=''
+Running Verilator on rv32gc forwarding_probe_forwarding_probe.elf
+	Command being timed: "wsim rv32gc --elf ~/Starbug/hw/cvw/examples/C/forwarding_probe/forwarding_probe.elf --sim verilator"
+	User time (seconds): 0.24
+	System time (seconds): 0.05
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 91276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 26244
+	Voluntary context switches: 122
+	Involuntary context switches: 3
+	Swaps: 0
+	File system inputs: 30784
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT=0

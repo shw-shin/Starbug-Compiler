@@ -1,0 +1,16 @@
+=== dynamic bundle straddle: dct4_2048_f32_starbug.elf (line = 64 B) ===
+  bundle executions      : 37483
+  declined (straddle)    : 1276 (3.4%)
+  payload slots in bundles: 94886
+  slots lost to straddle : 2813 (3.0%)
+  extra issue cycles     : 2813  (= 2813 scalar issues vs 1276 bundled)
+
+  function                                      live  declined  declined%
+  arm_radix8_butterfly_f32                     12180         0       0.0%
+  arm_rfft_fast_f32                             5894       260       4.2%
+  arm_cmplx_mult_cmplx_f32                      5376       256       4.5%
+  snr_f32                                       3589       258       6.7%
+  arm_cfft_f32                                  3209         0       0.0%
+  arm_bitreversal_32                            2593       114       4.2%
+  arm_dct4_f32                                  2335       387      14.2%
+  arm_scale_f32                                  513         0       0.0%

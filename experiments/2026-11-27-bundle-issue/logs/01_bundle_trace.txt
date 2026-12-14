@@ -1,0 +1,39 @@
+case                                           res  hints accepted  note
+pre_slot0_store_no_gap                         PASS     1        1  
+pre_slot0_store_gap_before_hint                PASS     1        1  
+pre_slot0_rs1_no_gap                           PASS     1        1  
+pre_slot0_rs1_gap_before_hint                  PASS     1        0  NOT accepted: 0x8000037c(line+60, 14B, crosses line)
+pre_slot0_rs2_no_gap                           PASS     1        1  
+pre_slot0_rs2_gap_before_hint                  PASS     1        1  19 D entries
+pre_slot0_store_chain_no_gap                   PASS     1        1  
+pre_slot0_store_chain_gap_before_hint          PASS     1        1  1 other bundle(s)
+slot1_to_scalar_rs1_no_gap                     PASS     1        1  
+slot1_to_scalar_rs1_gap_after_bundle           PASS     1        0  NOT accepted: 0x8000043e(line+62, 8B, crosses line); 1 other bundle(s)
+lane1_to_scalar_rs1_regreg_no_gap              PASS     1        1  2 D entries
+lane1_to_scalar_rs1_regreg_gap_after_bundle    PASS     1        1  2 D entries
+lane1_to_scalar_rs2_regreg_no_gap              PASS     1        1  2 D entries
+lane1_to_scalar_rs2_regreg_gap_after_bundle    PASS     1        1  19 D entries
+slot2_to_scalar_store_no_gap                   PASS     1        1  
+slot2_to_scalar_store_gap_after_bundle         PASS     1        1  
+lane2_to_scalar_rs1_regreg_no_gap              PASS     1        1  
+lane2_to_scalar_rs1_regreg_gap_after_bundle    PASS     1        1  
+lane2_to_scalar_rs2_regreg_no_gap              PASS     1        0  NOT accepted: 0x800004fa(line+58, 14B, crosses line)
+lane2_to_scalar_rs2_regreg_gap_after_bundle    PASS     1        1  
+post_bundle_two_stores_no_gap                  PASS     1        0  NOT accepted: 0x80000536(line+54, 14B, crosses line)
+post_bundle_two_stores_gap_after_bundle        PASS     1        1  
+dual_lane_dual_source_no_gap                   PASS     1        1  
+dual_lane_dual_source_gap_after_bundle         PASS     1        0  NOT accepted: 0x800005b6(line+54, 14B, crosses line)
+triple_store_path_no_gap                       PASS     1        0  NOT accepted: 0x800005f8(line+56, 14B, crosses line)
+triple_store_path_gap_before_hint              PASS     1        1  
+snippet_shape_no_gap                           PASS     1        0  NOT accepted: 0x800006be(line+62, 14B, crosses line)
+snippet_shape_gap_before_hint                  PASS     1        0  NOT accepted: 0x80000738(line+56, 14B, crosses line)
+snippet_shape_loop16_no_gap                    PASS     1        0  NOT accepted: 0x800007b4(line+52, 14B, crosses line)
+snippet_shape_loop16_gap_before_hint           PASS     1        0  NOT accepted: 0x8000083e(line+62, 14B, crosses line)
+two_bundle_dual_consumer_hint                  PASS     2        1  NOT accepted: 0x800008b6(line+54, 16B, crosses line)
+two_bundle_dual_consumer_scalarized            PASS     1        0  NOT accepted: 0x800008f6(line+54, 16B, crosses line)
+two_bundle_snippet_hint                        PASS     2        2  21 D entries
+two_bundle_snippet_scalarized                  PASS     1        1  
+two_bundle_branch_hint                         PASS     2        2  
+two_bundle_branch_scalarized                   PASS     1        1  
+
+static hints in cases: 39, accepted (seen in Decode): 27, hints crossing a 64B line: 12

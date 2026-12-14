@@ -1,0 +1,73 @@
+mkdir -p <scratch-cvw-copy>/sim/verilator/wkdir/rv32gc_probe
+verilator \
+--Mdir <scratch-cvw-copy>/sim/verilator/wkdir/rv32gc_probe -o Vtestbench \
+--binary --trace \
+--assert --no-trace-top --stats \
+--top-module testbench  --relative-includes \
+"-I<scratch-cvw-copy>/config/shared" "-I<scratch-cvw-copy>/config/rv32gc" "-I<scratch-cvw-copy>/config/deriv/rv32gc" \
+<scratch-cvw-copy>/sim/verilator/wrapper.c \
+ \
+ \
+<scratch-cvw-copy>/src/cvw.sv <scratch-cvw-copy>/testbench/testbench.sv <scratch-cvw-copy>/testbench/common/*.sv <scratch-cvw-copy>/src/*/*.sv <scratch-cvw-copy>/src/*/*/*.sv <scratch-cvw-copy>/addins/verilog-ethernet/*/*.sv <scratch-cvw-copy>/addins/verilog-ethernet/*/*/*/*.sv
+%Warning-PINMISSING: <scratch-cvw-copy>/src/lsu/lsu.sv:331:133: Cell has missing pin: 'ReadDataLine'
+  331 |               .NUMWAYS(P.DCACHE_NUMWAYS), .LOGBWPL(LLENLOGBWPL), .WORDLEN(CACHEWORDLEN), .MUXINTERVAL(P.LLEN), .READ_ONLY_CACHE(0)) dcache(
+      |                                                                                                                                     ^~~~~~
+                     <scratch-cvw-copy>/src/cache/cache.sv:49:34: ... Location of port declaration
+   49 |   output logic [LINELEN-1:0]     ReadDataLine,
+      |                                  ^~~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.036
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: <scratch-cvw-copy>/src/wally/wallypipelinedcore.sv:409:5: Cell has missing pin: 'PCSrcE'
+  409 |     ieu_1(.clk, .reset,
+      |     ^~~~~
+                     <scratch-cvw-copy>/src/ieu/ieu.sv:42:29: ... Location of port declaration
+   42 |   output logic              PCSrcE,                           
+      |                             ^~~~~~
+%Warning-PINMISSING: <scratch-cvw-copy>/src/wally/wallypipelinedcore.sv:409:5: Cell has missing pin: 'IEUAdrE'
+  409 |     ieu_1(.clk, .reset,
+      |     ^~~~~
+                     <scratch-cvw-copy>/src/ieu/ieu.sv:44:29: ... Location of port declaration
+   44 |   output logic [P.XLEN-1:0] IEUAdrE,                          
+      |                             ^~~~~~~
+%Warning-PINMISSING: <scratch-cvw-copy>/src/wally/wallypipelinedcore.sv:461:5: Cell has missing pin: 'PCSrcE'
+  461 |     ieu_2(.clk, .reset,
+      |     ^~~~~
+                     <scratch-cvw-copy>/src/ieu/ieu.sv:42:29: ... Location of port declaration
+   42 |   output logic              PCSrcE,                           
+      |                             ^~~~~~
+%Warning-PINMISSING: <scratch-cvw-copy>/src/wally/wallypipelinedcore.sv:461:5: Cell has missing pin: 'IEUAdrE'
+  461 |     ieu_2(.clk, .reset,
+      |     ^~~~~
+                     <scratch-cvw-copy>/src/ieu/ieu.sv:44:29: ... Location of port declaration
+   44 |   output logic [P.XLEN-1:0] IEUAdrE,                          
+      |                             ^~~~~~~
+%Warning-PINMISSING: <scratch-cvw-copy>/src/wally/wallypipelinedcore.sv:513:5: Cell has missing pin: 'PCSrcE'
+  513 |     ieu_3(.clk, .reset,
+      |     ^~~~~
+                     <scratch-cvw-copy>/src/ieu/ieu.sv:42:29: ... Location of port declaration
+   42 |   output logic              PCSrcE,                           
+      |                             ^~~~~~
+%Warning-PINMISSING: <scratch-cvw-copy>/src/wally/wallypipelinedcore.sv:513:5: Cell has missing pin: 'IEUAdrE'
+  513 |     ieu_3(.clk, .reset,
+      |     ^~~~~
+                     <scratch-cvw-copy>/src/ieu/ieu.sv:44:29: ... Location of port declaration
+   44 |   output logic [P.XLEN-1:0] IEUAdrE,                          
+      |                             ^~~~~~~
+%Warning-WIDTHEXPAND: <scratch-cvw-copy>/src/uncore/ram_ahb.sv:45:59: Operator DIV expects 64 bits on the LHS, but LHS's SEL generates 32 bits.
+                                                                                                                                              : ... note: In instance 'testbench.dut.uncoregen.uncore.ram.ram'
+   45 |   localparam int unsigned      DEPTH = (RANGE + 1)/(P.XLEN/8);
+      |                                                           ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.036
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: <scratch-cvw-copy>/src/uncore/ram_ahb.sv:45:32: Operator VAR 'DEPTH' expects 32 bits on the Initial value, but Initial value's DIV generates 64 bits.
+                                                                                                                                             : ... note: In instance 'testbench.dut.uncoregen.uncore.ram.ram'
+   45 |   localparam int unsigned      DEPTH = (RANGE + 1)/(P.XLEN/8);
+      |                                ^~~~~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.036
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: <scratch-cvw-copy>/src/uncore/rom_ahb.sv:43:47: Operator DIV expects 64 bits on the LHS, but LHS's SEL generates 32 bits.
+                                                                                                                                              : ... note: In instance 'testbench.dut.uncoregen.uncore.bootrom.bootrom'
+   43 |   localparam ADDR_WIDTH = $clog2(RANGE/(P.XLEN/8));
+      |                                               ^
+%Error: Exiting due to 10 warning(s)
+make: *** [Makefile:59: <scratch-cvw-copy>/sim/verilator/wkdir/rv32gc_probe/Vtestbench] Error 1

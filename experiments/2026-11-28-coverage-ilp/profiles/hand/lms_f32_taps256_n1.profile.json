@@ -1,0 +1,185 @@
+{
+  "elf": "build/experiments/2026-11-28-embench/C/embench_starbug/lms_f32_taps256_n1//lms_f32_taps256_n1_vliw_wally.elf",
+  "dynamic_payload": 725311,
+  "dynamic_in_bundles": 341296,
+  "dynamic_scalar": 384015,
+  "bundle_executions": 144691,
+  "issue_cycles_ideal": 528706,
+  "dynamic_ilp": 1.3718607316731795,
+  "slot_fill_pct": 58.96980461811723,
+  "bundle_size_mix": {
+    "4": 9509,
+    "3": 32896,
+    "2": 102286
+  },
+  "lane_occupancy": {
+    "0": 144691,
+    "1": 144691,
+    "2": 42405,
+    "3": 9509
+  },
+  "scalar_residue_by_class": {
+    "alu": 12273,
+    "system": 14,
+    "branch": 29341,
+    "pcrel": 22,
+    "fpu": 8275,
+    "jump": 4912,
+    "store": 90234,
+    "load": 238813,
+    "fpdiv": 1,
+    "mul": 130
+  },
+  "by_function": {
+    "arm_lms_f32": {
+      "payload": 712661,
+      "bundled": 341296,
+      "issue_cycles": 516056
+    },
+    "tohost_exit": {
+      "payload": 3975,
+      "bundled": 0,
+      "issue_cycles": 3975
+    },
+    "test_main": {
+      "payload": 3146,
+      "bundled": 0,
+      "issue_cycles": 3146
+    },
+    "memset": {
+      "payload": 1571,
+      "bundled": 0,
+      "issue_cycles": 1571
+    },
+    "__mulsf3": {
+      "payload": 1369,
+      "bundled": 0,
+      "issue_cycles": 1369
+    },
+    "__addsf3": {
+      "payload": 613,
+      "bundled": 0,
+      "issue_cycles": 613
+    },
+    "vprintfmt.constprop.0": {
+      "payload": 540,
+      "bundled": 0,
+      "issue_cycles": 540
+    },
+    "__umoddi3": {
+      "payload": 322,
+      "bundled": 0,
+      "issue_cycles": 322
+    },
+    "__udivdi3": {
+      "payload": 250,
+      "bundled": 0,
+      "issue_cycles": 250
+    },
+    "__subsf3": {
+      "payload": 202,
+      "bundled": 0,
+      "issue_cycles": 202
+    },
+    "__ieee754_logf": {
+      "payload": 118,
+      "bundled": 0,
+      "issue_cycles": 118
+    },
+    "__divsf3": {
+      "payload": 98,
+      "bundled": 0,
+      "issue_cycles": 98
+    },
+    "_start": {
+      "payload": 94,
+      "bundled": 0,
+      "issue_cycles": 94
+    },
+    "__floatsisf": {
+      "payload": 51,
+      "bundled": 0,
+      "issue_cycles": 51
+    },
+    "__ieee754_log10f": {
+      "payload": 50,
+      "bundled": 0,
+      "issue_cycles": 50
+    },
+    "_init": {
+      "payload": 47,
+      "bundled": 0,
+      "issue_cycles": 47
+    },
+    "snr_f32": {
+      "payload": 37,
+      "bundled": 0,
+      "issue_cycles": 37
+    },
+    "printf": {
+      "payload": 34,
+      "bundled": 0,
+      "issue_cycles": 34
+    },
+    "__clzsi2": {
+      "payload": 28,
+      "bundled": 0,
+      "issue_cycles": 28
+    },
+    "arm_lms_init_f32": {
+      "payload": 22,
+      "bundled": 0,
+      "issue_cycles": 22
+    },
+    "log10f": {
+      "payload": 21,
+      "bundled": 0,
+      "issue_cycles": 21
+    },
+    "__lesf2": {
+      "payload": 19,
+      "bundled": 0,
+      "issue_cycles": 19
+    },
+    "__unordsf2": {
+      "payload": 13,
+      "bundled": 0,
+      "issue_cycles": 13
+    },
+    "memcpy": {
+      "payload": 9,
+      "bundled": 0,
+      "issue_cycles": 9
+    },
+    "main": {
+      "payload": 6,
+      "bundled": 0,
+      "issue_cycles": 6
+    },
+    "start_trigger": {
+      "payload": 4,
+      "bundled": 0,
+      "issue_cycles": 4
+    },
+    "stop_trigger": {
+      "payload": 4,
+      "bundled": 0,
+      "issue_cycles": 4
+    },
+    "get_ccnt": {
+      "payload": 4,
+      "bundled": 0,
+      "issue_cycles": 4
+    },
+    "thread_entry": {
+      "payload": 2,
+      "bundled": 0,
+      "issue_cycles": 2
+    },
+    "init_board": {
+      "payload": 1,
+      "bundled": 0,
+      "issue_cycles": 1
+    }
+  }
+}

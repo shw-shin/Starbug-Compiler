@@ -1,0 +1,34 @@
+{
+ "elf": "build/experiments/2026-11-28-llvm-diff/layout_off/embench_starbug/lms_f32_taps256_n128//lms_f32_taps256_n128_starbug.elf",
+ "line_bytes": 64,
+ "bundle_executions": 174845,
+ "declined": 13301,
+ "slots": 352658,
+ "slots_declined": 27888,
+ "by_function": {
+  "test_main": {
+   "live": 11,
+   "declined": 3,
+   "live_slots": 31,
+   "declined_slots": 7
+  },
+  "snr_f32": {
+   "live": 214,
+   "declined": 49,
+   "live_slots": 544,
+   "declined_slots": 132
+  },
+  "arm_lms_f32": {
+   "live": 161316,
+   "declined": 13248,
+   "live_slots": 324186,
+   "declined_slots": 27747
+  },
+  "arm_lms_init_f32": {
+   "live": 3,
+   "declined": 1,
+   "live_slots": 9,
+   "declined_slots": 2
+  }
+ }
+}

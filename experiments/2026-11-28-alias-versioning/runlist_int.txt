@@ -1,0 +1,27 @@
+# candidate 2: team integer kernels on starbug
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/aes_sbox.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/binsearch.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/bitops.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/conv2d.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/crc32.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/dot_product.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/fir.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/iir.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/matmul.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/sad.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/saxpy.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/sort.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_ia4/starbug/strops.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/aes_sbox.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/binsearch.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/bitops.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/conv2d.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/crc32.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/dot_product.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/fir.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/iir.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/matmul.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/sad.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/saxpy.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/sort.elf
+starbug $STARBUG_WS/build/experiments/2026-11-28-alias-versioning/team/build_il4/starbug/strops.elf

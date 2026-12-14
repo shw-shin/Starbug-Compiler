@@ -1,0 +1,44 @@
+{
+  "elf": "~/Starbug/build/experiments/2026-11-28-llvm-smoke/fft/fft_test_starbug.elf",
+  "stats": {
+    "total_instructions": 2528,
+    "hint_instructions": 174,
+    "payload_instructions": 2354,
+    "bundled_instructions": 425,
+    "scalar_instructions": 1929,
+    "bundle_size_histogram": {
+      "2": 124,
+      "3": 23,
+      "4": 27
+    },
+    "lane_utilisation": {
+      "lane0": 174,
+      "lane1": 174,
+      "lane2": 50,
+      "lane3": 27
+    },
+    "lane_class_mix": {
+      "lane0": {
+        "alu": 80,
+        "load": 46,
+        "store": 41,
+        "mul": 7
+      },
+      "lane1": {
+        "alu": 173,
+        "mul": 1
+      },
+      "lane2": {
+        "alu": 50
+      },
+      "lane3": {
+        "alu": 27
+      }
+    },
+    "bundle_coverage_pct": 18.054375531011043,
+    "static_ilp": 1.119353304802663,
+    "unsafe_bundles": 0,
+    "bundles_with_warnings": 65
+  },
+  "unsafe": []
+}

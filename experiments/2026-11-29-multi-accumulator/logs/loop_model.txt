@@ -1,0 +1,21 @@
+# loop_model.py (3.3 rules) on the hot 16-tap filter loop (no stores, >= 16 fmadd) of the linked ELFs
+ref                    fir     groups=35 (+2 branch) stalls=14 -> model 51 cycles/iter
+ref                    lms     groups=37 (+2 branch) stalls=14 -> model 53 cycles/iter
+r4                     fir     groups=36 (+2 branch) stalls=12 -> model 50 cycles/iter
+r4                     lms     groups=38 (+2 branch) stalls=9 -> model 49 cycles/iter
+r8-s8                  fir     groups=36 (+2 branch) stalls=12 -> model 50 cycles/iter
+r8-s8                  lms     groups=36 (+2 branch) stalls=12 -> model 50 cycles/iter
+r4_trocket             fir     groups=36 (+2 branch) stalls=12 -> model 50 cycles/iter
+r4_trocket             lms     groups=37 (+2 branch) stalls=11 -> model 50 cycles/iter
+r4_tsifive-7-series    fir     groups=35 (+2 branch) stalls=14 -> model 51 cycles/iter
+r4_tsifive-7-series    lms     groups=37 (+2 branch) stalls=11 -> model 50 cycles/iter
+r4_tandes-45-series    fir     groups=36 (+2 branch) stalls=12 -> model 50 cycles/iter
+r4_tandes-45-series    lms     groups=37 (+2 branch) stalls=11 -> model 50 cycles/iter
+ref_la4                fir     groups=36 (+2 branch) stalls=10 -> model 48 cycles/iter
+ref_la4                lms     groups=35 (+2 branch) stalls=11 -> model 48 cycles/iter
+r4_la2                 fir     groups=37 (+2 branch) stalls=1 -> model 40 cycles/iter
+r4_la2                 lms     groups=38 (+2 branch) stalls=1 -> model 41 cycles/iter
+r4_la4                 fir     groups=35 (+2 branch) stalls=1 -> model 38 cycles/iter
+r4_la4                 lms     groups=36 (+2 branch) stalls=3 -> model 41 cycles/iter
+r4_la8                 fir     groups=37 (+2 branch) stalls=6 -> model 45 cycles/iter
+r4_la8                 lms     groups=37 (+2 branch) stalls=4 -> model 43 cycles/iter

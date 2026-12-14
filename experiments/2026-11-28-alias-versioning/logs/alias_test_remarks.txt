@@ -1,0 +1,36 @@
+== ref
+== ia4
+test_main.c:24:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:27:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:30:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:86:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+== il4
+test_main.c:24:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:27:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:30:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:56:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:56:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:93:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:86:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+== ia4-na
+test_main.c:24:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:27:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:30:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:86:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+== il4-na
+test_main.c:24:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:27:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:30:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:56:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:56:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:50:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:93:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+test_main.c:86:3: remark: interleaved loop (interleaved count: 4) [-Rpass=loop-vectorize]
+== lie

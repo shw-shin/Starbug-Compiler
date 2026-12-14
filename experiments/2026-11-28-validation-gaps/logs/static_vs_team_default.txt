@@ -1,0 +1,14 @@
+aes_sbox     team hints/total/bundled 210/2237/497  ours 199/2238/463  differ
+binsearch    team hints/total/bundled 47/1710/132  ours 45/1723/122  differ
+bitops       team hints/total/bundled 67/1673/206  ours 64/1684/191  differ
+conv2d       team hints/total/bundled 272/2662/637  ours 246/2645/576  differ
+crc32        team hints/total/bundled 128/2125/321  ours 119/2120/295  differ
+dot_product  team hints/total/bundled 88/1852/221  ours 81/1853/202  differ
+fir          team hints/total/bundled 170/2269/435  ours 158/2273/395  differ
+iir          team hints/total/bundled 135/2066/373  ours 131/2068/347  differ
+matmul       team hints/total/bundled 242/2578/569  ours 224/2570/525  differ
+sad          team hints/total/bundled 201/2362/488  ours 185/2354/445  differ
+saxpy        team hints/total/bundled 138/2081/367  ours 129/2088/335  differ
+sort         team hints/total/bundled 187/2195/426  ours 178/2194/401  differ
+strops       team hints/total/bundled 105/1947/248  ours 99/1941/230  differ
+all 12 statistics equal: 0/13

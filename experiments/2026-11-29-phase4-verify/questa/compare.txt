@@ -1,0 +1,25 @@
+aes_sbox                                      same  bench=STARBUG_BENCH name=aes_sbox cycles=21146 instret=19227 checksum=d3780400
+alias_test_starbug                            same  result=TEST PASS
+binsearch                                     same  bench=STARBUG_BENCH name=binsearch cycles=65309 instret=53324 checksum=000000ab
+biquad_cascade_df2T_f32_sos3_n128_starbug     same  result=TEST PASS  CCNT=CCNT = 3038  SNR=SNR = 104
+biquad_cascade_df2T_f32_sos3_n1_starbug       same  result=TEST PASS  CCNT=CCNT = 132  SNR=SNR = 105
+bitops                                        same  bench=STARBUG_BENCH name=bitops cycles=40694 instret=38411 checksum=0fa4856f
+conv2d                                        same  bench=STARBUG_BENCH name=conv2d cycles=27982 instret=19529 checksum=00017bb0
+crc32                                         same  bench=STARBUG_BENCH name=crc32 cycles=17785 instret=13837 checksum=1bd7a130
+dct4_2048_f32_starbug                         same  result=TEST PASS  CCNT=CCNT = 221788  SNR=SNR = 109
+dct4_512_f32_starbug                          same  result=TEST FAIL  CCNT=CCNT = 52011  SNR=SNR = 114
+dot_product                                   same  bench=STARBUG_BENCH name=dot_product cycles=2644 instret=1897 checksum=f2889d00
+fir                                           same  bench=STARBUG_BENCH name=fir cycles=63089 instret=45929 checksum=17951000
+fir_f32_taps256_n128_starbug                  same  result=TEST PASS  CCNT=CCNT = 107831  SNR=SNR=137
+fir_f32_taps256_n1_starbug                    same  result=TEST PASS  CCNT=CCNT = 1625  SNR=SNR=2147483647
+iir                                           same  bench=STARBUG_BENCH name=iir cycles=5403 instret=4232 checksum=0001fd68
+lms_f32_taps256_n128_starbug                  same  result=TEST PASS  CCNT=CCNT = 231411  SNR=SNR=81
+lms_f32_taps256_n1_starbug                    same  result=TEST PASS  CCNT=CCNT = 2637  SNR=SNR=132
+matmul                                        same  bench=STARBUG_BENCH name=matmul cycles=62862 instret=43076 checksum=010c62c0
+rfft2048_f32_starbug                          same  result=TEST PASS  CCNT=CCNT = 85159  SNR=SNR = 136
+rfft512_f32_starbug                           same  result=TEST PASS  CCNT=CCNT = 23713  SNR=SNR = 139
+sad                                           same  bench=STARBUG_BENCH name=sad cycles=84972 instret=75490 checksum=00005398
+saxpy                                         same  bench=STARBUG_BENCH name=saxpy cycles=6226 instret=4777 checksum=00c32000
+sort                                          same  bench=STARBUG_BENCH name=sort cycles=152637 instret=140104 checksum=5ec1283c
+strops                                        same  bench=STARBUG_BENCH name=strops cycles=16718 instret=11275 checksum=7b7ba3fe
+Questa = Verilator: 24/24 runs identical

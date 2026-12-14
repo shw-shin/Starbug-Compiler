@@ -1,0 +1,50 @@
+# hand-scheduled CMSIS (2.4/2.6)
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/biquad_cascade_df2T_f32_sos3_n1/biquad_cascade_df2T_f32_sos3_n1_vliw_wally.elf	bundles=26	unsafe old=0 new=1 scan=1	added=0x800003b4
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/biquad_cascade_df2T_f32_sos3_n128/biquad_cascade_df2T_f32_sos3_n128_vliw_wally.elf	bundles=26	unsafe old=0 new=1 scan=1	added=0x800003bc
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/dct4_2048_f32/dct4_2048_f32_vliw_wally.elf	bundles=518	unsafe old=2 new=10 scan=9	added=0x800003e0,0x800003e6,0x800003ee,0x800003f6,0x800003fe,0x80000406,0x800006e0,0x800006e6
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/dct4_512_f32/dct4_512_f32_vliw_wally.elf	bundles=424	unsafe old=2 new=10 scan=9	added=0x800008b0,0x800008b6,0x800008be,0x800008c6,0x800008ce,0x800008d6,0x80000bb0,0x80000bb6
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/fir_f32_taps256_n1/fir_f32_taps256_n1_vliw_wally.elf	bundles=46	unsafe old=0 new=6 scan=6	added=0x800003e8,0x800003f0,0x800003f8,0x80000400,0x80000408,0x80000410
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/fir_f32_taps256_n128/fir_f32_taps256_n128_vliw_wally.elf	bundles=46	unsafe old=0 new=6 scan=6	added=0x800003e6,0x800003ee,0x800003f6,0x800003fe,0x80000406,0x8000040e
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/lms_f32_taps256_n1/lms_f32_taps256_n1_vliw_wally.elf	bundles=67	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_vliw_wally.elf	bundles=67	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/rfft2048_f32/rfft2048_f32_vliw_wally.elf	bundles=313	unsafe old=1 new=1 scan=0
+OK  build/experiments/2026-11-28-embench/C/embench_starbug/rfft512_f32/rfft512_f32_vliw_wally.elf	bundles=219	unsafe old=1 new=1 scan=0
+TOTAL elfs=10 unsafe old=6 new=36 scan=32 mismatches=0
+# LLVM baseline CMSIS (2.9: layout on, predict off)
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/biquad_cascade_df2T_f32_sos3_n1/biquad_cascade_df2T_f32_sos3_n1_starbug.elf	bundles=95	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/biquad_cascade_df2T_f32_sos3_n128/biquad_cascade_df2T_f32_sos3_n128_starbug.elf	bundles=95	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/dct4_2048_f32/dct4_2048_f32_starbug.elf	bundles=627	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/dct4_512_f32/dct4_512_f32_starbug.elf	bundles=657	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/fir_f32_taps256_n1/fir_f32_taps256_n1_starbug.elf	bundles=123	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/fir_f32_taps256_n128/fir_f32_taps256_n128_starbug.elf	bundles=107	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/lms_f32_taps256_n1/lms_f32_taps256_n1_starbug.elf	bundles=152	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/lms_f32_taps256_n128/lms_f32_taps256_n128_starbug.elf	bundles=138	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/rfft2048_f32/rfft2048_f32_starbug.elf	bundles=446	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-coverage-ilp/predict_off/embench_starbug/rfft512_f32/rfft512_f32_starbug.elf	bundles=476	unsafe old=0 new=0 scan=0
+TOTAL elfs=10 unsafe old=0 new=0 scan=0 mismatches=0
+# LLVM integer kernels (3.5)
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/aes_sbox.elf	bundles=199	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/binsearch.elf	bundles=45	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/bitops.elf	bundles=64	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/conv2d.elf	bundles=246	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/crc32.elf	bundles=119	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/dot_product.elf	bundles=81	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/fir.elf	bundles=158	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/iir.elf	bundles=131	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/matmul.elf	bundles=224	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/sad.elf	bundles=185	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/saxpy.elf	bundles=129	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/sort.elf	bundles=178	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-28-validation-gaps/team/bench/build/starbug/strops.elf	bundles=99	unsafe old=0 new=0 scan=0
+TOTAL elfs=13 unsafe old=0 new=0 scan=0 mismatches=0
+# hand-scheduled integer kernels (1.7)
+OK  build/experiments/2026-11-27-handsched-bench/dp/dp_vliw_wally.elf	bundles=8	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/dp/dp_vliw_wally_kw.elf	bundles=8	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/dp/dp_vliw_wally_kw_warm.elf	bundles=8	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/fft/fft_test_vliw_wally.elf	bundles=50	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/fft/fft_test_vliw_wally_kw.elf	bundles=50	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/fft/fft_test_vliw_wally_kw_warm.elf	bundles=50	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/fir/fir_test_vliw_wally.elf	bundles=22	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/fir/fir_test_vliw_wally_kw.elf	bundles=22	unsafe old=0 new=0 scan=0
+OK  build/experiments/2026-11-27-handsched-bench/fir/fir_test_vliw_wally_kw_warm.elf	bundles=22	unsafe old=0 new=0 scan=0
+TOTAL elfs=9 unsafe old=0 new=0 scan=0 mismatches=0

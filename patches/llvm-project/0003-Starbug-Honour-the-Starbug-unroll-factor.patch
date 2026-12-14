@@ -1,0 +1,134 @@
+From f7af93a25fd69e07dce046f668e6a6eadc7293c0 Mon Sep 17 00:00:00 2001
+From: Seunghwan Shin <328057803+shw-shin@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 23:45:53 -0600
+Subject: [PATCH] =?UTF-8?q?[Starbug]=20Honour=20the=20Starbug=20unroll=20f?=
+ =?UTF-8?q?actor=20(option,=20default=20off)=20(Starbug=20unroll=20?=
+ =?UTF-8?q?=EB=B0=B0=EC=88=98=EA=B0=80=20=EC=8B=A4=EC=A0=9C=EB=A1=9C=20?=
+ =?UTF-8?q?=EC=A0=81=EC=9A=A9=EB=90=98=EA=B2=8C=20=ED=95=A8,=20=EC=98=B5?=
+ =?UTF-8?q?=EC=85=98,=20=EA=B8=B0=EB=B3=B8=EA=B0=92=20=EA=BA=BC=EC=A7=90)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+-starbug-vliw-unroll-factor / -starbug-vliw-force-unroll had no effect: the
+RISC-V TTI set UP.Count for constant-trip loops, but computeUnrollCount()
+resets UP.Count to 0 before choosing a count, and DefaultUnrollRuntimeCount is
+only set for constant-trip loops, where it is never read. (-starbug-vliw-max-unroll
+only raises limits that are already larger.) The threshold knobs do work.
+New option -starbug-vliw-honor-unroll-factor (default off): the TTI passes the
+count only when it is on, and computeUnrollCount() honours a TTI count that
+comes with UP.Force like an unroll-count pragma, capped at the trip count.
+No other target sets UP.Count. Option off = pinned binaries.
+Test: clang/test/CodeGen/RISCV/starbug-honor-unroll-factor.c.
+
+---
+
+-starbug-vliw-unroll-factor / -starbug-vliw-force-unroll은 효과가 없었다.
+RISC-V TTI가 상수 횟수 루프에 UP.Count를 넣지만, computeUnrollCount()가 횟수를
+고르기 전에 UP.Count를 0으로 지운다. DefaultUnrollRuntimeCount는 상수 횟수
+루프에만 설정되는데, 그런 루프에서는 읽히지 않는다. (-starbug-vliw-max-unroll은
+이미 더 큰 한도만 올린다.) 임계값 옵션들은 효과가 있다.
+새 옵션 -starbug-vliw-honor-unroll-factor (기본값 꺼짐): 켤 때만 TTI가 횟수를
+넘기고, computeUnrollCount()는 UP.Force와 함께 온 TTI 횟수를 unroll-count
+pragma처럼 따른다(반복 횟수가 상한). 다른 타깃은 UP.Count를 쓰지 않는다.
+옵션 끔 = 고정 바이너리.
+시험: clang/test/CodeGen/RISCV/starbug-honor-unroll-factor.c.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../RISCV/starbug-honor-unroll-factor.c       | 26 +++++++++++++++++++
+ .../Target/RISCV/RISCVTargetTransformInfo.cpp | 12 ++++++++-
+ llvm/lib/Transforms/Scalar/LoopUnrollPass.cpp | 14 ++++++++++
+ 3 files changed, 51 insertions(+), 1 deletion(-)
+ create mode 100644 clang/test/CodeGen/RISCV/starbug-honor-unroll-factor.c
+
+diff --git a/clang/test/CodeGen/RISCV/starbug-honor-unroll-factor.c b/clang/test/CodeGen/RISCV/starbug-honor-unroll-factor.c
+new file mode 100644
+index 000000000000..3ee968d448ae
+--- /dev/null
++++ b/clang/test/CodeGen/RISCV/starbug-honor-unroll-factor.c
+@@ -0,0 +1,26 @@
++// Starbug VLIW (plan 4.2, candidate 5): -starbug-vliw-unroll-factor used to have no
++// effect (the loop unroller reset the count the target chose). With
++// -starbug-vliw-honor-unroll-factor the factor is honoured on constant-trip loops.
++// REQUIRES: riscv-registered-target
++// RUN: %clang_cc1 -triple riscv32 -target-cpu starbug-vliw -O2 -Rpass=loop-unroll \
++// RUN:   -mllvm -starbug-vliw-unroll-factor=4 -emit-llvm -o /dev/null %s 2>&1 \
++// RUN:   | FileCheck %s --check-prefix=OFF
++// RUN: %clang_cc1 -triple riscv32 -target-cpu starbug-vliw -O2 -Rpass=loop-unroll \
++// RUN:   -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=4 \
++// RUN:   -emit-llvm -o /dev/null %s 2>&1 | FileCheck %s --check-prefix=F4
++// RUN: %clang_cc1 -triple riscv32 -target-cpu starbug-vliw -O2 -Rpass=loop-unroll \
++// RUN:   -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=2 \
++// RUN:   -emit-llvm -o /dev/null %s 2>&1 | FileCheck %s --check-prefix=F2
++// RUN: %clang_cc1 -triple riscv32 -target-cpu starbug-vliw -O2 -Rpass=loop-unroll \
++// RUN:   -mllvm -starbug-vliw-honor-unroll-factor=true -mllvm -starbug-vliw-unroll-factor=4 \
++// RUN:   -mllvm -starbug-vliw-force-unroll=false -emit-llvm -o /dev/null %s 2>&1 \
++// RUN:   | FileCheck %s --check-prefix=OFF
++
++// OFF: remark: completely unrolled loop with 64 iterations
++// F4: remark: unrolled loop by a factor of 4
++// F2: remark: unrolled loop by a factor of 2
++
++void f(int *a) {
++  for (int i = 0; i < 64; i++)
++    a[i] += i * 3;
++}
+diff --git a/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp b/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp
+index d48d46a8c9b9..767e8ebfbbbb 100644
+--- a/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp
++++ b/llvm/lib/Target/RISCV/RISCVTargetTransformInfo.cpp
+@@ -55,6 +55,15 @@ static cl::opt<unsigned> StarbugVScalarInterleave(
+     cl::desc("Starbug VLIW: maximum interleave factor for scalar (VF=1) "
+              "loops in the loop vectorizer; 0/1 = off"));
+ 
++// Starbug VLIW: make -starbug-vliw-force-unroll / -starbug-vliw-unroll-factor
++// take effect on constant-trip loops (plan 4.2, candidate 5). The pinned code
++// sets UP.Count, but the loop unroller used to discard it; with this option the
++// count is passed and honoured. Off = pinned behaviour (count not set).
++static cl::opt<bool> StarbugVHonorUnrollFactor(
++    "starbug-vliw-honor-unroll-factor", cl::init(false), cl::Hidden,
++    cl::desc("Starbug VLIW: honour -starbug-vliw-unroll-factor on "
++             "constant-trip loops when -starbug-vliw-force-unroll is on"));
++
+ static cl::opt<bool> EnableOrLikeSelectOpt("enable-riscv-or-like-select",
+                                            cl::init(true), cl::Hidden);
+ 
+@@ -2927,7 +2936,8 @@ void RISCVTTIImpl::getUnrollingPreferences(
+     UP.SCEVExpansionBudget =
+         std::max(UP.SCEVExpansionBudget, Cfg.Unroll.SCEVExpansionBudget);
+ 
+-    if (Cfg.Unroll.ForceUnroll && EnableAggressiveConstUnroll) {
++    if (Cfg.Unroll.ForceUnroll && EnableAggressiveConstUnroll &&
++        StarbugVHonorUnrollFactor) {
+       const unsigned SafeTripCount =
+           ConstTripCount > std::numeric_limits<unsigned>::max()
+               ? std::numeric_limits<unsigned>::max()
+diff --git a/llvm/lib/Transforms/Scalar/LoopUnrollPass.cpp b/llvm/lib/Transforms/Scalar/LoopUnrollPass.cpp
+index dd554d491f34..4ebb144ddfdd 100644
+--- a/llvm/lib/Transforms/Scalar/LoopUnrollPass.cpp
++++ b/llvm/lib/Transforms/Scalar/LoopUnrollPass.cpp
+@@ -988,6 +988,20 @@ bool llvm::computeUnrollCount(
+     }
+   }
+ 
++  // Starbug VLIW (plan 4.2, candidate 5): a count chosen by the target
++  // (UP.Count set by TTI together with UP.Force) is honoured like an
++  // unroll-count pragma, capped at the trip count. Upstream discards it here,
++  // so such a count had no effect. Only RISC-V Starbug sets UP.Count, and only
++  // with -starbug-vliw-honor-unroll-factor.
++  if (UP.Force && UP.Count > 0) {
++    if (TripCount && UP.Count >= TripCount) {
++      UP.Count = TripCount;
++      UseUpperBound = false;
++    }
++    UP.AllowExpensiveTripCount = true;
++    return true;
++  }
++
+   // 3rd priority is exact full unrolling.  This will eliminate all copies
+   // of some exit test.
+   UP.Count = 0;
+-- 
+2.34.1
+

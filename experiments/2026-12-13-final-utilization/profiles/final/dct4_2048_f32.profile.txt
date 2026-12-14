@@ -1,0 +1,24 @@
+=== STARBUG dynamic profile: dct4_2048_f32_starbug.elf ===
+  spike --isa=rv32imafc_zicsr_zmmul_zaamo_zalrsc_zca_zcf
+  program output              : SNR = 109 | TEST PASS | CCNT = 188748
+  dynamic payload instructions : 185808
+  ... issued inside bundles    : 89570 (48.2%)
+  ... issued scalar            : 96238
+  hint NOPs retired            : 34194
+  bundle executions            : 34194
+  issue cycles (ideal)         : 130432
+  dynamic ILP (issue/cycle)    : 1.425
+  4-lane slot fill             : 65.5%
+  bundle size mix (dynamic)    : {2: 20415, 3: 6376, 4: 7403}
+  lane occupancy (dynamic)     : {'lane0': 34194, 'lane1': 34194, 'lane2': 13779, 'lane3': 7403}
+  scalar residue by class      : {'load': 40001, 'store': 24996, 'fpu': 13050, 'branch': 7512, 'alu': 6672, 'jump': 3816, 'mul': 154, 'pcrel': 22, 'system': 14, 'fpdiv': 1}
+  hottest functions (top 8):
+    function                                    payload  %prog  bundled%    ILP
+    arm_radix8_butterfly_f32                      48232   26.0      71.3  1.973
+    arm_dct4_f32                                  28152   15.2      18.1  1.100
+    arm_cmplx_mult_cmplx_f32                      21517   11.6      53.5  1.377
+    arm_rfft_fast_f32                             20010   10.8      67.9  1.660
+    snr_f32                                       19509   10.5      50.0  1.433
+    arm_bitreversal_32                            12852    6.9      46.5  1.357
+    arm_cfft_f32                                  11213    6.0      73.3  1.926
+    arm_mult_f32                                   9233    5.0      11.1  1.059

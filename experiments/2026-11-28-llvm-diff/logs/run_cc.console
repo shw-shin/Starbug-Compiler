@@ -1,0 +1,11 @@
+config   elf                                                                                                                    rc  wall_s  result     CCNT    SNR  end_us
+starbug  cc_layout_off_norelax__embench_starbug__biquad_cascade_df2T_f32_sos3_n128__biquad_cascade_df2T_f32_sos3_n128_starbug   0   1       TEST PASS  3232    104  -
+starbug  cc_layout_off_norelax__embench_starbug__dct4_512_f32__dct4_512_f32_starbug                                             0   2       TEST FAIL  55186   114  -
+starbug  cc_layout_off_norelax__embench_starbug__fir_f32_taps256_n128__fir_f32_taps256_n128_starbug                             0   9       TEST PASS  126564  129  4
+starbug  cc_layout_off_norelax__embench_starbug__lms_f32_taps256_n128__lms_f32_taps256_n128_starbug                             0   21      TEST PASS  354277  81   11
+starbug  cc_layout_off_norelax__embench_starbug__rfft512_f32__rfft512_f32_starbug                                               0   2       TEST PASS  23708   139  -
+starbug  cc_predict_off_norelax__embench_starbug__biquad_cascade_df2T_f32_sos3_n128__biquad_cascade_df2T_f32_sos3_n128_starbug  0   1       TEST PASS  3115    104  -
+starbug  cc_predict_off_norelax__embench_starbug__dct4_512_f32__dct4_512_f32_starbug                                            0   2       TEST FAIL  54161   114  -
+starbug  cc_predict_off_norelax__embench_starbug__fir_f32_taps256_n128__fir_f32_taps256_n128_starbug                            0   9       TEST PASS  126567  129  4
+starbug  cc_predict_off_norelax__embench_starbug__lms_f32_taps256_n128__lms_f32_taps256_n128_starbug                            0   20      TEST PASS  345841  81   11
+starbug  cc_predict_off_norelax__embench_starbug__rfft512_f32__rfft512_f32_starbug                                              0   2       TEST PASS  23134   139  -

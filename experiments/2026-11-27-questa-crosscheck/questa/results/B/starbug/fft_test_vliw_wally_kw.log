@@ -1,0 +1,69 @@
+Reading pref.tcl
+
+# 2023.2
+
+# vsim -debugDB -voptargs=""+acc"" -c -lib wkdir/starbug_xcheck testbenchopt "+TEST=fft_test_vliw_wally_kw.elf" "+ElfFile=<pkg>/elfs/fft_test_vliw_wally_kw.elf" -fatal 7 -suppress 3829 -do "onbreak {resume}; onerror {quit -f}; run -all; quit -f" 
+# Start time: 23:29:34 on Nov 27,2026
+# //  Questa Sim-64
+# //  Version 2023.2 linux_x86_64 Apr 11 2023
+# //
+# //
+# Loading sv_std.std
+# Loading work.cvw(fast)
+# Loading work.testbench_sv_unit(fast)
+# Loading work.testbench(fast)
+# Loading work.instrTrackerTB(fast)
+# Loading work.instrNameDecTB(fast)
+# Loading work.watchdog(fast)
+# Loading work.loggers(fast)
+# Loading work.tlbcamline(fast)
+# Loading work.pmpadrdec(fast)
+# Loading work.cacheway(fast)
+# Loading work.cacheway(fast__1)
+# ** Note: (vsim-8716) Reusing existing debug database vsim.dbg.
+# onbreak {resume}
+#  Warning: onbreak command for use within macro
+#  onerror {quit -f}
+#  Warning: onerror command for use within macro
+#  run -all
+# KWRAP fft call=1 cycles=15436 instret=12699 sum_cycles=15436 checksum=8a1cfc11
+# output[0] = 49 + -28j
+# output[1] = 153 + -42j
+# output[2] = 232 + -16j
+# output[3] = 484 + 345j
+# output[4] = 131 + 72j
+# output[5] = 15 + 76j
+# output[6] = -135 + -411j
+# output[7] = -42 + -182j
+# output[8] = -480 + 115j
+# output[9] = 348 + 33j
+# output[10] = 61 + -18j
+# output[11] = -57 + 5j
+# output[12] = 228 + -151j
+# output[13] = -163 + -43j
+# output[14] = 372 + 54j
+# output[15] = 55 + -272j
+# output[16] = -39 + 4j
+# output[17] = 57 + 272j
+# output[18] = 374 + -56j
+# output[19] = -164 + 51j
+# output[20] = 229 + 154j
+# output[21] = -59 + 0j
+# output[22] = 57 + 19j
+# output[23] = 348 + -38j
+# output[24] = -490 + -103j
+# output[25] = -42 + 181j
+# output[26] = -131 + 422j
+# output[27] = 9 + -65j
+# output[28] = 108 + -63j
+# output[29] = 467 + -357j
+# output[30] = 218 + 6j
+# output[31] = 143 + 36j
+# Single Elf file tests are not signatured verified.
+# ** Note: $stop    : <pkg>/rtl/B_starbug-verilator/testbench/testbench.sv(453)
+#    Time: 2919500 ns  Iteration: 1  Instance: /testbench
+# Break at <pkg>/rtl/B_starbug-verilator/testbench/testbench.sv line 453
+# Stopped at <pkg>/rtl/B_starbug-verilator/testbench/testbench.sv line 453
+#  quit -f
+# End time: 23:29:52 on Nov 27,2026, Elapsed time: 0:00:18
+# Errors: 0, Warnings: 0

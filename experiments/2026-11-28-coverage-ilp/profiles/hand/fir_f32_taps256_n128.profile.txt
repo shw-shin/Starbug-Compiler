@@ -1,0 +1,24 @@
+=== STARBUG dynamic profile: fir_f32_taps256_n128_vliw_wally.elf ===
+  spike --isa=rv32imafc_zicsr_zmmul_zaamo_zalrsc
+  program output              : SNR=129 | TEST PASS | CCNT = 155141
+  dynamic payload instructions : 362640
+  ... issued inside bundles    : 239430 (66.0%)
+  ... issued scalar            : 123210
+  hint NOPs retired            : 112746
+  bundle executions            : 112746
+  issue cycles (ideal)         : 235956
+  dynamic ILP (issue/cycle)    : 1.537
+  4-lane slot fill             : 53.1%
+  bundle size mix (dynamic)    : {2: 98808, 3: 13938}
+  lane occupancy (dynamic)     : {'lane0': 112746, 'lane1': 112746, 'lane2': 13938}
+  scalar residue by class      : {'load': 99536, 'branch': 14540, 'alu': 3889, 'jump': 2417, 'store': 1705, 'fpu': 939, 'mul': 154, 'pcrel': 15, 'system': 14, 'fpdiv': 1}
+  hottest functions (top 8):
+    function                                    payload  %prog  bundled%    ILP
+    arm_fir_f32                                  353031   97.4      67.8  1.560
+    tohost_exit                                    2235    0.6       0.0  1.000
+    snr_f32                                        1942    0.5       0.0  1.000
+    __mulsf3                                       1372    0.4       0.0  1.000
+    memset                                         1172    0.3       0.0  1.000
+    __addsf3                                        613    0.2       0.0  1.000
+    vprintfmt.constprop.0                           598    0.2       0.0  1.000
+    __umoddi3                                       414    0.1       0.0  1.000

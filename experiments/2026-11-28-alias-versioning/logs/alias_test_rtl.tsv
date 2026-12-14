@@ -1,0 +1,7 @@
+config	elf	rc	wall_s	result	CCNT	SNR	end_us
+starbug	ia4-na__embench_starbug__alias_test__alias_test_starbug	0	73	TEST PASS	-	-	36
+starbug	ia4__embench_starbug__alias_test__alias_test_starbug	0	73	TEST PASS	-	-	36
+starbug	il4-na__embench_starbug__alias_test__alias_test_starbug	0	73	TEST PASS	-	-	36
+starbug	il4__embench_starbug__alias_test__alias_test_starbug	0	73	TEST PASS	-	-	36
+starbug	lie__embench_starbug__alias_test__alias_test_starbug	0	75	TEST FAIL	-	-	37
+starbug	ref__embench_starbug__alias_test__alias_test_starbug	0	70	TEST PASS	-	-	34

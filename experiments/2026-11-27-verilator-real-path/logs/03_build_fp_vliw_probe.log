@@ -1,0 +1,25 @@
+riscv64-unknown-elf-gcc  -O0 -gdwarf-2 -march=rv32imafc_zicsr -mabi=ilp32 -mcmodel=medany -Wall -nostdlib -static -std=gnu17 -ffunction-sections -fdata-sections -fno-tree-loop-distribute-patterns -T../common/test.ld -Wl,-gc-sections fp_vliw_probe_main.c fp_vliw_probe.S ../common/crt.S ../common/syscalls.c -lgcc -o fp_vliw_probe.elf
+../common/syscalls.c:57:18: warning: 'syscall' defined but not used [-Wunused-function]
+   57 | static uintptr_t syscall(uintptr_t which, uint64_t arg0, uint64_t arg1, uint64_t arg2)
+      |                  ^~~~~~~
+In file included from ../common/syscalls.c:9:
+../common/util.h:70:18: warning: 'insn_len' defined but not used [-Wunused-function]
+   70 | static uintptr_t insn_len(uintptr_t pc)
+      |                  ^~~~~~~~
+../common/util.h:64:17: warning: 'lfsr' defined but not used [-Wunused-function]
+   64 | static uint64_t lfsr(uint64_t x)
+      |                 ^~~~
+../common/util.h:44:39: warning: 'barrier' defined but not used [-Wunused-function]
+   44 | static void __attribute__((noinline)) barrier(int ncores)
+      |                                       ^~~~~~~
+../common/util.h:28:12: warning: 'verifyDouble' defined but not used [-Wunused-function]
+   28 | static int verifyDouble(int n, const volatile double* test, const double* verify)
+      |            ^~~~~~~~~~~~
+../common/util.h:12:12: warning: 'verify' defined but not used [-Wunused-function]
+   12 | static int verify(int n, const volatile int* test, const int* verify)
+      |            ^~~~~~
+~/riscv/lib/gcc/riscv64-unknown-elf/14.2.0/../../../../riscv64-unknown-elf/bin/ld: warning: /tmp/ccSnb7Jd.o: requires executable stack (because the .note.GNU-stack section is executable)
+riscv64-unknown-elf-size fp_vliw_probe.elf
+   text	   data	    bss	    dec	    hex	filename
+  11910	     72	    148	  12130	   2f62	fp_vliw_probe.elf
+09f7e23fee3bd81d08894fbac96eddf28cb8305f27a22abb61ac9ddfd51ed681  fp_vliw_probe.elf

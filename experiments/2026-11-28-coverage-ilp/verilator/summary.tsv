@@ -1,0 +1,11 @@
+config	elf	rc	wall_s	result	CCNT	SNR	end_us
+starbug	biquad_cascade_df2T_f32_sos3_n128_starbug	0	1	TEST PASS	3134	104	-
+starbug	biquad_cascade_df2T_f32_sos3_n1_starbug	0	1	TEST PASS	132	105	-
+starbug	dct4_2048_f32_starbug	0	6	TEST PASS	237825	109	3
+starbug	dct4_512_f32_starbug	0	2	TEST FAIL	54972	114	-
+starbug	fir_f32_taps256_n128_starbug	0	8	TEST PASS	126546	129	4
+starbug	fir_f32_taps256_n1_starbug	0	12	TEST PASS	2179	134	6
+starbug	lms_f32_taps256_n128_starbug	0	20	TEST PASS	345839	81	11
+starbug	lms_f32_taps256_n1_starbug	0	20	TEST PASS	4035	138	10
+starbug	rfft2048_f32_starbug	0	3	TEST PASS	89155	136	1
+starbug	rfft512_f32_starbug	0	1	TEST PASS	23775	139	-

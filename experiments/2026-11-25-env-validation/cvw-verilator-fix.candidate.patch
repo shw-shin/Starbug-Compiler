@@ -1,0 +1,37 @@
+--- a/src/cache/cache.sv
++++ b/src/cache/cache.sv
+@@ -76,7 +76,7 @@
+   logic [1:0]                    AdrSelMuxSelTag, AdrSelMuxSelLRU;
+   logic [SETLEN-1:0]             CacheSetData;
+   logic [SETLEN-1:0]             CacheSetTag, CacheSetLRU;
+-  logic [LINELEN-1:0]            LineWriteData, ReadDataLine;
++  logic [LINELEN-1:0]            LineWriteData;
+   logic                          ClearDirty, SetDirty, SetValid, ClearValid;
+   logic [LINELEN-1:0]            ReadDataLineWay [NUMWAYS-1:0];
+   logic [NUMWAYS-1:0]            HitWay, ValidWay;
+--- a/testbench/common/rvvitbwrapper.sv
++++ b/testbench/common/rvvitbwrapper.sv
+@@ -87,17 +87,17 @@
+   assign Minstret       = dut.core.priv.priv.csr.counters.counters.HPMCOUNTER_REGW[2];
+   assign TrapM          = dut.core.TrapM;
+   assign PrivilegeModeW = dut.core.priv.priv.privmode.PrivilegeModeW;
+-  assign GPRAddr        = dut.core.ieu.dp.regf.a3;
+-  assign GPRWen         = dut.core.ieu.dp.regf.we3;
+-  assign GPRValue       = dut.core.ieu.dp.regf.wd3;
++  assign GPRAddr        = dut.core.regfile_widened.a3;
++  assign GPRWen         = dut.core.regfile_widened.we3;
++  assign GPRValue       = dut.core.regfile_widened.wd3;
+   // Change start
+   // assign GPRAddr        = dut.core.rf.regfile_widened.a3;
+   // assign GPRWen         = dut.core.rf.regfile_widened.we3;
+   // assign GPRValue       = dut.core.rf.regfile_widened.wd3;
+   // Change end
+-  assign FPRAddr        = dut.core.fpu.fpu.fregfile.a4;
+-  assign FPRWen         = dut.core.fpu.fpu.fregfile.we4;
+-  assign FPRValue       = dut.core.fpu.fpu.fregfile.wd4;
++  assign FPRAddr        = dut.core.fregfile_widened.wa_0;
++  assign FPRWen         = dut.core.fregfile_widened.we0;
++  assign FPRValue       = dut.core.fregfile_widened.wd_0;
+ 
+   assign CSRArray[0] = dut.core.priv.priv.csr.csrm.MSTATUS_REGW; // 12'h300
+   assign CSRArray[1] = dut.core.priv.priv.csr.csrm.MSTATUSH_REGW; // 12'h310

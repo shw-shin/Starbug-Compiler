@@ -1,0 +1,1873 @@
+<title>Starbug Phases 1–4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical report read and shared by colleagues
+   IDEA a research report's front page: finding as title, key figures, the step chart
+   PICTURE the phase 4 step chart (figure 5), large, beside the key figures
+   COLOUR white ground, near-black ink, the figures' blue #257de0 leading, orange for the hand-scheduled reference
+   TYPE Inter 800 for the title, Inter / Noto Sans KR for text
+   LAYOUT laptop: title across the top, chart left two-thirds, figures column right; phone: title, chart, figures, then the document */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#14161a,#e9ecef);--ink2:light-dark(#5b6168,#a3a9b0);--rule:light-dark(#e3e6ea,#2b3036);--blue:light-dark(#1f6fd1,#5aa2f0);--orange:#f47230;--panel:light-dark(#f5f7f9,#1a1d21);--code:light-dark(#f1f3f5,#1d2125)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink);max-width:62ch;margin:0}
+.meta{color:var(--ink2);font-size:14px;margin:10px 0 0}
+.lang{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-size:14px;padding:8px 14px;border:0;background:transparent;color:var(--ink2);cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:28px;align-items:stretch}
+.chart{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px;display:flex;align-items:center}
+.chart img{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-rows:repeat(4,auto);gap:0;border-top:2px solid var(--ink)}
+.stat{padding:14px 0;border-bottom:1px solid var(--rule)}
+.stat b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.01em;font-weight:800;white-space:nowrap}
+.stat b em{font-style:normal;color:var(--blue)}
+.stat span{color:var(--ink2);font-size:14px}
+.doc{max-width:900px;margin:0 auto}
+.doc h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:56px 0 14px;padding-top:18px;border-top:2px solid var(--ink)}
+.doc h3{font-size:20px;margin:34px 0 10px}
+.doc p,.doc li{max-width:72ch}
+.doc ul,.doc ol{padding-left:1.3em}
+.doc li{margin:4px 0}
+.doc a{color:var(--blue)}
+.doc code,.path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.doc pre{background:var(--code);padding:14px;border-radius:8px;font-size:14px;line-height:1.45}
+.doc pre code{background:none;padding:0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:14.5px;width:100%}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:7px 10px;vertical-align:top}
+td[style*=right],th[style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}
+figure{margin:24px 0 6px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px}
+figure img{width:100%;height:auto;display:block}
+figure+p em,.doc p>em:only-child{color:var(--ink2);font-size:14.5px}
+pre.mermaid{background:light-dark(#fff,#fff);color:#14161a;border:1px solid var(--rule);text-align:center;min-width:560px}
+.foot{color:var(--ink2);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;column-gap:16px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1><span data-lang="en">Starbug: reproduced, then improved</span><span data-lang="ko" lang="ko">Starbug: 재현하고, 개선하다</span></h1>
+        <p class="lede"><span data-lang="en">Every published hardware and compiler number reproduces exactly from the team's pinned sources. Three opt-in compiler changes then take the LLVM back end from 95.6% to 108.9% of the team's hand-scheduled performance, correct on RTL, Spike and Questa.</span><span data-lang="ko" lang="ko">팀이 발표한 하드웨어와 컴파일러 수치가 고정한 소스에서 모두 정확히 재현된다. 이어서 켜야 작동하는 컴파일러 변경 세 개로 LLVM 백엔드가 팀 손 스케줄 성능의 95.6%에서 108.9%가 되고, RTL, Spike, Questa에서 모두 정확하다.</span></p>
+        <p class="meta"><span data-lang="en">Phases 1–4 overview · 2026-11-29 · RTL cycles on the starbug core (Verilator, cross-checked on Questa)</span><span data-lang="ko" lang="ko">1–4단계 개요 · 2026-11-29 · starbug 코어의 RTL 사이클 (Verilator, Questa로 교차 확인)</span></p>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="btn-en" data-set="en" aria-pressed="false">English</button>
+        <button type="button" id="btn-ko" data-set="ko" aria-pressed="true">한국어</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="chart"><img src="figures/fig5_phase4_steps.png" alt="Geomean speedup step by step: baseline 1.402, branch fixpoint 1.416, scalar interleave 1.540, look-ahead 1.596; hand-scheduled 1.465"></div>
+      <div class="stats">
+        <div class="stat"><b>1.402 → <em>1.596</em></b><span data-lang="en">team-method geomean speedup, 5 headline CMSIS-DSP benchmarks (hand: 1.465)</span><span data-lang="ko" lang="ko">팀 방식 기하평균 속도 향상, 대표 CMSIS-DSP 벤치 5개 (손 스케줄: 1.465)</span></div>
+        <div class="stat"><b>0.956 → <em>1.089</em></b><span data-lang="en">LLVM / hand-scheduled; faster than hand on 9 of 10 benchmarks</span><span data-lang="ko" lang="ko">LLVM / 손 스케줄. 벤치 10개 중 9개에서 손보다 빠름</span></div>
+        <div class="stat"><b>30/30 · 5/5 · 40/40</b><span data-lang="en">team tables reproduced to the cycle (scalar and hand, LLVM V2, issue slots)</span><span data-lang="ko" lang="ko">사이클까지 재현한 팀 표 (스칼라·손, LLVM V2, 발행 슬롯)</span></div>
+        <div class="stat"><b>24/24</b><span data-lang="en">final programs identical on Questa and Verilator; Spike = RTL</span><span data-lang="ko" lang="ko">최종 프로그램이 Questa와 Verilator에서 동일, Spike = RTL</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+<article class="doc" lang="en" data-lang="en"><p>Written: 2026-11-29. One document for the whole project, with figures. It is built from the phase summaries, which hold every detail and record:
+- <span class="path"><code>phase1-summary.md</code></span> and <span class="path"><code>phase1-verilator-report.md</code></span>;
+- <span class="path"><code>phase2-summary.md</code></span>;
+- <span class="path"><code>phase3-summary.md</code></span> with <span class="path"><code>phase3-1-differences.md</code></span> and <span class="path"><code>phase3-2-compiler-structure.md</code></span>;
+- <span class="path"><code>phase4-summary.md</code></span>.</p>
+<p>Background on Starbug: <span class="path"><code>starbug-summary.md</code></span>. Figures are made by <span class="path"><code>make_figures.py</code></span> from committed data. Each figure is followed by its numbers as a table.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-starbug-and-the-goal">Starbug and the goal</a></li>
+<li><a href="#2-how-everything-was-measured">How everything was measured</a></li>
+<li><a href="#3-phase-1-the-hardware">Phase 1: the hardware</a></li>
+<li><a href="#4-phase-2-the-compiler-and-the-teams-numbers">Phase 2: the compiler and the team's numbers</a></li>
+<li><a href="#5-phase-3-analysis">Phase 3: analysis</a></li>
+<li><a href="#6-phase-4-improvements">Phase 4: improvements</a></li>
+<li><a href="#7-corrections-made-along-the-way">Corrections made along the way</a></li>
+<li><a href="#8-claims-for-a-report-and-their-limits">Claims for a report, and their limits</a></li>
+<li><a href="#9-open-items-limits-and-alternatives">Open items, limits and alternatives</a></li>
+<li><a href="#10-where-everything-is">Where everything is</a></li>
+</ol>
+<h2 id="1-starbug-and-the-goal">1. Starbug and the goal</h2>
+<p><strong>Starbug</strong> is a hint-based 4-wide VLIW built on the CORE-V Wally RISC-V core by a Rice ECE team.
+- The 16-bit RISC-V HINT <code>c.li x0, N</code> tells the core that the next N instructions (1–4) are independent and may issue together as one bundle.
+- On an ordinary RISC-V core the hint is a no-op, so the binary stays compatible.
+- The hardware checks nothing inside a bundle, so safety is the compiler's job.
+- The team built an LLVM back end (<code>-mcpu=starbug-vliw</code>) with a packetizer, which forms the bundles, and a layout pass, which keeps a bundle from crossing an I-cache line. They reported that it reaches 95.6% of their hand-scheduled code.</p>
+<pre><code>[c.li x0,N  (16-bit hint)] [instr 1] ... [instr N]      N = 1..4; lane 0 = first member
+</code></pre>
+<p><strong>Goal of this work</strong>: reproduce the hardware and the compiler from the team's pinned sources (phases 1–2). Check every claim and find where the cycles go (phase 3). Then improve the compiler where the evidence points (phase 4).</p>
+<div class="scroll"><pre class="mermaid">flowchart LR
+  P1[&quot;Phase 1 · Hardware&lt;br/&gt;RTL builds in Verilator&lt;br/&gt;bundles issue in parallel&lt;br/&gt;hand kernels reproduced&quot;]
+  P2[&quot;Phase 2 · Compiler&lt;br/&gt;LLVM fork built&lt;br/&gt;10 CMSIS-DSP benchmarks&lt;br/&gt;team tables reproduced&quot;]
+  P3[&quot;Phase 3 · Analysis&lt;br/&gt;every claim checked&lt;br/&gt;compiler and hardware read&lt;br/&gt;lms / fir bottlenecks&quot;]
+  P4[&quot;Phase 4 · Improvements&lt;br/&gt;6 candidates&lt;br/&gt;final build beats hand code&lt;br/&gt;verified on RTL, Spike, Questa&quot;]
+  P1 --&gt; P2 --&gt; P3 --&gt; P4
+</pre></div>
+<h2 id="2-how-everything-was-measured">2. How everything was measured</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td><code>rvru/cvw@lm/fp</code> (<code>a3daf96b</code>), <code>starbug</code> and <code>rv32gc</code> configs</td>
+</tr>
+<tr>
+<td>Simulator</td>
+<td>Verilator 5.036 locally, after a 2-file fix that does not change behaviour. Cross-checked on server Questa Sim-64 2023.2 with the team's original RTL in phases 1, 2 and 4: identical down to the cycle and end time every time</td>
+</tr>
+<tr>
+<td>Compiler</td>
+<td><code>leomarek/llvm-project</code> <code>4a1edc71c7c9</code>, built locally; phase 4 changes on a local branch, each behind an option that is off by default</td>
+</tr>
+<tr>
+<td>Benchmarks</td>
+<td>the team's 10 CMSIS-DSP benchmarks (Makefile targets unchanged); the team's 13 integer kernels (<code>bench/run_bench.py</code>); hand-scheduled dp/fir/fft (phase 1)</td>
+</tr>
+<tr>
+<td>Cycles</td>
+<td><code>CCNT</code>/<code>mcycle</code> of the kernel region, one run per ELF (runs are deterministic)</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>CMSIS SNR against the golden output; integer checksums against clang scalar; the team's bundle checker; Spike as a sequential reference</td>
+</tr>
+<tr>
+<td>Speedup ("team method")</td>
+<td>GCC scalar cycles on <code>rv32gc</code> / cycles on <code>starbug</code>, geomean over the team's 5 headline benchmarks (and over all 10)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-phase-1-the-hardware">3. Phase 1: the hardware</h2>
+<p><strong>Question</strong>: does the published RTL run, do bundles really issue in parallel, and do the team's hand-scheduled speedups hold?</p>
+<ul>
+<li><strong>Builds and runs</strong>: the original RTL does not build in Verilator (a duplicate declaration in <code>cache.sv</code>, old register-file paths, lint warnings treated as errors). A 2-file fix on a local branch makes it build. On server Questa the original RTL, the fixed RTL and Verilator give identical results (21 runs, down to cycles and debug lines).</li>
+<li><strong>Bundles issue in parallel</strong> (Figure 2): the same 12 instructions take 12 cycles as scalar code, 7 as bundles with a NOP between them, and 6 as bundles back to back. No NOP is needed.</li>
+<li><strong>Hand-scheduled speedups reproduce</strong> (Figure 1). Warm I-cache: dot product 1.47×, FIR 1.37×, FFT 1.25×, against the team's 1.51 / 1.38 / 1.22. The team does not document its method.</li>
+<li><strong>Hardware facts the compiler depends on</strong>:</li>
+<li>a bundle that crosses a 64-byte I-cache line is silently declined and runs scalar;</li>
+<li>compressed members are allowed;</li>
+<li>branch prediction is off in the <code>starbug</code> config, so the scalar baseline differs between cores;</li>
+<li><code>minstret</code> does not count worker lanes.</li>
+</ul>
+<figure><img alt="Figure 1" src="figures/fig1_phase1_handsched.png" loading="lazy"></figure>
+<p><em>Figure 1. Hand-scheduled integer kernels, speedup over scalar: team report vs reproduced on RTL (warm I-cache).</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th style="text-align: right;">Team report</th>
+<th style="text-align: right;">Reproduced (warm)</th>
+<th style="text-align: right;">Reproduced (cold)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dot product</td>
+<td style="text-align: right;">1.51</td>
+<td style="text-align: right;">1.467</td>
+<td style="text-align: right;">1.15</td>
+</tr>
+<tr>
+<td>FIR</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">1.374</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>FFT</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">1.250</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Figure 2" src="figures/fig2_phase1_bundle_issue.png" loading="lazy"></figure>
+<p><em>Figure 2. Bundle issue probe (1.9): cycles per loop iteration for the same 12 instructions.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th style="text-align: right;">Cycles per iteration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalar</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Bundles, NOP between</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Bundles back to back</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-phase-2-the-compiler-and-the-teams-numbers">4. Phase 2: the compiler and the team's numbers</h2>
+<p><strong>Question</strong>: do the team's published compiler numbers come out of the pinned sources?</p>
+<ul>
+<li>The LLVM fork builds (clang + RISC-V; 25 minutes). The 10 CMSIS-DSP benchmarks build with the team's Makefile targets as GCC scalar, hand-scheduled and LLVM binaries.</li>
+<li><strong>Exact reproduction</strong>:</li>
+<li>GCC scalar and hand-scheduled: 30/30 equal to the team's Questa CSV, down to the cycle;</li>
+<li>LLVM V2 headline table: 5/5;</li>
+<li>LLVM V1 (no layout pass): 10/10;</li>
+<li>the issue-slot table: 40/40.
+  Server Questa = local Verilator on all 80 benchmark runs.</li>
+<li><strong>One condition differs from the document</strong>: the headline LLVM numbers need the layout pass's branch-size prediction <strong>off</strong> (<code>-starbug-vliw-layout-predict-cond-branch=false</code>). The pinned default and the team's text say on, which gives 1.387 instead of 1.402. The user fixed this setting as the <strong>LLVM baseline</strong> for phases 3–4.</li>
+<li>Figure 3: LLVM reaches 0.956 of the hand-scheduled geomean (1.402 vs 1.465). It is behind on lms (0.854) and dct4, and ahead on rfft512.</li>
+</ul>
+<figure><img alt="Figure 3" src="figures/fig3_phase2_headline.png" loading="lazy"></figure>
+<p><em>Figure 3. The team's headline table, reproduced: speedup over GCC scalar on <code>rv32gc</code>.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align: right;">GCC scalar cycles</th>
+<th style="text-align: right;">Hand</th>
+<th style="text-align: right;">LLVM baseline</th>
+<th style="text-align: right;">Hand ×</th>
+<th style="text-align: right;">LLVM ×</th>
+<th style="text-align: right;">LLVM / hand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fir_n128</td>
+<td style="text-align: right;">233,653</td>
+<td style="text-align: right;">121,898</td>
+<td style="text-align: right;">126,546</td>
+<td style="text-align: right;">1.917</td>
+<td style="text-align: right;">1.846</td>
+<td style="text-align: right;">0.963</td>
+</tr>
+<tr>
+<td>biquad_n128</td>
+<td style="text-align: right;">4,635</td>
+<td style="text-align: right;">3,079</td>
+<td style="text-align: right;">3,134</td>
+<td style="text-align: right;">1.505</td>
+<td style="text-align: right;">1.479</td>
+<td style="text-align: right;">0.982</td>
+</tr>
+<tr>
+<td>lms_n128</td>
+<td style="text-align: right;">497,726</td>
+<td style="text-align: right;">295,351</td>
+<td style="text-align: right;">345,839</td>
+<td style="text-align: right;">1.685</td>
+<td style="text-align: right;">1.439</td>
+<td style="text-align: right;">0.854</td>
+</tr>
+<tr>
+<td>dct4_512</td>
+<td style="text-align: right;">64,849</td>
+<td style="text-align: right;">50,903</td>
+<td style="text-align: right;">54,972</td>
+<td style="text-align: right;">1.274</td>
+<td style="text-align: right;">1.180</td>
+<td style="text-align: right;">0.926</td>
+</tr>
+<tr>
+<td>rfft512</td>
+<td style="text-align: right;">27,739</td>
+<td style="text-align: right;">25,422</td>
+<td style="text-align: right;">23,775</td>
+<td style="text-align: right;">1.091</td>
+<td style="text-align: right;">1.167</td>
+<td style="text-align: right;">1.069</td>
+</tr>
+<tr>
+<td><strong>geomean (5)</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>1.465</strong></td>
+<td style="text-align: right;"><strong>1.402</strong></td>
+<td style="text-align: right;"><strong>0.956</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>dct4_512 fails its SNR check (114 dB &lt; 118) in every clang build, also without any Starbug option. It is a known clang issue, not investigated by decision, and it stays the same in every later phase.</p>
+<h2 id="5-phase-3-analysis">5. Phase 3: analysis</h2>
+<p><strong>Question</strong>: which claims hold, how do the compiler and hardware actually work, and where does LLVM lose cycles?</p>
+<ul>
+<li><strong>Every numeric claim checked</strong> (<span class="path"><code>phase3-1-differences.md</code></span>). Almost all reproduce exactly. Several are described wrongly:</li>
+<li>"1.057× size" is the ratio of allocated bytes, not code;</li>
+<li>"16 → 5 straddles" compares a whole ELF with one function.
+  Two tables stay unexplained, and "the unroll knee is 8" could not be tested, because the unroll knob changes no binary.</li>
+<li><strong>Compiler structure</strong> (<span class="path"><code>phase3-2-compiler-structure.md</code></span>):</li>
+<li>the packetizer is greedy, block-local, after register allocation, with no timing model;</li>
+<li>loads never move above stores;</li>
+<li>the layout pass only re-places hints, and its size model misjudges compressed branches.</li>
+<li><strong>Hardware probes (3.4)</strong>: inside a bundle every lane sees the <strong>hint's address</strong> as PC. <code>auipc</code>, jumps and taken branches are wrong in any lane, including lane 0, which the team's contract allows. The compiler never bundles them. The hand-scheduled CMSIS code does, and passes by luck of layout. Dividers work in every lane.</li>
+<li><strong>Bottlenecks (3.3)</strong>: hot loops were copied byte for byte into a test harness and timed on RTL. An in-order model with measured rules came within 1 cycle on 5 of 6 loops. The rules:</li>
+<li>an accepted hint is free;</li>
+<li>load → use and FP → use take 2 cycles;</li>
+<li>a load right after a store waits +1;</li>
+<li>the taken back-edge costs +2.
+  <strong>97% of the lms gap is one loop</strong>, the coefficient update (Figure 4). There LLVM reuses one register per tap and stalls 22 cycles per iteration against hand's 10.</li>
+<li><strong>Validation gaps (3.5)</strong>:</li>
+<li>the 13 integer kernels run correctly on RTL for the first time (1.579× over clang scalar);</li>
+<li>against a clang scalar baseline on the same core, CMSIS gains 1.72× (5), of which about 1.31× is the bundling mechanism itself.</li>
+</ul>
+<figure><img alt="Figure 4" src="figures/fig4_phase3_hot_loops.png" loading="lazy"></figure>
+<p><em>Figure 4. Hot loops timed on RTL (cycles per 8 taps): the lms gap is the update loop.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Loop</th>
+<th style="text-align: right;">Hand</th>
+<th style="text-align: right;">LLVM</th>
+<th style="text-align: right;">Model (hand / LLVM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lms filter</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30 / 29</td>
+</tr>
+<tr>
+<td>lms update</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">38 / 53</td>
+</tr>
+<tr>
+<td>fir</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">28 / 30</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-phase-4-improvements">6. Phase 4: improvements</h2>
+<h3 id="61-candidates-and-where-they-act">6.1 Candidates and where they act</h3>
+<p>The phase 3 evidence gave six candidates. They were done in the order the user chose: 4 → 3 → 1 → 2 → 5 → 6.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Candidate</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Checker: no PC-reading or control-flow instruction in <strong>any</strong> lane</td>
+<td>tooling; hand-scheduled CMSIS: 6 → 36 unsafe bundles, LLVM: 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Layout pass: fixed-point branch sizes</td>
+<td>+1.0% (5)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Latency-aware scheduling (no-code trial)</td>
+<td><strong>no effect</strong>; found that aliasing is the cause</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Alias information before register allocation</td>
+<td><strong>+8.8% (5)</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Why the unroll knobs do nothing</td>
+<td>dead code; with the fix the knee is 4, not 8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Several accumulators</td>
+<td>+1.1%; led to the packetizer look-ahead, <strong>+3.6%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><pre class="mermaid">flowchart TB
+  SRC[&quot;C source (CMSIS-DSP, integer kernels)&quot;] --&gt; IR[&quot;LLVM IR optimisations&quot;]
+  IR --&gt; LV[&quot;Loop vectorizer&lt;br/&gt;&lt;b&gt;C2&lt;/b&gt;: scalar interleave + runtime overlap check&lt;br/&gt;(no-alias copy of the loop)&quot;]
+  LV --&gt; LU[&quot;Loop unroller&lt;br/&gt;&lt;b&gt;C5&lt;/b&gt;: honour the Starbug unroll factor&quot;]
+  LU --&gt; MS[&quot;Pre-RA machine scheduler&lt;br/&gt;(C1 trial: borrowed models change nothing)&quot;]
+  MS --&gt; RA[&quot;Register allocation&quot;]
+  RA --&gt; PK[&quot;Starbug packetizer (forms bundles)&lt;br/&gt;&lt;b&gt;C6&lt;/b&gt;: look-ahead 64 → 4&lt;br/&gt;(team no-alias options act here: too late)&quot;]
+  PK --&gt; LY[&quot;Starbug layout pass (hint placement)&lt;br/&gt;&lt;b&gt;C3&lt;/b&gt;: fixed-point branch sizes&quot;]
+  LY --&gt; AS[&quot;Assembler / linker&lt;br/&gt;(linker relaxation: still open)&quot;]
+  AS --&gt; CK[&quot;Bundle checker&lt;br/&gt;&lt;b&gt;C4&lt;/b&gt;: PC / control flow in any lane&quot;]
+  CK --&gt; RUN[&quot;RTL (Verilator) · Spike · Questa&quot;]
+</pre></div>
+<h3 id="62-what-each-candidate-found">6.2 What each candidate found</h3>
+<ul>
+<li><strong>C4, checker rule</strong>: tooling only, no binary changes. It makes the checker match the hardware measured in 3.4.</li>
+<li><strong>C3, fixed-point branch sizes</strong>:</li>
+<li>The layout pass now sizes each compressible branch from its real distance, as the assembler does.</li>
+<li>Its predicted hint offsets match the object files in every function; before, 10 of 29 per benchmark were wrong.</li>
+<li>fir and lms lose all their kernel line-crossings, and fir_n128 is −3.2%.</li>
+<li>It beats both settings of the predict option, so that choice no longer matters.</li>
+<li><strong>C1, latency (negative)</strong>: four borrowed scheduling models (<code>-mtune</code>) leave the lms update loop unchanged and lower the 10-benchmark geomean. A copy of the source with <code>restrict</code> removes the stalls with no scheduling model at all: lms_n128 −21.3%. So the cause is aliasing (<code>pState</code> and <code>pCoeffs</code> may overlap in C), not latency.</li>
+<li><strong>C2, alias information</strong> (the largest gain):</li>
+<li>LLVM's loop vectorizer can already version a loop behind a run-time overlap check, but it never ran on Starbug. With no vector registers, the interleave factor is 1, so it exits silently. Upstream also refuses scalar interleaving that needs checks.</li>
+<li>An option (<code>-starbug-vliw-scalar-interleave=4</code>) and a TTI hook (default off for every target) enable it.</li>
+<li>The checked copy carries no-alias metadata, so the existing pre-RA scheduler can pipeline the loop.</li>
+<li>lms_n128 −24.8%. A new overlap test (485 cases, including <code>arm_lms_f32</code> with overlapping arrays) passes, and a false-<code>restrict</code> control fails.</li>
+<li><strong>C5, unroll knobs</strong>:</li>
+<li>The target sets an unroll count, but <code>computeUnrollCount()</code> resets it before choosing, and the run-time count is set only where it is never read.</li>
+<li>With an option that honours the count (Figure 8), the integer-kernel knee is <strong>4</strong>, not the team's 8.</li>
+<li>CMSIS is unaffected: its loops have run-time trip counts, which the team excludes on purpose.</li>
+<li><strong>C6, accumulators and look-ahead</strong>:</li>
+<li>After C2 the filter loops already have two accumulators, enough for the 2-cycle FP latency.</li>
+<li>The loop model showed 12–14 load → use stalls per iteration. The team's packetizer looks 64 instructions ahead and pulls each FMA next to its load.</li>
+<li>Look-ahead 4 removes most of them (Figure 9): 50 → 38 model cycles per 16 taps on fir, against a memory floor of 34.</li>
+</ul>
+<h3 id="63-results">6.3 Results</h3>
+<p>The final build is the LLVM baseline + branch fixpoint + scalar interleave 4 + look-ahead 4 (user decision). Every intermediate step is identical to the next step's build with that option off, so the steps add up exactly (Figure 5).</p>
+<figure><img alt="Figure 5" src="figures/fig5_phase4_steps.png" loading="lazy"></figure>
+<p><em>Figure 5. Geomean speedup (team method) step by step, against hand scheduling.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Build</th>
+<th style="text-align: right;">5 benchmarks</th>
+<th style="text-align: right;">10 benchmarks</th>
+<th style="text-align: right;">LLVM / hand (5)</th>
+<th style="text-align: right;">LLVM / hand (10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLVM baseline (phase 2)</td>
+<td style="text-align: right;">1.402</td>
+<td style="text-align: right;">1.366</td>
+<td style="text-align: right;">0.956</td>
+<td style="text-align: right;">0.974</td>
+</tr>
+<tr>
+<td>+ branch fixpoint (C3)</td>
+<td style="text-align: right;">1.416</td>
+<td style="text-align: right;">1.376</td>
+<td style="text-align: right;">0.966</td>
+<td style="text-align: right;">0.980</td>
+</tr>
+<tr>
+<td>+ scalar interleave 4 (C2)</td>
+<td style="text-align: right;">1.540</td>
+<td style="text-align: right;">1.534</td>
+<td style="text-align: right;">1.051</td>
+<td style="text-align: right;">1.093</td>
+</tr>
+<tr>
+<td>+ look-ahead 4 (C6) = <strong>final</strong></td>
+<td style="text-align: right;"><strong>1.596</strong></td>
+<td style="text-align: right;"><strong>1.585</strong></td>
+<td style="text-align: right;"><strong>1.089</strong></td>
+<td style="text-align: right;"><strong>1.129</strong></td>
+</tr>
+<tr>
+<td>hand-scheduled</td>
+<td style="text-align: right;">1.465</td>
+<td style="text-align: right;">1.404</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Figure 6" src="figures/fig6_phase4_vs_hand.png" loading="lazy"></figure>
+<p><em>Figure 6. Per benchmark: hand-scheduled cycles / LLVM cycles, phase 2 baseline vs final. LLVM is now faster on 9 of 10.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align: right;">Hand</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Final</th>
+<th style="text-align: right;">Hand / baseline</th>
+<th style="text-align: right;">Hand / final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lms_n1</td>
+<td style="text-align: right;">3,619</td>
+<td style="text-align: right;">4,035</td>
+<td style="text-align: right;">2,637</td>
+<td style="text-align: right;">0.897</td>
+<td style="text-align: right;">1.372</td>
+</tr>
+<tr>
+<td>fir_n1</td>
+<td style="text-align: right;">2,123</td>
+<td style="text-align: right;">2,179</td>
+<td style="text-align: right;">1,625</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">1.306</td>
+</tr>
+<tr>
+<td>lms_n128</td>
+<td style="text-align: right;">295,351</td>
+<td style="text-align: right;">345,839</td>
+<td style="text-align: right;">231,411</td>
+<td style="text-align: right;">0.854</td>
+<td style="text-align: right;">1.276</td>
+</tr>
+<tr>
+<td>rfft2048</td>
+<td style="text-align: right;">98,300</td>
+<td style="text-align: right;">89,155</td>
+<td style="text-align: right;">85,159</td>
+<td style="text-align: right;">1.103</td>
+<td style="text-align: right;">1.154</td>
+</tr>
+<tr>
+<td>fir_n128</td>
+<td style="text-align: right;">121,898</td>
+<td style="text-align: right;">126,546</td>
+<td style="text-align: right;">107,831</td>
+<td style="text-align: right;">0.963</td>
+<td style="text-align: right;">1.130</td>
+</tr>
+<tr>
+<td>rfft512</td>
+<td style="text-align: right;">25,422</td>
+<td style="text-align: right;">23,775</td>
+<td style="text-align: right;">23,713</td>
+<td style="text-align: right;">1.069</td>
+<td style="text-align: right;">1.072</td>
+</tr>
+<tr>
+<td>dct4_2048</td>
+<td style="text-align: right;">228,987</td>
+<td style="text-align: right;">237,825</td>
+<td style="text-align: right;">221,788</td>
+<td style="text-align: right;">0.963</td>
+<td style="text-align: right;">1.032</td>
+</tr>
+<tr>
+<td>biquad_n1</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">1.030</td>
+<td style="text-align: right;">1.030</td>
+</tr>
+<tr>
+<td>biquad_n128</td>
+<td style="text-align: right;">3,079</td>
+<td style="text-align: right;">3,134</td>
+<td style="text-align: right;">3,038</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">1.013</td>
+</tr>
+<tr>
+<td>dct4_512</td>
+<td style="text-align: right;">50,903</td>
+<td style="text-align: right;">54,972</td>
+<td style="text-align: right;">52,011</td>
+<td style="text-align: right;">0.926</td>
+<td style="text-align: right;">0.979</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Figure 7" src="figures/fig7_phase4_lms_fir.png" loading="lazy"></figure>
+<p><em>Figure 7. The two kernels analysed in phase 3, step by step (RTL cycles).</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th style="text-align: right;">lms_n128</th>
+<th style="text-align: right;">fir_n128</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td style="text-align: right;">345,839</td>
+<td style="text-align: right;">126,546</td>
+</tr>
+<tr>
+<td>+ branch fixpoint</td>
+<td style="text-align: right;">345,840</td>
+<td style="text-align: right;">122,480</td>
+</tr>
+<tr>
+<td>+ scalar interleave 4</td>
+<td style="text-align: right;">259,940</td>
+<td style="text-align: right;">112,072</td>
+</tr>
+<tr>
+<td>+ look-ahead 4 (final)</td>
+<td style="text-align: right;">231,411</td>
+<td style="text-align: right;">107,831</td>
+</tr>
+<tr>
+<td>hand-scheduled</td>
+<td style="text-align: right;">295,351</td>
+<td style="text-align: right;">121,898</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Figure 8" src="figures/fig8_phase4_unroll_knee.png" loading="lazy"></figure>
+<p><em>Figure 8. Integer kernels with the unroll factor honoured (C5): the knee is 4.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Unroll factor</th>
+<th style="text-align: right;">(ref)</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13 kernels</td>
+<td style="text-align: right;">1.577</td>
+<td style="text-align: right;">1.138</td>
+<td style="text-align: right;">1.361</td>
+<td style="text-align: right;"><strong>1.624</strong></td>
+<td style="text-align: right;">1.529</td>
+<td style="text-align: right;">1.267</td>
+<td style="text-align: right;">0.887</td>
+</tr>
+<tr>
+<td>team's sweep set (4)</td>
+<td style="text-align: right;">1.696</td>
+<td style="text-align: right;">1.257</td>
+<td style="text-align: right;">1.650</td>
+<td style="text-align: right;"><strong>1.715</strong></td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">1.498</td>
+<td style="text-align: right;">0.818</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Figure 9" src="figures/fig9_phase4_lookahead.png" loading="lazy"></figure>
+<p><em>Figure 9. Packetizer look-ahead vs loop-model cycles per 16 taps (4 accumulators).</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Look-ahead</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+<th style="text-align: right;">64 (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fir filter loop</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><strong>38</strong></td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>lms filter loop</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;"><strong>41</strong></td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">49</td>
+</tr>
+</tbody>
+</table></div>
+<p>On RTL: look-ahead 4 gives CMSIS 1.540 → 1.596 (5) and integer kernels 1.577 → 1.634.</p>
+<figure><img alt="Figure 10" src="figures/fig10_phase4_integer.png" loading="lazy"></figure>
+<p><em>Figure 10. The 13 integer kernels, speedup over clang scalar: baseline vs final (geomean 1.579 → 1.634).</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Final</th>
+<th>Kernel</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bitops</td>
+<td style="text-align: right;">2.685</td>
+<td style="text-align: right;">2.820</td>
+<td>crc32</td>
+<td style="text-align: right;">1.504</td>
+<td style="text-align: right;">1.499</td>
+</tr>
+<tr>
+<td>sad</td>
+<td style="text-align: right;">2.470</td>
+<td style="text-align: right;">2.706</td>
+<td>fir</td>
+<td style="text-align: right;">1.425</td>
+<td style="text-align: right;">1.460</td>
+</tr>
+<tr>
+<td>sort</td>
+<td style="text-align: right;">2.285</td>
+<td style="text-align: right;">2.285</td>
+<td>aes_sbox</td>
+<td style="text-align: right;">1.093</td>
+<td style="text-align: right;">1.326</td>
+</tr>
+<tr>
+<td>iir</td>
+<td style="text-align: right;">2.125</td>
+<td style="text-align: right;">2.106</td>
+<td>matmul</td>
+<td style="text-align: right;">1.173</td>
+<td style="text-align: right;">1.195</td>
+</tr>
+<tr>
+<td>dot_product</td>
+<td style="text-align: right;">1.910</td>
+<td style="text-align: right;">1.956</td>
+<td>strops</td>
+<td style="text-align: right;">1.182</td>
+<td style="text-align: right;">1.184</td>
+</tr>
+<tr>
+<td>saxpy</td>
+<td style="text-align: right;">1.737</td>
+<td style="text-align: right;">1.817</td>
+<td>conv2d</td>
+<td style="text-align: right;">1.050</td>
+<td style="text-align: right;">1.084</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td>binsearch</td>
+<td style="text-align: right;">1.040</td>
+<td style="text-align: right;">1.022</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="64-correctness-of-the-final-build">6.4 Correctness of the final build</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All phase 4 options off</td>
+<td>byte-identical to the pinned compiler (CMSIS 10/10, integer 13/13)</td>
+</tr>
+<tr>
+<td>Bundle checker (C4 rule)</td>
+<td>0 unsafe bundles in all 24 final programs</td>
+</tr>
+<tr>
+<td>RTL</td>
+<td>CMSIS: 9 PASS + the known dct4_512 failure; integer checksums 13/13; overlap test 485/485</td>
+</tr>
+<tr>
+<td>Spike (sequential) = RTL</td>
+<td>24/24: every bundle formed gives the sequential result</td>
+</tr>
+<tr>
+<td>Server Questa = Verilator</td>
+<td>24/24, down to the end time</td>
+</tr>
+<tr>
+<td>Code size</td>
+<td>CMSIS kernel functions +44% (the versioned loops); whole <code>.text</code> +12.5%, about the team's own hand-scheduled growth</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-corrections-made-along-the-way">7. Corrections made along the way</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Earlier statement</th>
+<th>Correction</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The hint costs a cycle" (1.9)</td>
+<td>An accepted hint is free. The 6 cycles included the taken-branch penalty</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>Contract: PC-reading/control flow allowed in lane 0</td>
+<td>Not allowed in any lane; checker and contract fixed</td>
+<td>3.4, 4</td>
+</tr>
+<tr>
+<td>The lms stalls need a latency model</td>
+<td>Aliasing is the root cause; alias information before register allocation removes them</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Alias information "in the packetizer"</td>
+<td>Too late after register allocation (−0.1%)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Unroll knobs change nothing (cause unknown); team's knee 8</td>
+<td>Dead code; with the fix the knee is 4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>fir is bound by one FMA chain</td>
+<td>After C2 there are two; the limit was packetizer load → use stalls</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-claims-for-a-report-and-their-limits">8. Claims for a report, and their limits</h2>
+<p>Claims (RTL cycles on the <code>starbug</code> core, cross-checked on Questa):
+1. The team's published hardware and compiler numbers reproduce exactly from the pinned sources: 30/30, 5/5, 10/10, 40/40. One option default is misdocumented.
+2. With three compiler changes, all opt-in, the LLVM back end goes from 95.6% to 108.9% of the team's hand-scheduled performance (team-method geomean 1.402 → 1.596 on 5; 1.366 → 1.585 on 10). It is faster on 9 of 10 benchmarks.
+3. The largest gain (+8.8%) comes from letting LLVM's existing runtime alias check run on a core without vector registers, not from a latency model.
+4. The packetizer's 64-instruction look-ahead causes load → use stalls. Limiting it to 4 gives +3.6% (CMSIS) and +3.5% (integer).
+5. All final programs are correct on RTL, Spike and Questa. With the options off, the output is byte-identical to the pinned compiler.</p>
+<p>Limits:
+- <strong>Options chosen on the evaluation set</strong>: N = 4 and look-ahead 4 come from runs on the same benchmarks. The integer kernels are only a partial hold-out.
+- <strong>FP rounding</strong>: split sums change three SNR values; <code>-ffast-math</code> in the team's Makefile allows this, and all stay above threshold.
+- <strong>Code size</strong>: CMSIS kernel code grows 44%.
+- <strong>One configuration</strong>: branch prediction off, 64-byte line, one memory operation per bundle. The team-method numerator is GCC on another core; same-core and clang-scalar ratios are in <span class="path"><code>phase4-summary.md</code></span> §6.
+- <strong>The hand-scheduled reference breaks the any-lane PC rule</strong> in 36 bundles; "faster than hand" compares with code that the stricter checker rejects.
+- <strong>dct4_512</strong> fails SNR in every clang build (known, not a phase 4 effect).
+- <strong>Far from the limit</strong> (upper-bound analysis, 2026-12-07, <code>experiments/2026-12-07-upper-bound/</code>): the same instructions ideally scheduled would give 2.460 (5), only the essential work 3.189; the final build gets 41% / 27% of that gain. Scheduling is the largest loss (31% of its cycles); the single memory port sets the ideal limit.</p>
+<h2 id="9-open-items-limits-and-alternatives">9. Open items, limits and alternatives</h2>
+<p>No further improvement work is planned (2026-12-07). The limits that remain, each with an alternative and a model estimate (no new runs; details in <span class="path"><code>../limits-and-alternatives.md</code></span>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Alternative</th>
+<th>Estimate (team-method geomean, 5; final = 1.596)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No overlap across loop iterations (31% of cycles)</td>
+<td>Modulo scheduling / latency-aware packetizer</td>
+<td>ceiling 2.460 (bound (a))</td>
+</tr>
+<tr>
+<td>In-place calls fail the overlap check (dct4)</td>
+<td>Accept source = destination</td>
+<td>1.646 (dct4 −13…−14%, optimistic)</td>
+</tr>
+<tr>
+<td>biquad stages run one after another</td>
+<td>Interleave the stages</td>
+<td>biquad_n128 up to −35%</td>
+</tr>
+<tr>
+<td>One memory operation per bundle (hardware)</td>
+<td>Second load/store port + compiler support</td>
+<td>ceiling 3.189 → 5.223 (bound (b))</td>
+</tr>
+<tr>
+<td>Branch prediction off in <code>starbug</code> (hardware config)</td>
+<td>Enable the predictor</td>
+<td>1.650 (perfect prediction)</td>
+</tr>
+<tr>
+<td>D$ misses (dct4_2048 23% of cycles)</td>
+<td>Larger D$ / prefetch</td>
+<td>1.697 (no misses)</td>
+</tr>
+<tr>
+<td>Line-crossing bundles after relaxation</td>
+<td>Layout after linking</td>
+<td>1.610</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other open items:</p>
+<ul>
+<li>A latency-aware packetizer, to do per loop what the global look-ahead does now.</li>
+<li>Linker relaxation: 41 line-crossing bundles remain in dct4_2048 and rfft512.</li>
+<li>Why the vectorizer's cost model skips dct4/rfft loops that forced interleaving speeds up by 5–8%.</li>
+<li><code>opt</code> aborts in the fork (the team's pass and option <code>starbug-vliw-bundle-layout</code> are registered twice).</li>
+<li>dct4_512 SNR (clang); traps inside a bundle (untested).</li>
+<li>From the upper-bound analysis: overlap across iterations in FFT loops; overlap check that accepts source = destination; interleaved biquad stages.</li>
+</ul>
+<h2 id="10-where-everything-is">10. Where everything is</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limits and alternatives</td>
+<td><span class="path"><code>../limits-and-alternatives.md</code></span></td>
+</tr>
+<tr>
+<td>Plan and status per task</td>
+<td><span class="path"><code>plan.md</code></span></td>
+</tr>
+<tr>
+<td>Phase summaries</td>
+<td><span class="path"><code>phase1-summary.md</code></span>, <span class="path"><code>phase2-summary.md</code></span>, <span class="path"><code>phase3-summary.md</code></span>, <span class="path"><code>phase4-summary.md</code></span></td>
+</tr>
+<tr>
+<td>Experiment records</td>
+<td><code>experiments/&lt;date&gt;-&lt;topic&gt;/</code> (README, tools, logs)</td>
+</tr>
+<tr>
+<td>Hardware fix</td>
+<td><code>hw/cvw</code> branch <code>starbug-verilator</code>, <code>patches/cvw/</code></td>
+</tr>
+<tr>
+<td>Compiler changes</td>
+<td><code>compiler/llvm-project</code> and <code>compiler/starbug-llvm</code>, branch <code>starbug-phase4</code>; <code>patches/llvm-project/0001–0003</code>, <code>patches/starbug-llvm/0001</code></td>
+</tr>
+<tr>
+<td>Figures</td>
+<td><code>notes/report/figures/</code>, regenerate with <code>python3 notes/report/make_figures.py</code></td>
+</tr>
+</tbody>
+</table></div></article>
+<article class="doc" lang="ko" data-lang="ko"><p>작성: 2026-11-29. 프로젝트 전체를 그림과 함께 한 문서로 정리했다. 단계별 정리 문서를 바탕으로 했고, 모든 세부와 기록은 그 문서들에 있다.
+- <span class="path"><code>phase1-summary.ko.md</code></span>, <span class="path"><code>phase1-verilator-report.ko.md</code></span>
+- <span class="path"><code>phase2-summary.ko.md</code></span>
+- <span class="path"><code>phase3-summary.ko.md</code></span>, <span class="path"><code>phase3-1-differences.ko.md</code></span>, <span class="path"><code>phase3-2-compiler-structure.ko.md</code></span>
+- <span class="path"><code>phase4-summary.ko.md</code></span></p>
+<p>Starbug 배경: <span class="path"><code>starbug-summary.ko.md</code></span>. 그림은 <span class="path"><code>make_figures.py</code></span>가 커밋된 데이터로 만든다. 그림마다 바로 아래에 같은 수치를 표로 둔다. 그림 안의 글자는 영어다(글꼴 제약).</p>
+<h2 id="차례">차례</h2>
+<ol>
+<li><a href="#1-starbug와-목표">Starbug와 목표</a></li>
+<li><a href="#2-측정-방법">측정 방법</a></li>
+<li><a href="#3-1단계-하드웨어">1단계: 하드웨어</a></li>
+<li><a href="#4-2단계-컴파일러와-팀-수치">2단계: 컴파일러와 팀 수치</a></li>
+<li><a href="#5-3단계-분석">3단계: 분석</a></li>
+<li><a href="#6-4단계-개선">4단계: 개선</a></li>
+<li><a href="#7-진행-중에-고친-서술">진행 중에 고친 서술</a></li>
+<li><a href="#8-보고서용-주장과-그-한계">보고서용 주장과 그 한계</a></li>
+<li><a href="#9-남은-과제-한계와-대안">남은 과제, 한계와 대안</a></li>
+<li><a href="#10-자료-위치">자료 위치</a></li>
+</ol>
+<h2 id="1-starbug와-목표">1. Starbug와 목표</h2>
+<p><strong>Starbug</strong>는 Rice ECE 팀이 CORE-V Wally RISC-V 코어 위에 만든 힌트 기반 4-wide VLIW다.
+- 16비트 RISC-V HINT <code>c.li x0, N</code>은 뒤따르는 N개(1–4) 명령이 서로 독립이라 한 번들로 함께 발행해도 된다고 코어에 알린다.
+- 일반 RISC-V 코어에서는 이 힌트가 아무 일도 하지 않으므로 바이너리 호환이 유지된다.
+- 하드웨어는 번들 안을 전혀 검사하지 않으므로, 안전은 컴파일러의 몫이다.
+- 팀은 LLVM 백엔드(<code>-mcpu=starbug-vliw</code>)를 만들었다. 번들을 짜는 packetizer와, 번들이 I-cache 라인을 넘지 않게 하는 layout pass가 들어 있다. 팀은 이것이 손 스케줄 코드의 95.6%에 이른다고 보고했다.</p>
+<pre><code>[c.li x0,N  (16비트 힌트)] [명령 1] ... [명령 N]      N = 1..4, lane 0 = 첫 멤버
+</code></pre>
+<p><strong>이 작업의 목표</strong>: 팀이 고정한 소스로 하드웨어와 컴파일러를 재현한다(1–2단계). 모든 주장을 확인하고 사이클이 어디로 가는지 찾는다(3단계). 그다음 근거가 가리키는 곳에서 컴파일러를 개선한다(4단계).</p>
+<div class="scroll"><pre class="mermaid">flowchart LR
+  P1[&quot;1단계 · 하드웨어&lt;br/&gt;RTL이 Verilator에서 빌드됨&lt;br/&gt;번들이 병렬로 발행됨&lt;br/&gt;손 스케줄 커널 재현&quot;]
+  P2[&quot;2단계 · 컴파일러&lt;br/&gt;LLVM fork 빌드&lt;br/&gt;CMSIS-DSP 벤치 10개&lt;br/&gt;팀 표 재현&quot;]
+  P3[&quot;3단계 · 분석&lt;br/&gt;모든 주장 확인&lt;br/&gt;컴파일러와 하드웨어 분석&lt;br/&gt;lms / fir 병목&quot;]
+  P4[&quot;4단계 · 개선&lt;br/&gt;후보 6개&lt;br/&gt;최종 빌드가 손 스케줄을 넘음&lt;br/&gt;RTL, Spike, Questa로 검증&quot;]
+  P1 --&gt; P2 --&gt; P3 --&gt; P4
+</pre></div>
+<h2 id="2-측정-방법">2. 측정 방법</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>선택</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>하드웨어</td>
+<td><code>rvru/cvw@lm/fp</code> (<code>a3daf96b</code>), <code>starbug</code>와 <code>rv32gc</code> 설정</td>
+</tr>
+<tr>
+<td>시뮬레이터</td>
+<td>로컬 Verilator 5.036 (동작을 바꾸지 않는 파일 2개 수정 후). 1, 2, 4단계에서 서버 Questa Sim-64 2023.2와 팀 원본 RTL로 교차 확인했고, 매번 사이클과 종료 시각까지 같았다</td>
+</tr>
+<tr>
+<td>컴파일러</td>
+<td><code>leomarek/llvm-project</code> <code>4a1edc71c7c9</code>를 로컬에서 빌드. 4단계 변경은 로컬 브랜치에 있고, 모두 기본값이 꺼진 옵션 뒤에 있다</td>
+</tr>
+<tr>
+<td>벤치마크</td>
+<td>팀의 CMSIS-DSP 벤치 10개 (Makefile 대상 그대로), 팀의 정수 커널 13개 (<code>bench/run_bench.py</code>), 손 스케줄 dp/fir/fft (1단계)</td>
+</tr>
+<tr>
+<td>사이클</td>
+<td>커널 구간의 <code>CCNT</code>/<code>mcycle</code>, ELF마다 한 번 실행 (실행은 결정적)</td>
+</tr>
+<tr>
+<td>정확성</td>
+<td>CMSIS는 정답 출력과의 SNR, 정수 커널은 clang 스칼라와의 체크섬, 팀의 번들 검사기, 순차 기준으로 Spike</td>
+</tr>
+<tr>
+<td>속도 향상 ("팀 방식")</td>
+<td><code>rv32gc</code>의 GCC 스칼라 사이클 / <code>starbug</code> 사이클. 팀의 대표 벤치 5개(그리고 10개 전체)의 기하평균</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-1단계-하드웨어">3. 1단계: 하드웨어</h2>
+<p><strong>질문</strong>: 공개된 RTL이 실행되는가, 번들이 정말 병렬로 발행되는가, 팀의 손 스케줄 속도 향상이 성립하는가?</p>
+<ul>
+<li><strong>빌드와 실행</strong>: 원본 RTL은 Verilator에서 빌드되지 않는다(<code>cache.sv</code>의 중복 선언, 옛 레지스터 파일 경로, 오류로 취급되는 lint 경고). 로컬 브랜치의 파일 2개 수정으로 빌드된다. 서버 Questa에서 원본 RTL, 수정 RTL, Verilator의 결과가 같다(21회, 사이클과 디버그 줄까지).</li>
+<li><strong>번들은 병렬로 발행된다</strong> (그림 2): 같은 명령 12개가 스칼라로는 12사이클, 사이에 NOP을 둔 번들로는 7사이클, 번들을 붙여 두면 6사이클이다. NOP은 필요 없다.</li>
+<li><strong>손 스케줄 속도 향상이 재현된다</strong> (그림 1). I-cache가 데워진 상태에서 dot product 1.47배, FIR 1.37배, FFT 1.25배로, 팀의 1.51 / 1.38 / 1.22와 맞는다. 팀은 측정 방법을 적어 두지 않았다.</li>
+<li><strong>컴파일러가 기대는 하드웨어 사실</strong>:</li>
+<li>64바이트 I-cache 라인을 넘는 번들은 아무 표시 없이 거부되어 스칼라로 실행된다.</li>
+<li>압축 명령도 멤버가 될 수 있다.</li>
+<li><code>starbug</code> 설정에서는 분기 예측이 꺼져 있어, 코어마다 스칼라 기준이 다르다.</li>
+<li><code>minstret</code>은 worker lane을 세지 않는다.</li>
+</ul>
+<figure><img alt="그림 1" src="figures/fig1_phase1_handsched.png" loading="lazy"></figure>
+<p><em>그림 1. 손 스케줄 정수 커널의 스칼라 대비 속도 향상: 팀 보고 대 RTL 재현 (I-cache 데워진 상태).</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>커널</th>
+<th style="text-align: right;">팀 보고</th>
+<th style="text-align: right;">재현 (warm)</th>
+<th style="text-align: right;">재현 (cold)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dot product</td>
+<td style="text-align: right;">1.51</td>
+<td style="text-align: right;">1.467</td>
+<td style="text-align: right;">1.15</td>
+</tr>
+<tr>
+<td>FIR</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">1.374</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>FFT</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">1.250</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="그림 2" src="figures/fig2_phase1_bundle_issue.png" loading="lazy"></figure>
+<p><em>그림 2. 번들 발행 probe (1.9): 같은 명령 12개의 루프 반복당 사이클.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>코드</th>
+<th style="text-align: right;">반복당 사이클</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스칼라</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>번들, 사이에 NOP</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>번들, 연속</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-2단계-컴파일러와-팀-수치">4. 2단계: 컴파일러와 팀 수치</h2>
+<p><strong>질문</strong>: 팀이 발표한 컴파일러 수치가 고정한 소스에서 나오는가?</p>
+<ul>
+<li>LLVM fork가 빌드된다(clang + RISC-V, 25분). CMSIS-DSP 벤치 10개를 팀 Makefile 대상으로 GCC 스칼라, 손 스케줄, LLVM 바이너리로 빌드한다.</li>
+<li><strong>정확한 재현</strong>:</li>
+<li>GCC 스칼라와 손 스케줄: 팀의 Questa CSV와 30/30이 사이클까지 같다.</li>
+<li>LLVM V2 대표 표: 5/5</li>
+<li>LLVM V1 (layout pass 없음): 10/10</li>
+<li>발행 슬롯 표: 40/40
+  서버 Questa = 로컬 Verilator, 벤치 실행 80회 모두.</li>
+<li><strong>문서와 다른 조건 하나</strong>: 대표 LLVM 수치는 layout pass의 분기 크기 예측을 <strong>꺼야</strong> 나온다(<code>-starbug-vliw-layout-predict-cond-branch=false</code>). 고정 커밋의 기본값과 팀 문서는 켜져 있다고 하고, 그러면 1.402 대신 1.387이 나온다. 사용자가 이 설정을 3–4단계의 <strong>LLVM 기준선</strong>으로 정했다.</li>
+<li>그림 3: LLVM은 손 스케줄 기하평균의 0.956에 이른다(1.402 대 1.465). lms(0.854)와 dct4에서 뒤지고, rfft512에서는 앞선다.</li>
+</ul>
+<figure><img alt="그림 3" src="figures/fig3_phase2_headline.png" loading="lazy"></figure>
+<p><em>그림 3. 팀의 대표 표 재현: <code>rv32gc</code>의 GCC 스칼라 대비 속도 향상.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>벤치</th>
+<th style="text-align: right;">GCC 스칼라 사이클</th>
+<th style="text-align: right;">손</th>
+<th style="text-align: right;">LLVM 기준선</th>
+<th style="text-align: right;">손 ×</th>
+<th style="text-align: right;">LLVM ×</th>
+<th style="text-align: right;">LLVM / 손</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fir_n128</td>
+<td style="text-align: right;">233,653</td>
+<td style="text-align: right;">121,898</td>
+<td style="text-align: right;">126,546</td>
+<td style="text-align: right;">1.917</td>
+<td style="text-align: right;">1.846</td>
+<td style="text-align: right;">0.963</td>
+</tr>
+<tr>
+<td>biquad_n128</td>
+<td style="text-align: right;">4,635</td>
+<td style="text-align: right;">3,079</td>
+<td style="text-align: right;">3,134</td>
+<td style="text-align: right;">1.505</td>
+<td style="text-align: right;">1.479</td>
+<td style="text-align: right;">0.982</td>
+</tr>
+<tr>
+<td>lms_n128</td>
+<td style="text-align: right;">497,726</td>
+<td style="text-align: right;">295,351</td>
+<td style="text-align: right;">345,839</td>
+<td style="text-align: right;">1.685</td>
+<td style="text-align: right;">1.439</td>
+<td style="text-align: right;">0.854</td>
+</tr>
+<tr>
+<td>dct4_512</td>
+<td style="text-align: right;">64,849</td>
+<td style="text-align: right;">50,903</td>
+<td style="text-align: right;">54,972</td>
+<td style="text-align: right;">1.274</td>
+<td style="text-align: right;">1.180</td>
+<td style="text-align: right;">0.926</td>
+</tr>
+<tr>
+<td>rfft512</td>
+<td style="text-align: right;">27,739</td>
+<td style="text-align: right;">25,422</td>
+<td style="text-align: right;">23,775</td>
+<td style="text-align: right;">1.091</td>
+<td style="text-align: right;">1.167</td>
+<td style="text-align: right;">1.069</td>
+</tr>
+<tr>
+<td><strong>기하평균 (5)</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>1.465</strong></td>
+<td style="text-align: right;"><strong>1.402</strong></td>
+<td style="text-align: right;"><strong>0.956</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>dct4_512는 모든 clang 빌드에서 SNR 검사에 실패한다(114 dB &lt; 118). Starbug 옵션이 하나도 없어도 실패한다. 알려진 clang 문제이고 결정에 따라 조사하지 않았으며, 이후 모든 단계에서 그대로다.</p>
+<h2 id="5-3단계-분석">5. 3단계: 분석</h2>
+<p><strong>질문</strong>: 어떤 주장이 성립하는가, 컴파일러와 하드웨어는 실제로 어떻게 동작하는가, LLVM은 어디서 사이클을 잃는가?</p>
+<ul>
+<li><strong>모든 수치 주장 확인</strong> (<span class="path"><code>phase3-1-differences.ko.md</code></span>). 거의 모두 정확히 재현된다. 몇 개는 설명이 틀렸다.</li>
+<li>"크기 1.057배"는 코드가 아니라 할당된 바이트의 비율이다.</li>
+<li>"라인 넘김 16 → 5"는 ELF 전체와 함수 하나를 비교한 것이다.
+  표 두 개는 원인을 모르고, "unroll 무릎은 8"은 시험할 수 없었다. unroll 옵션이 바이너리를 하나도 바꾸지 않기 때문이다.</li>
+<li><strong>컴파일러 구조</strong> (<span class="path"><code>phase3-2-compiler-structure.ko.md</code></span>):</li>
+<li>packetizer는 레지스터 할당 뒤에 기본 블록 안에서 탐욕적으로 돌고, 타이밍 모델이 없다.</li>
+<li>로드는 결코 저장 위로 올라가지 않는다.</li>
+<li>layout pass는 힌트 위치만 다시 정하고, 크기 모델이 압축 분기를 잘못 센다.</li>
+<li><strong>하드웨어 probe (3.4)</strong>: 번들 안에서는 모든 lane이 <strong>힌트 주소</strong>를 PC로 본다. 그래서 <code>auipc</code>, 점프, 받아들여진 분기는 어느 lane에서든 틀린다. 팀 계약 문서가 허용하는 lane 0도 마찬가지다. 컴파일러는 이런 명령을 번들에 넣지 않는다. 손 스케줄 CMSIS 코드는 넣고, 배치가 운 좋게 맞아서 통과한다. 나눗셈기는 모든 lane에서 동작한다.</li>
+<li><strong>병목 (3.3)</strong>: 핫 루프를 바이트 그대로 시험용 틀에 복사해 RTL에서 시간을 쟀다. 측정한 규칙을 쓰는 in-order 모델이 루프 6개 중 5개에서 1사이클 안으로 맞았다. 규칙은 다음과 같다.</li>
+<li>받아들여진 힌트는 공짜다.</li>
+<li>로드 → 사용, FP → 사용은 2사이클이다.</li>
+<li>저장 바로 뒤의 로드는 +1을 기다린다.</li>
+<li>받아들여진 back-edge 분기는 +2다.
+  <strong>lms 차이의 97%가 루프 하나</strong>, 계수 갱신 루프에 있다(그림 4). 거기서 LLVM은 탭마다 레지스터 하나를 다시 쓰고, 반복당 22사이클을 멈춘다(손 스케줄은 10).</li>
+<li><strong>검증 빈틈 (3.5)</strong>:</li>
+<li>정수 커널 13개가 처음으로 RTL에서 정상 실행된다(clang 스칼라 대비 1.579배).</li>
+<li>같은 코어의 clang 스칼라 기준으로 보면 CMSIS는 1.72배(5)이고, 그중 약 1.31배가 번들링 장치 자체에서 온다.</li>
+</ul>
+<figure><img alt="그림 4" src="figures/fig4_phase3_hot_loops.png" loading="lazy"></figure>
+<p><em>그림 4. RTL에서 잰 핫 루프 (8탭당 사이클): lms 차이는 갱신 루프에 있다.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>루프</th>
+<th style="text-align: right;">손</th>
+<th style="text-align: right;">LLVM</th>
+<th style="text-align: right;">모델 (손 / LLVM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lms 필터</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30 / 29</td>
+</tr>
+<tr>
+<td>lms 갱신</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">38 / 53</td>
+</tr>
+<tr>
+<td>fir</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">28 / 30</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-4단계-개선">6. 4단계: 개선</h2>
+<h3 id="61-후보와-작동-위치">6.1 후보와 작동 위치</h3>
+<p>3단계 근거에서 후보 여섯 개가 나왔다. 사용자가 정한 순서 4 → 3 → 1 → 2 → 5 → 6으로 진행했다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>후보</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>검사기: PC를 읽거나 흐름을 바꾸는 명령을 <strong>어느</strong> lane에서도 금지</td>
+<td>도구. 손 스케줄 CMSIS 위험 번들 6 → 36, LLVM 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>layout pass: 고정점 분기 크기</td>
+<td>+1.0% (5)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>지연시간 기반 스케줄링 (코드 없는 시험)</td>
+<td><strong>효과 없음</strong>. 원인이 별칭임을 찾음</td>
+</tr>
+<tr>
+<td>2</td>
+<td>레지스터 할당 전의 별칭 정보</td>
+<td><strong>+8.8% (5)</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>unroll 옵션이 왜 아무것도 안 하나</td>
+<td>죽은 코드. 고치면 무릎은 8이 아니라 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>누산기 여러 개</td>
+<td>+1.1%. packetizer look-ahead로 이어져 <strong>+3.6%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><pre class="mermaid">flowchart TB
+  SRC[&quot;C 소스 (CMSIS-DSP, 정수 커널)&quot;] --&gt; IR[&quot;LLVM IR 최적화&quot;]
+  IR --&gt; LV[&quot;Loop vectorizer&lt;br/&gt;&lt;b&gt;C2&lt;/b&gt;: 스칼라 interleave + 실행 시점 겹침 검사&lt;br/&gt;(무별칭 루프 복사본)&quot;]
+  LV --&gt; LU[&quot;Loop unroller&lt;br/&gt;&lt;b&gt;C5&lt;/b&gt;: Starbug unroll 배수 따르기&quot;]
+  LU --&gt; MS[&quot;레지스터 할당 전 machine scheduler&lt;br/&gt;(C1 시험: 빌린 모델은 아무것도 바꾸지 않음)&quot;]
+  MS --&gt; RA[&quot;레지스터 할당&quot;]
+  RA --&gt; PK[&quot;Starbug packetizer (번들 구성)&lt;br/&gt;&lt;b&gt;C6&lt;/b&gt;: look-ahead 64 → 4&lt;br/&gt;(팀의 무별칭 옵션은 여기서 작동: 늦음)&quot;]
+  PK --&gt; LY[&quot;Starbug layout pass (힌트 배치)&lt;br/&gt;&lt;b&gt;C3&lt;/b&gt;: 고정점 분기 크기&quot;]
+  LY --&gt; AS[&quot;어셈블러 / 링커&lt;br/&gt;(linker relaxation: 남은 과제)&quot;]
+  AS --&gt; CK[&quot;번들 검사기&lt;br/&gt;&lt;b&gt;C4&lt;/b&gt;: 모든 lane의 PC / 제어 흐름&quot;]
+  CK --&gt; RUN[&quot;RTL (Verilator) · Spike · Questa&quot;]
+</pre></div>
+<h3 id="62-후보별로-찾은-것">6.2 후보별로 찾은 것</h3>
+<ul>
+<li><strong>C4, 검사기 규칙</strong>: 도구만 바꾸고 바이너리는 바뀌지 않는다. 검사기를 3.4에서 잰 하드웨어 동작에 맞춘다.</li>
+<li><strong>C3, 고정점 분기 크기</strong>:</li>
+<li>layout pass가 압축 가능한 분기마다 실제 거리로 크기를 정한다. 어셈블러와 같은 방식이다.</li>
+<li>예측한 힌트 위치가 모든 함수에서 오브젝트 파일과 맞는다. 이전에는 벤치마다 29개 중 10개가 틀렸다.</li>
+<li>fir와 lms의 커널 라인 넘김이 모두 사라지고, fir_n128은 −3.2%다.</li>
+<li>predict 옵션의 두 설정을 모두 넘어서, 그 선택이 더는 필요 없다.</li>
+<li><strong>C1, 지연시간 (부정적 결과)</strong>: 빌린 스케줄링 모델 네 가지(<code>-mtune</code>)는 lms 갱신 루프를 바꾸지 않고, 10개 기하평균을 낮춘다. 소스 복사본에 <code>restrict</code>만 붙이면 스케줄링 모델 없이도 지연이 사라진다: lms_n128 −21.3%. 원인은 지연시간이 아니라 별칭이다(C에서는 <code>pState</code>와 <code>pCoeffs</code>가 겹칠 수 있음).</li>
+<li><strong>C2, 별칭 정보</strong> (가장 큰 이득):</li>
+<li>LLVM loop vectorizer는 이미 실행 시점 겹침 검사 뒤로 루프를 복제할 줄 알지만, Starbug에서는 한 번도 돌지 않았다. 벡터 레지스터가 없어서 interleave 배수가 1이 되고, 조용히 빠진다. upstream도 검사가 필요한 스칼라 interleave를 거부한다.</li>
+<li>옵션(<code>-starbug-vliw-scalar-interleave=4</code>)과 TTI hook(모든 타깃에서 기본값 꺼짐)으로 이것을 켠다.</li>
+<li>검사를 통과한 복사본에는 무별칭 metadata가 붙어서, 기존 pre-RA 스케줄러가 루프를 파이프라인 모양으로 만들 수 있다.</li>
+<li>lms_n128 −24.8%. 새 겹침 시험(배열이 겹친 <code>arm_lms_f32</code>를 포함한 485개)이 통과하고, 거짓 <code>restrict</code> 대조군은 실패한다.</li>
+<li><strong>C5, unroll 옵션</strong>:</li>
+<li>타깃이 unroll 횟수를 넣지만, <code>computeUnrollCount()</code>가 고르기 전에 그것을 지운다. 실행 시점 횟수는 읽히지 않는 곳에만 설정된다.</li>
+<li>횟수를 따르게 하는 옵션을 넣으면(그림 8), 정수 커널의 무릎은 팀의 8이 아니라 <strong>4</strong>다.</li>
+<li>CMSIS는 영향이 없다. 루프 반복 횟수가 실행 시점에 정해지고, 팀이 그런 루프를 일부러 뺐기 때문이다.</li>
+<li><strong>C6, 누산기와 look-ahead</strong>:</li>
+<li>C2 뒤로 필터 루프에는 이미 누산기가 두 개 있고, 2사이클 FP 지연에는 그것으로 충분하다.</li>
+<li>루프 모델로 보니 반복당 로드 → 사용 지연이 12–14 있었다. 팀 packetizer가 64개 명령을 내다보고 FMA를 자기 로드 바로 옆으로 끌어온다.</li>
+<li>look-ahead 4로 대부분 사라진다(그림 9): fir 16탭당 모델 사이클 50 → 38, 메모리 하한은 34.</li>
+</ul>
+<h3 id="63-결과">6.3 결과</h3>
+<p>최종 빌드는 LLVM 기준선 + branch fixpoint + scalar interleave 4 + look-ahead 4다(사용자 결정). 중간 단계는 모두 다음 단계 빌드에서 그 옵션만 끈 것과 같아서, 단계가 정확히 쌓인다(그림 5).</p>
+<figure><img alt="그림 5" src="figures/fig5_phase4_steps.png" loading="lazy"></figure>
+<p><em>그림 5. 단계별 기하평균 속도 향상(팀 방식)과 손 스케줄.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>빌드</th>
+<th style="text-align: right;">벤치 5개</th>
+<th style="text-align: right;">벤치 10개</th>
+<th style="text-align: right;">LLVM / 손 (5)</th>
+<th style="text-align: right;">LLVM / 손 (10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLVM 기준선 (2단계)</td>
+<td style="text-align: right;">1.402</td>
+<td style="text-align: right;">1.366</td>
+<td style="text-align: right;">0.956</td>
+<td style="text-align: right;">0.974</td>
+</tr>
+<tr>
+<td>+ branch fixpoint (C3)</td>
+<td style="text-align: right;">1.416</td>
+<td style="text-align: right;">1.376</td>
+<td style="text-align: right;">0.966</td>
+<td style="text-align: right;">0.980</td>
+</tr>
+<tr>
+<td>+ scalar interleave 4 (C2)</td>
+<td style="text-align: right;">1.540</td>
+<td style="text-align: right;">1.534</td>
+<td style="text-align: right;">1.051</td>
+<td style="text-align: right;">1.093</td>
+</tr>
+<tr>
+<td>+ look-ahead 4 (C6) = <strong>최종</strong></td>
+<td style="text-align: right;"><strong>1.596</strong></td>
+<td style="text-align: right;"><strong>1.585</strong></td>
+<td style="text-align: right;"><strong>1.089</strong></td>
+<td style="text-align: right;"><strong>1.129</strong></td>
+</tr>
+<tr>
+<td>손 스케줄</td>
+<td style="text-align: right;">1.465</td>
+<td style="text-align: right;">1.404</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="그림 6" src="figures/fig6_phase4_vs_hand.png" loading="lazy"></figure>
+<p><em>그림 6. 벤치별 손 스케줄 사이클 / LLVM 사이클: 2단계 기준선 대 최종. 이제 10개 중 9개에서 LLVM이 빠르다.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>벤치</th>
+<th style="text-align: right;">손</th>
+<th style="text-align: right;">기준선</th>
+<th style="text-align: right;">최종</th>
+<th style="text-align: right;">손 / 기준선</th>
+<th style="text-align: right;">손 / 최종</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lms_n1</td>
+<td style="text-align: right;">3,619</td>
+<td style="text-align: right;">4,035</td>
+<td style="text-align: right;">2,637</td>
+<td style="text-align: right;">0.897</td>
+<td style="text-align: right;">1.372</td>
+</tr>
+<tr>
+<td>fir_n1</td>
+<td style="text-align: right;">2,123</td>
+<td style="text-align: right;">2,179</td>
+<td style="text-align: right;">1,625</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">1.306</td>
+</tr>
+<tr>
+<td>lms_n128</td>
+<td style="text-align: right;">295,351</td>
+<td style="text-align: right;">345,839</td>
+<td style="text-align: right;">231,411</td>
+<td style="text-align: right;">0.854</td>
+<td style="text-align: right;">1.276</td>
+</tr>
+<tr>
+<td>rfft2048</td>
+<td style="text-align: right;">98,300</td>
+<td style="text-align: right;">89,155</td>
+<td style="text-align: right;">85,159</td>
+<td style="text-align: right;">1.103</td>
+<td style="text-align: right;">1.154</td>
+</tr>
+<tr>
+<td>fir_n128</td>
+<td style="text-align: right;">121,898</td>
+<td style="text-align: right;">126,546</td>
+<td style="text-align: right;">107,831</td>
+<td style="text-align: right;">0.963</td>
+<td style="text-align: right;">1.130</td>
+</tr>
+<tr>
+<td>rfft512</td>
+<td style="text-align: right;">25,422</td>
+<td style="text-align: right;">23,775</td>
+<td style="text-align: right;">23,713</td>
+<td style="text-align: right;">1.069</td>
+<td style="text-align: right;">1.072</td>
+</tr>
+<tr>
+<td>dct4_2048</td>
+<td style="text-align: right;">228,987</td>
+<td style="text-align: right;">237,825</td>
+<td style="text-align: right;">221,788</td>
+<td style="text-align: right;">0.963</td>
+<td style="text-align: right;">1.032</td>
+</tr>
+<tr>
+<td>biquad_n1</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">1.030</td>
+<td style="text-align: right;">1.030</td>
+</tr>
+<tr>
+<td>biquad_n128</td>
+<td style="text-align: right;">3,079</td>
+<td style="text-align: right;">3,134</td>
+<td style="text-align: right;">3,038</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">1.013</td>
+</tr>
+<tr>
+<td>dct4_512</td>
+<td style="text-align: right;">50,903</td>
+<td style="text-align: right;">54,972</td>
+<td style="text-align: right;">52,011</td>
+<td style="text-align: right;">0.926</td>
+<td style="text-align: right;">0.979</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="그림 7" src="figures/fig7_phase4_lms_fir.png" loading="lazy"></figure>
+<p><em>그림 7. 3단계에서 분석한 두 커널의 단계별 RTL 사이클.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th style="text-align: right;">lms_n128</th>
+<th style="text-align: right;">fir_n128</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기준선</td>
+<td style="text-align: right;">345,839</td>
+<td style="text-align: right;">126,546</td>
+</tr>
+<tr>
+<td>+ branch fixpoint</td>
+<td style="text-align: right;">345,840</td>
+<td style="text-align: right;">122,480</td>
+</tr>
+<tr>
+<td>+ scalar interleave 4</td>
+<td style="text-align: right;">259,940</td>
+<td style="text-align: right;">112,072</td>
+</tr>
+<tr>
+<td>+ look-ahead 4 (최종)</td>
+<td style="text-align: right;">231,411</td>
+<td style="text-align: right;">107,831</td>
+</tr>
+<tr>
+<td>손 스케줄</td>
+<td style="text-align: right;">295,351</td>
+<td style="text-align: right;">121,898</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="그림 8" src="figures/fig8_phase4_unroll_knee.png" loading="lazy"></figure>
+<p><em>그림 8. unroll 배수를 따르게 한 정수 커널 (C5): 무릎은 4.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>unroll 배수</th>
+<th style="text-align: right;">(기준)</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>커널 13개</td>
+<td style="text-align: right;">1.577</td>
+<td style="text-align: right;">1.138</td>
+<td style="text-align: right;">1.361</td>
+<td style="text-align: right;"><strong>1.624</strong></td>
+<td style="text-align: right;">1.529</td>
+<td style="text-align: right;">1.267</td>
+<td style="text-align: right;">0.887</td>
+</tr>
+<tr>
+<td>팀 sweep 세트 (4개)</td>
+<td style="text-align: right;">1.696</td>
+<td style="text-align: right;">1.257</td>
+<td style="text-align: right;">1.650</td>
+<td style="text-align: right;"><strong>1.715</strong></td>
+<td style="text-align: right;">1.677</td>
+<td style="text-align: right;">1.498</td>
+<td style="text-align: right;">0.818</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="그림 9" src="figures/fig9_phase4_lookahead.png" loading="lazy"></figure>
+<p><em>그림 9. packetizer look-ahead에 따른 16탭당 루프 모델 사이클 (누산기 4개).</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>look-ahead</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+<th style="text-align: right;">64 (기본값)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fir 필터 루프</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><strong>38</strong></td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>lms 필터 루프</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;"><strong>41</strong></td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">49</td>
+</tr>
+</tbody>
+</table></div>
+<p>RTL에서: look-ahead 4로 CMSIS 1.540 → 1.596 (5), 정수 커널 1.577 → 1.634.</p>
+<figure><img alt="그림 10" src="figures/fig10_phase4_integer.png" loading="lazy"></figure>
+<p><em>그림 10. 정수 커널 13개의 clang 스칼라 대비 속도 향상: 기준선 대 최종 (기하평균 1.579 → 1.634).</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>커널</th>
+<th style="text-align: right;">기준선</th>
+<th style="text-align: right;">최종</th>
+<th>커널</th>
+<th style="text-align: right;">기준선</th>
+<th style="text-align: right;">최종</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bitops</td>
+<td style="text-align: right;">2.685</td>
+<td style="text-align: right;">2.820</td>
+<td>crc32</td>
+<td style="text-align: right;">1.504</td>
+<td style="text-align: right;">1.499</td>
+</tr>
+<tr>
+<td>sad</td>
+<td style="text-align: right;">2.470</td>
+<td style="text-align: right;">2.706</td>
+<td>fir</td>
+<td style="text-align: right;">1.425</td>
+<td style="text-align: right;">1.460</td>
+</tr>
+<tr>
+<td>sort</td>
+<td style="text-align: right;">2.285</td>
+<td style="text-align: right;">2.285</td>
+<td>aes_sbox</td>
+<td style="text-align: right;">1.093</td>
+<td style="text-align: right;">1.326</td>
+</tr>
+<tr>
+<td>iir</td>
+<td style="text-align: right;">2.125</td>
+<td style="text-align: right;">2.106</td>
+<td>matmul</td>
+<td style="text-align: right;">1.173</td>
+<td style="text-align: right;">1.195</td>
+</tr>
+<tr>
+<td>dot_product</td>
+<td style="text-align: right;">1.910</td>
+<td style="text-align: right;">1.956</td>
+<td>strops</td>
+<td style="text-align: right;">1.182</td>
+<td style="text-align: right;">1.184</td>
+</tr>
+<tr>
+<td>saxpy</td>
+<td style="text-align: right;">1.737</td>
+<td style="text-align: right;">1.817</td>
+<td>conv2d</td>
+<td style="text-align: right;">1.050</td>
+<td style="text-align: right;">1.084</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td>binsearch</td>
+<td style="text-align: right;">1.040</td>
+<td style="text-align: right;">1.022</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="64-최종-빌드의-정확성">6.4 최종 빌드의 정확성</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>확인</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4단계 옵션을 모두 끔</td>
+<td>고정 컴파일러와 바이트 단위로 같음 (CMSIS 10/10, 정수 13/13)</td>
+</tr>
+<tr>
+<td>번들 검사기 (C4 규칙)</td>
+<td>최종 프로그램 24개 모두 위험 번들 0</td>
+</tr>
+<tr>
+<td>RTL</td>
+<td>CMSIS: 9개 PASS + 알려진 dct4_512 실패, 정수 체크섬 13/13, 겹침 시험 485/485</td>
+</tr>
+<tr>
+<td>Spike (순차) = RTL</td>
+<td>24/24: 만든 번들 모두가 순차 실행과 같은 결과를 냄</td>
+</tr>
+<tr>
+<td>서버 Questa = Verilator</td>
+<td>24/24, 종료 시각까지</td>
+</tr>
+<tr>
+<td>코드 크기</td>
+<td>CMSIS 커널 함수 +44% (복제된 루프), <code>.text</code> 전체 +12.5% (팀 손 스케줄 코드의 증가량과 비슷)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-진행-중에-고친-서술">7. 진행 중에 고친 서술</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>앞의 서술</th>
+<th>정정</th>
+<th>단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"힌트에 1사이클이 든다" (1.9)</td>
+<td>받아들여진 힌트는 공짜다. 6사이클에 받아들여진 분기의 비용이 들어 있었다</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>계약 문서: PC를 읽거나 흐름을 바꾸는 명령을 lane 0에서 허용</td>
+<td>어느 lane에서도 안 된다. 검사기와 계약 문서 수정</td>
+<td>3.4, 4</td>
+</tr>
+<tr>
+<td>lms 지연에는 지연시간 모델이 필요하다</td>
+<td>뿌리 원인은 별칭이다. 레지스터 할당 전의 별칭 정보가 지연을 없앤다</td>
+<td>4</td>
+</tr>
+<tr>
+<td>별칭 정보를 "packetizer에서"</td>
+<td>레지스터 할당 뒤에는 늦다 (−0.1%)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>unroll 옵션이 아무것도 안 바꿈(원인 모름), 팀의 무릎 8</td>
+<td>죽은 코드였다. 고치면 무릎은 4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>fir는 FMA 체인 하나에 묶여 있다</td>
+<td>C2 뒤에는 둘이다. 한계는 packetizer의 로드 → 사용 지연이었다</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-보고서용-주장과-그-한계">8. 보고서용 주장과 그 한계</h2>
+<p>주장 (<code>starbug</code> 코어의 RTL 사이클, Questa로 교차 확인):
+1. 팀이 발표한 하드웨어와 컴파일러 수치는 고정한 소스에서 정확히 재현된다(30/30, 5/5, 10/10, 40/40). 옵션 기본값 하나가 문서와 다르다.
+2. 켜야 작동하는 컴파일러 변경 세 개로 LLVM 백엔드가 팀 손 스케줄 성능의 95.6%에서 108.9%가 된다(팀 방식 기하평균 5개에서 1.402 → 1.596, 10개에서 1.366 → 1.585). 벤치 10개 중 9개에서 더 빠르다.
+3. 가장 큰 이득(+8.8%)은 지연시간 모델이 아니라, 벡터 레지스터가 없는 코어에서도 LLVM의 기존 실행 시점 별칭 검사가 돌게 한 데서 온다.
+4. packetizer의 64개 명령 look-ahead가 로드 → 사용 지연을 만든다. 4로 줄이면 +3.6%(CMSIS), +3.5%(정수)다.
+5. 최종 프로그램은 모두 RTL, Spike, Questa에서 정확하다. 옵션을 끄면 출력이 고정 컴파일러와 바이트 단위로 같다.</p>
+<p>한계:
+- <strong>옵션을 평가 세트에서 골랐다</strong>: N = 4와 look-ahead 4는 같은 벤치 실행으로 정했다. 정수 커널은 부분적인 검증 세트일 뿐이다.
+- <strong>FP 반올림</strong>: 합을 나누면 SNR 값 세 개가 바뀐다. 팀 Makefile의 <code>-ffast-math</code>가 허용하고, 모두 기준치를 넘는다.
+- <strong>코드 크기</strong>: CMSIS 커널 코드가 44% 커진다.
+- <strong>설정 하나</strong>: 분기 예측 꺼짐, 라인 64바이트, 번들당 메모리 연산 하나. 팀 방식의 분자는 다른 코어의 GCC다. 같은 코어와 clang 스칼라 대비 비율은 <span class="path"><code>phase4-summary.ko.md</code></span> §6에 있다.
+- <strong>손 스케줄 기준이 모든 lane PC 규칙을 번들 36개에서 어긴다</strong>. "손보다 빠르다"는 더 엄격한 검사기가 거부하는 코드와의 비교다.
+- <strong>dct4_512</strong>는 모든 clang 빌드에서 SNR에 실패한다(알려진 문제, 4단계의 영향 아님).
+- <strong>한계에서 멀다</strong> (상한 분석, 2026-12-07, <code>experiments/2026-12-07-upper-bound/</code>): 같은 명령어를 이상적으로 스케줄하면 2.460 (5), 꼭 필요한 일만 남기면 3.189이며, 최종 빌드는 그 이득의 41% / 27%를 얻는다. 가장 큰 손실은 스케줄링(사이클의 31%)이고, 이상적인 경우의 한계는 메모리 포트 하나다.</p>
+<h2 id="9-남은-과제-한계와-대안">9. 남은 과제, 한계와 대안</h2>
+<p>더 이상의 개선 작업은 하지 않는다(2026-12-07). 남은 한계와 대안, 모델 추정치(새 실행 없음, 자세한 내용은 <span class="path"><code>../limits-and-alternatives.ko.md</code></span>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>한계</th>
+<th>대안</th>
+<th>추정 (팀 방식 geomean, 5, 최종 = 1.596)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>루프 반복 간 겹치기 없음 (사이클의 31%)</td>
+<td>모듈로 스케줄링 / 지연시간 인식 packetizer</td>
+<td>천장 2.460 (상한 (a))</td>
+</tr>
+<tr>
+<td>in-place 호출이 overlap 검사에 걸림 (dct4)</td>
+<td>입력 = 출력 허용</td>
+<td>1.646 (dct4 −13…−14%, 낙관적)</td>
+</tr>
+<tr>
+<td>biquad가 단을 차례로 실행</td>
+<td>단 섞어 실행</td>
+<td>biquad_n128 최대 −35%</td>
+</tr>
+<tr>
+<td>번들당 메모리 연산 1개 (하드웨어)</td>
+<td>두 번째 load/store 포트 + 컴파일러 지원</td>
+<td>천장 3.189 → 5.223 (상한 (b))</td>
+</tr>
+<tr>
+<td><code>starbug</code>의 분기 예측 꺼짐 (하드웨어 설정)</td>
+<td>예측기 켜기</td>
+<td>1.650 (완벽한 예측)</td>
+</tr>
+<tr>
+<td>D$ 미스 (dct4_2048 사이클의 23%)</td>
+<td>더 큰 D$ / prefetch</td>
+<td>1.697 (미스 없음)</td>
+</tr>
+<tr>
+<td>relaxation 뒤 라인 넘김 번들</td>
+<td>링크 후 배치</td>
+<td>1.610</td>
+</tr>
+</tbody>
+</table></div>
+<p>그 밖의 남은 과제:</p>
+<ul>
+<li>지연시간을 아는 packetizer: 지금 전역 look-ahead가 하는 일을 루프마다 하도록.</li>
+<li>linker relaxation: dct4_2048과 rfft512에 라인 넘김 번들 41개가 남아 있다.</li>
+<li>강제 interleave로 5–8% 빨라지는 dct4/rfft 루프를 vectorizer 비용 모델이 왜 건너뛰는지.</li>
+<li>fork의 <code>opt</code>가 죽는다(팀 pass와 옵션 <code>starbug-vliw-bundle-layout</code>이 두 번 등록됨).</li>
+<li>dct4_512 SNR(clang), 번들 안의 trap(시험 안 함).</li>
+<li>상한 분석에서: FFT 루프의 반복 간 겹치기, 입력 = 출력을 허용하는 overlap 검사, biquad 단 섞어 실행하기.</li>
+</ul>
+<h2 id="10-자료-위치">10. 자료 위치</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>무엇</th>
+<th>어디</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한계와 대안</td>
+<td><span class="path"><code>../limits-and-alternatives.ko.md</code></span></td>
+</tr>
+<tr>
+<td>계획과 작업별 상태</td>
+<td><span class="path"><code>plan.ko.md</code></span></td>
+</tr>
+<tr>
+<td>단계별 정리</td>
+<td><span class="path"><code>phase1-summary.ko.md</code></span>, <span class="path"><code>phase2-summary.ko.md</code></span>, <span class="path"><code>phase3-summary.ko.md</code></span>, <span class="path"><code>phase4-summary.ko.md</code></span></td>
+</tr>
+<tr>
+<td>실험 기록</td>
+<td><code>experiments/&lt;날짜&gt;-&lt;주제&gt;/</code> (README, 도구, 로그)</td>
+</tr>
+<tr>
+<td>하드웨어 수정</td>
+<td><code>hw/cvw</code> 브랜치 <code>starbug-verilator</code>, <code>patches/cvw/</code></td>
+</tr>
+<tr>
+<td>컴파일러 변경</td>
+<td><code>compiler/llvm-project</code>과 <code>compiler/starbug-llvm</code>의 브랜치 <code>starbug-phase4</code>, <code>patches/llvm-project/0001–0003</code>, <code>patches/starbug-llvm/0001</code></td>
+</tr>
+<tr>
+<td>그림</td>
+<td><code>notes/report/figures/</code>, <code>python3 notes/report/make_figures.py</code>로 다시 생성</td>
+</tr>
+</tbody>
+</table></div></article>
+</main>
+
+<footer class="band foot"><div class="wrap"><span data-lang="en">Source: notes/report/report.md and report.ko.md in the Starbug workspace; this page is generated by notes/report/make_html.py. Figures: notes/report/make_figures.py.</span><span data-lang="ko" lang="ko">원본: Starbug 작업 공간의 notes/report/report.ko.md와 report.md. 이 페이지는 notes/report/make_html.py가 만든다. 그림: notes/report/make_figures.py.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+{
+  const els = () => document.querySelectorAll("[data-lang]");
+  const renderMermaid = () => {
+    try {
+      if (!window.mermaid) return;
+      const nodes = document.querySelectorAll('article:not([hidden]) pre.mermaid:not([data-processed])');
+      if (nodes.length) window.mermaid.run({ nodes: Array.from(nodes) });
+    } catch (e) { /* diagrams stay as text */ }
+  };
+  const setLang = (l) => {
+    els().forEach(e => { e.hidden = e.getAttribute("data-lang") !== l; });
+    document.documentElement.lang = l;
+    document.getElementById("btn-en").setAttribute("aria-pressed", String(l === "en"));
+    document.getElementById("btn-ko").setAttribute("aria-pressed", String(l === "ko"));
+    try { localStorage.setItem("starbug-report-lang", l); } catch (e) {}
+    renderMermaid();
+  };
+  try { if (window.mermaid) window.mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "strict" }); } catch (e) {}
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.getAttribute("data-set"))));
+  let start = "ko";
+  try { start = localStorage.getItem("starbug-report-lang") || "ko"; } catch (e) {}
+  setLang(start === "en" ? "en" : "ko");
+}
+</script>

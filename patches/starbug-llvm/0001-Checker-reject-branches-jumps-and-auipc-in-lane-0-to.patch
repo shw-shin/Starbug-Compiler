@@ -1,0 +1,195 @@
+From 13f545f770ef76fca34aab3ab1885d329a8b4cda Mon Sep 17 00:00:00 2001
+From: Seunghwan Shin <328057803+shw-shin@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 17:05:49 -0600
+Subject: [PATCH] =?UTF-8?q?Checker:=20reject=20branches,=20jumps=20and=20a?=
+ =?UTF-8?q?uipc=20in=20lane=200=20too=20(=EA=B2=80=EC=82=AC=EA=B8=B0:=20la?=
+ =?UTF-8?q?ne=200=EC=9D=98=20=EB=B6=84=EA=B8=B0=C2=B7=EC=A0=90=ED=94=84?=
+ =?UTF-8?q?=C2=B7auipc=EB=8F=84=20=EA=B1=B0=EB=B6=80)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+On the RTL every lane of an accepted bundle sees the HINT's address as
+PC: auipc in lane 0 reads PC-2, a taken branch or jal lands 2 bytes
+short and the other members still execute, and jal links its own
+address. A declined bundle runs the same bytes sequentially, so the
+result depends on layout. The checker now reports these classes in
+lane 0 as errors (lanes 1-3 were already rejected). Self-test cases
+9-11 added (8 unsafe expected). HARDWARE_CONTRACT.md section 3.2
+records the measurement.
+
+---
+
+RTL에서 받아들여진 번들의 모든 lane은 힌트 주소를 PC로 본다. lane 0의
+auipc는 PC-2를 읽고, taken 분기나 jal은 2바이트 앞에 도착하며 나머지
+멤버도 실행되고, jal은 자기 주소를 링크한다. 거부된 번들은 같은 바이트를
+순서대로 실행하므로 결과가 배치에 따라 달라진다. 검사기는 이제 이
+종류를 lane 0에서도 오류로 보고한다 (lane 1-3은 이미 거부). 자체 시험
+케이스 9-11 추가 (위험 8개 기대). HARDWARE_CONTRACT.md 3.2절에 측정을
+기록했다.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/HARDWARE_CONTRACT.md     | 27 +++++++++++++++++++++++++++
+ tools/starbug_bundle_check.py | 10 ++++++++++
+ tools/starbug_isa.py          | 12 ++++++++++++
+ tools/test/bundles.S          | 15 +++++++++++++++
+ tools/test/run_tests.sh       |  9 ++++++---
+ 5 files changed, 70 insertions(+), 3 deletions(-)
+
+diff --git a/docs/HARDWARE_CONTRACT.md b/docs/HARDWARE_CONTRACT.md
+index ef47ed5..8b95d18 100644
+--- a/docs/HARDWARE_CONTRACT.md
++++ b/docs/HARDWARE_CONTRACT.md
+@@ -70,6 +70,8 @@ Consequently the following must appear in lane 0 only:
+ 
+ At most **one** memory operation per bundle, and it must be in lane 0.
+ 
++Branches, jumps and `auipc` are in fact not safe in lane 0 either; see 3.2.
++
+ ### 3.1 Floating point is *not* lane 0 only
+ 
+ An earlier version of this file listed floating point as lane-0-only. That was
+@@ -109,6 +111,31 @@ that conflates them reports false RAW on sequences like `fmv.w.x fa1, zero` /
+ `addi a4, a1, 16`; `tools/starbug_isa.py` numbers f-registers from `FREG_BASE`
+ to keep them disjoint.
+ 
++### 3.2 PC-reading and control-flow instructions: in no lane
++
++*Added in the Starbug reproduction (plan 3.4 / 4.2), from RTL probes
++(`experiments/2026-11-28-hw-constraints/pc_probe` in the workspace).*
++
++The table above keeps branches, jumps and `auipc` legal in lane 0. The RTL does
++not support that. Every lane of an accepted bundle is given the **HINT's
++address** as its PC (`ifu.sv` fetches the bundle at `PCF` = HINT address and
++then advances by `BundleBytesF`; all lanes get the same `PCE`), lane 0
++included. Measured on the `starbug` configuration:
++
++| Member | Sequential (declined bundle, stock RV32C) | Accepted bundle |
++|---|---|---|
++| `auipc` in lane 0 | own address | own address − 2 |
++| taken branch / `jal` in lane 0 | target; later members skipped | target − 2; **later members still execute** |
++| `jal ra` in lane 0 | links own address + 4 | links own address |
++| branch / `jal` in lanes 1-3 | redirects | does not redirect; `jal` still writes its link register |
++
++A declined bundle runs the same bytes sequentially, so a bundle holding any of
++these gives a result that depends on layout. The rule is therefore: **no
++branch, jump or `auipc` in any lane of a bundle.** The LLVM packetizer already
++treats all three as bundle barriers; `tools/starbug_bundle_check.py` reports
++them in lane 0 as errors as well. Not tested: traps raised inside a bundle
++(`ecall`, faults), whose `mepc` would presumably also be the HINT address.
++
+ ## 4. Register dependence rules
+ 
+ All lanes read the architectural register file in the same cycle and write back
+diff --git a/tools/starbug_bundle_check.py b/tools/starbug_bundle_check.py
+index 1c0f5a3..411c81d 100644
+--- a/tools/starbug_bundle_check.py
++++ b/tools/starbug_bundle_check.py
+@@ -133,6 +133,16 @@ def check_bundle(bundle, icache_line_bytes):
+     # --- lane legality -----------------------------------------------------
+     for idx, insn in enumerate(members):
+         if idx == 0:
++            # Lane 0 may hold memory/system ops, but not anything that reads
++            # the PC or redirects fetch: every lane sees the HINT's address as
++            # PC, and a taken branch does not cancel the other members.
++            if insn.is_pc_sensitive:
++                bundle.errors.append(
++                    f"lane 0 holds a {insn.cls} instruction "
++                    f"({insn.text or hex(insn.word)}) at {insn.addr:#x}; inside a "
++                    f"bundle its PC is the HINT address (2 bytes low) and a taken "
++                    f"branch still executes the other members"
++                )
+             continue
+         if insn.is_lane0_only:
+             bundle.errors.append(
+diff --git a/tools/starbug_isa.py b/tools/starbug_isa.py
+index 068f4a0..b0ff579 100644
+--- a/tools/starbug_isa.py
++++ b/tools/starbug_isa.py
+@@ -41,6 +41,14 @@ UNKNOWN = "unknown"
+ 
+ LANE0_ONLY = {LOAD, STORE, BRANCH, JUMP, SYSTEM, ATOMIC, PCREL, UNKNOWN}
+ 
++# Classes that read the PC or redirect fetch.  On the RTL every lane of an
++# accepted bundle is given the HINT's address as its PC, so these are wrong in
++# lane 0 too: auipc sees PC-2, a taken branch/jal lands 2 bytes short and the
++# rest of the bundle still executes, jal/jalr link the jump's own address.
++# A declined bundle runs the same bytes sequentially, so the outcome would
++# depend on layout.  (Starbug plan 3.4, pc_probe.)
++PC_SENSITIVE = {BRANCH, JUMP, PCREL}
++
+ # Registers are numbered in two disjoint ranges so an integer and a
+ # floating-point register with the same index never alias.
+ FREG_BASE = 32
+@@ -83,6 +91,10 @@ class Insn:
+     def is_lane0_only(self):
+         return self.cls in LANE0_ONLY
+ 
++    @property
++    def is_pc_sensitive(self):
++        return self.cls in PC_SENSITIVE
++
+     @property
+     def uses_lsu(self):
+         return self.cls in LSU_CLASSES
+diff --git a/tools/test/bundles.S b/tools/test/bundles.S
+index f887bf8..b68d024 100644
+--- a/tools/test/bundles.S
++++ b/tools/test/bundles.S
+@@ -43,3 +43,18 @@ _start:
+ 	c.li	zero, 2
+ 	add	a0, a1, a2
+ 	add	a1, a4, a5
++
++# --- CASE 9: auipc in lane 0 reads the HINT address (expect: ERROR) ---
++	c.li	zero, 2
++	auipc	a0, 0
++	add	a3, a4, a5
++
++# --- CASE 10: branch in lane 0, other member still runs if taken (expect: ERROR) ---
++	c.li	zero, 2
++	beq	s7, s8, _start
++	add	a3, a4, a5
++
++# --- CASE 11: jal in lane 0 links its own address (expect: ERROR) ---
++	c.li	zero, 2
++	jal	ra, _start
++	add	a3, a4, a5
+diff --git a/tools/test/run_tests.sh b/tools/test/run_tests.sh
+index 012501e..c606e34 100755
+--- a/tools/test/run_tests.sh
++++ b/tools/test/run_tests.sh
+@@ -1,9 +1,9 @@
+ #!/usr/bin/env bash
+ # Self-test for the STARBUG bundle verifier.
+ #
+-# bundles.S contains eight hand-written bundles whose safety is known by
++# bundles.S contains eleven hand-written bundles whose safety is known by
+ # construction. The verifier is the oracle the whole benchmark flow trusts, so
+-# it must flag exactly cases 2-6 and pass cases 1, 7 and 8.
++# it must flag exactly cases 2-6 and 9-11 and pass cases 1, 7 and 8.
+ set -uo pipefail
+ 
+ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+@@ -26,13 +26,16 @@ check() { # description, pattern
+ }
+ 
+ echo "=== bundle verifier self-test ==="
+-check "exactly 5 unsafe bundles detected"      "UNSAFE bundles         : 5"
++check "exactly 8 unsafe bundles detected"      "UNSAFE bundles         : 8"
+ check "case 2 RAW hazard flagged"              "RAW dependence on x10"
+ check "case 3 WAW hazard flagged"              "WAW dependence on x10"
+ check "case 4 load in worker lane flagged"     "worker lanes cannot execute it"
+ check "case 5 dual memory ops flagged"         "2 memory operations in one bundle"
+ check "case 6 branch in worker lane flagged"   "lane 1 holds a branch instruction"
+ check "case 8 WAR allowed (warning only)"      "WAR (anti-dependence) on x11"
++check "case 9 auipc in lane 0 flagged"         "lane 0 holds a pcrel instruction"
++check "case 10 branch in lane 0 flagged"       "lane 0 holds a branch instruction"
++check "case 11 jal in lane 0 flagged"          "lane 0 holds a jump instruction"
+ 
+ if [[ $fail -eq 0 ]]; then
+   echo "=== all verifier self-tests passed ==="
+-- 
+2.34.1
+

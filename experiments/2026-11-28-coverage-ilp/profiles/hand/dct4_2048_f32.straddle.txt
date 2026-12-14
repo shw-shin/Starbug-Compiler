@@ -1,0 +1,16 @@
+=== dynamic bundle straddle: dct4_2048_f32_vliw_wally.elf (line = 64 B) ===
+  bundle executions      : 39488
+  declined (straddle)    : 5809 (14.7%)
+  payload slots in bundles: 114880
+  slots lost to straddle : 18879 (16.4%)
+  extra issue cycles     : 18879  (= 18879 scalar issues vs 5809 bundled)
+
+  function                                      live  declined  declined%
+  arm_radix8_butterfly_f32                     11746      2600      18.1%
+  arm_rfft_fast_f32                             4100      1024      20.0%
+  arm_cmplx_mult_cmplx_f32                      6658       512       7.1%
+  arm_dct4_f32                                  5275       775      12.8%
+  arm_cfft_f32                                  2057       129       5.9%
+  arm_mult_f32                                  2050       256      11.1%
+  arm_scale_f32                                 1793       512      22.2%
+  arm_bitreversal_32                               0         1     100.0%

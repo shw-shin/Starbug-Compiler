@@ -1,0 +1,5 @@
+KWRAP fir_filter call=1 cycles=3595 instret=3595 sum_cycles=3595 checksum=e5598959
+KWRAP fir_filter call=32 cycles=3595 instret=3595 sum_cycles=115040 checksum=e5598959
+KWRAP fir_filter call=64 cycles=3595 instret=3595 sum_cycles=230080 checksum=e5598959
+KWRAP fir_filter call=96 cycles=3595 instret=3595 sum_cycles=345120 checksum=e5598959
+KWRAP fir_filter call=128 cycles=3595 instret=3595 sum_cycles=460160 checksum=e5598959
